@@ -1,0 +1,83 @@
+--- a/src/amd/vulkan/radv_device.c
++++ b/src/amd/vulkan/radv_device.c
+@@ -1473,14 +1473,7 @@
+    int r;
+ 
+    if (pdev->drm_device_type == RADV_DRM_DEVICE_AMDGPU || pdev->drm_device_type == RADV_DRM_DEVICE_VIRTIO) {
+-      r = drmGetDeviceFromDevId(pdev->render_devid, 0, &drm_device);
+-      if (r)
+-         return VK_ERROR_INITIALIZATION_FAILED;
+-
+-      const char *path = drm_device->nodes[DRM_NODE_RENDER];
+-
+-      fd = open(path, O_RDWR | O_CLOEXEC);
+-      drmFreeDevice(&drm_device);
++      fd = open("/dev/dri/renderD128", O_RDWR | O_CLOEXEC);
+       if (fd < 0)
+          return VK_ERROR_INITIALIZATION_FAILED;
+    }
+--- a/src/amd/vulkan/radv_physical_device.c
++++ b/src/amd/vulkan/radv_physical_device.c
+@@ -3474,7 +3474,10 @@
+    struct stat primary_stat = {0}, render_stat = {0};
+ 
+    pdev->available_nodes = drm_device->available_nodes;
+-   pdev->bus_info = *drm_device->businfo.pci;
++   if (drm_device->bustype == DRM_BUS_PCI)
++      pdev->bus_info = *drm_device->businfo.pci;
++   else
++      memset(&pdev->bus_info, 0, sizeof(pdev->bus_info));
+ 
+    if ((drm_device->available_nodes & (1 << DRM_NODE_PRIMARY)) &&
+        stat(drm_device->nodes[DRM_NODE_PRIMARY], &primary_stat) != 0) {
+@@ -3844,14 +3847,7 @@
+    int r;
+ 
+    if (pdev->drm_device_type == RADV_DRM_DEVICE_AMDGPU || pdev->drm_device_type == RADV_DRM_DEVICE_VIRTIO) {
+-      r = drmGetDeviceFromDevId(pdev->render_devid, 0, &drm_device);
+-      if (r)
+-         return;
+-
+-      const char *path = drm_device->nodes[DRM_NODE_RENDER];
+-
+-      fd = open(path, O_RDWR | O_CLOEXEC);
+-      drmFreeDevice(&drm_device);
++      fd = open("/dev/dri/renderD128", O_RDWR | O_CLOEXEC);
+       if (fd < 0)
+          return;
+    }
+--- a/src/amd/common/ac_linux_drm.c
++++ b/src/amd/common/ac_linux_drm.c
+@@ -1266,27 +1266,11 @@
+ 
+ int ac_drm_query_pci_bus_info(ac_drm_device *dev, struct radeon_info *info)
+ {
+-   if (dev->is_virtio && dev->fd < 0) {
+-      info->pci.domain = 0;
+-      info->pci.bus = 0;
+-      info->pci.dev = 0;
+-      info->pci.func = 0;
+-   } else {
+-      drmDevicePtr devinfo;
+-
+-      /* Get PCI info. */
+-      int r = drmGetDevice2(dev->fd, 0, &devinfo);
+-      if (r) {
+-         fprintf(stderr, "amdgpu: drmGetDevice2 failed.\n");
+-         return -1;
+-      }
+-      info->pci.domain = devinfo->businfo.pci->domain;
+-      info->pci.bus = devinfo->businfo.pci->bus;
+-      info->pci.dev = devinfo->businfo.pci->dev;
+-      info->pci.func = devinfo->businfo.pci->func;
+-
+-      drmFreeDevice(&devinfo);
+-   }
++   /* The Xclipse platform device has no PCI bus or sysfs metadata. */
++   info->pci.domain = 0;
++   info->pci.bus = 0;
++   info->pci.dev = 0;
++   info->pci.func = 0;
+    info->pci.valid = true;
+ 
+    return 0;

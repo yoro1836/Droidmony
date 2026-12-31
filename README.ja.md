@@ -34,7 +34,7 @@ Droidmonyは、HUAWEI純正のHarmonyOS 7をAndroidスマホで起動します�
 
 これから取り組みたいものです。順番は決めていません。協力も歓迎します。
 
-- **AdrenoとMali以外のGPU。** XclipseやPowerVRを積んだスマホと、G57・G68・G77・G78などの古いMaliではまだ動きません（[一覧](docs/mali.md)）。
+- **その他のGPU。** Xclipseは実験的対応で実機未検証です。PowerVRとG57・G68・G77・G78などの古いMaliは未対応です（[一覧](docs/mali.md)）。
 - **AppGalleryからのダウンロード、Petal Maps、DroiTong（卓易通）。** AppGalleryやPetal Mapsのオンライン地図タイル・検索はHUAWEIの実機だけが持つハードウェア証明書を求められるため使えません（[理由](docs/appgallery.ja.md)）。HUAWEI IDのログインはでき、未暗号化の `.hap` ファイルはDroidmonyからインストール可能で、地図はWeb版やサードパーティ製アプリを利用できます。**DroiTong（卓易通）** は同じ検証に加えてHUAWEIカーネル級のAndroid互換コンテナ（`anco_hmos`）に依存しており、Android上のコンテナ内でさらにAndroidを入れ子起動することは非対応です（Droidmonyも体験の最適化に全力を尽くしましたが、APKはホスト側のAndroidに直接インストールしてください）。
 - **通話とSMS。** SIMの状態は表示されますが、HarmonyOSから電話やSMSは使えません。
 - **Bluetooth、NFC。**
@@ -51,7 +51,7 @@ Droidmonyは、HUAWEI純正のHarmonyOS 7をAndroidスマホで起動します�
 
 HarmonyOSのプロセスは、1つずつがアプリの中の普通のLinuxプロセスとして動きます。Androidのカーネルに無い機能や、アプリには許されないシステムコールは、Droidmonyのランタイムが代わりに処理します。
 
-描画はMesaのTurnipドライバ（Adreno）かPanVKドライバ（Mali）にHarmonyOS用の層を重ねて、スマホのGPUに渡します。画面、タッチ、音、動画、カメラ、センサー、振動、Wi-Fi、SIMは専用のドライバがAndroidにつなぎます。
+描画はMesaのTurnip（Adreno）、PanVK（Mali）、または実験的なRADV（Xclipse）にHarmonyOS用の層を重ねて、スマホのGPUに渡します。画面、タッチ、音、動画、カメラ、センサー、振動、Wi-Fi、SIMは専用のドライバがAndroidにつなぎます。
 
 詳しくは [docs/how-it-works.md](docs/how-it-works.md)（英語）へ。
 

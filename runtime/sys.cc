@@ -1,7 +1,7 @@
 // The system calls that must not reach Android's kernel as they are: paths, identity, mounts, programs, signals.
 #include "arena.h"
 // ---- paths ---- HarmonyOS' "/" is the folder ROOT. Its own absolute links were made relative when it was unpacked, so the kernel follows them.
-static const char*const realdev[]={"null","zero","full","random","urandom","tty","ptmx","fd","stdin","stdout","stderr","kgsl-3d0","ion","mali0","dma_heap","dma_heap/system","dma_heap/system-uncached",0};
+static const char*const realdev[]={"null","zero","full","random","urandom","tty","ptmx","fd","stdin","stdout","stderr","kgsl-3d0","ion","mali0","dri/renderD128","dma_heap","dma_heap/system","dma_heap/system-uncached",0};
 // the kernel may know ROOT by another name (an app's /data/user/0/X is /data/data/X): its answers have that one
 static char kroot[256]; static int kl;
 // A device can use the system files of another one: its root then has links to folders there, and root/../base is a link to that other root. The kernel follows the links by itself;

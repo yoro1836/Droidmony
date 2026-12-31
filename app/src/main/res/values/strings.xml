@@ -16,7 +16,7 @@
     <string name="what_it_takes_to_run">What it takes to run HarmonyOS.</string>
     <string name="chip">Chip</string>
     <!-- %1$s: name of the chip -->
-    <string name="needs_adreno_or_mali">%1$s · needs an Adreno or Mali GPU</string>
+    <string name="needs_adreno_or_mali">%1$s · needs an Adreno, Mali or Xclipse GPU</string>
     <!-- %1$s: version of Android -->
     <string name="needs_12_or_newer">%1$s · needs 12 or newer</string>
     <string name="kernel">Kernel</string>
@@ -27,7 +27,7 @@
     <string name="free_space">Free space</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · needs %2$s</string>
-    <string name="only_adreno_and_mali_are_supported">HarmonyOS can only draw its screen on Adreno (Snapdragon) and newer Mali or Immortalis GPUs, from Mali-G310, G610 and G710 on.</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOS can draw its screen on Adreno (Snapdragon), newer Mali or Immortalis GPUs from Mali-G310, G610 and G710 on, and Xclipse GPUs with an accessible amdgpu render node.</string>
     <string name="linux_4_19_or_newer">Linux 4.19 or newer is needed.</string>
     <string name="not_enough_memory">Not enough memory</string>
     <string name="memory_too_low">At least 6 GB of RAM is needed. On phones with less memory, Android closes Droidmony while HarmonyOS is starting.</string>

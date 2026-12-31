@@ -16,7 +16,7 @@ The method is the one iDroid (github.com/tiann/iDroid) made known for Android on
 | Wi-Fi | `drivers/wifi/` | a chip and a `wpa_supplicant` of our own: one network is on the air, the one Android is on, and the login has been done already. HarmonyOS joins it by itself. The interfaces for Wi-Fi Direct (`p2p0`, `chba0`) can be set up but find nobody |
 | SIM | `drivers/sim/ril.cc` | a modem library of our own: operator, strength and kind of network as Android reports them, the network's time zone; mobile data is `rmnet0` |
 | Screen, touch, sound, video | `drivers/`, `native/`, `protocol/` | HarmonyOS' allocator, composer, sound and codec drivers are ours and talk to the app: pictures are handed to Android's compositor without a copy, sound goes to AAudio, video is decoded by MediaCodec |
-| GPU | `drivers/vulkan/icd.cc`, `drivers/mesa/` | Mesa's Turnip on `/dev/kgsl-3d0`, behind a front that adds what HarmonyOS asks of a Vulkan driver |
+| GPU | `drivers/vulkan/icd.cc`, `drivers/gpu.h`, `drivers/mesa/` | Turnip on `/dev/kgsl-3d0`, PanVK on `/dev/mali0`, or experimental Xclipse RADV on an amdgpu render node, behind a front that adds what HarmonyOS asks of Vulkan |
 
 **Protection of the phone:** programs of HarmonyOS can signal only processes of this runtime; nothing is written to the real `/proc/sys` or `/sys`; `reboot` only ends or restarts HarmonyOS, mounts are kept per process inside the runtime, namespaces do nothing. `madvise` is called from a page that belongs to no file (`runtime/sys.cc`): Android kernels from before autumn 2025 crash, and restart the phone, when a library's last pages are given back by code from a file whose path is longer than 63 letters, as all in a container are. HarmonyOS 7.0.0.130 does that at its start.
 
@@ -39,7 +39,7 @@ A container that shares another's system files is upgraded after that one. Files
 An upgrade begins five seconds after it is announced; a tap in that time calls it off, and then nothing is changed and HarmonyOS is not started. The sums of Droidmony's files in the container are taken before and after, and what differs is kept in `files/ID/changes/N` for the N-th upgrade: "About this container" shows it when an upgrade is tapped.
 
 **The start, and why it fails** (`Startup.kt`, `Monitor.kt`). HarmonyOS' init writes to the kernel's log which services it starts, which have ended and how, and which of its milestones (`bootevent.*`, 19 on the Pura) are reached. From that come the percentage and the name of the service started last, in the overlay, the notification and the container's page. A start is given up only for an error, never for the time it takes:
-* the GPU driver does not know the GPU (its log), or there is no Adreno;
+* the GPU driver does not know the GPU (its log), or no supported GPU is detected;
 * a service without which there is no picture has crashed, was started again and has crashed again;
 * such a service was killed three times from outside, which is Android's limit on processes;
 * init or the runtime's helper has ended.
@@ -91,7 +91,8 @@ Time and time zone, battery and charging, Wi-Fi and mobile network with the arro
 * Developer options: the mode is kept by `chip/teec.c`. Use wireless debugging, there is no USB for HarmonyOS here; a session of `hdc` has not been tried.
 
 ## The GPU
-* **Mali** (`drivers/mali/`): PanVK on `/dev/mali0`, chosen by the front where there is no `/dev/kgsl-3d0`. Tried on a Xiaomi 15T Pro (MT6991, Immortalis-G925, Android 17, kernel 6.6) and on an Honor 30 Pro (EBG-AN00, Kirin 990 5G, Mali-G76 MP16, HarmonyOS 4.2 / Android 12, kernel 5.10.43, kbase JM 11.38). What was different there:
+* **Selection** (`drivers/gpu.h`): the front tries accessible KGSL, then Mali; only when both legacy nodes are absent does an accessible `/dev/dri/renderD128` reporting `amdgpu` select experimental Xclipse RADV. Xclipse presentation is synchronous and still needs on-device validation.
+* **Mali** (`drivers/mali/`): PanVK on `/dev/mali0`. Tried on a Xiaomi 15T Pro (MT6991, Immortalis-G925, Android 17, kernel 6.6) and on an Honor 30 Pro (EBG-AN00, Kirin 990 5G, Mali-G76 MP16, HarmonyOS 4.2 / Android 12, kernel 5.10.43, kbase JM 11.38). What was different there:
   * On the G925 the display's fences come from the driver's kernel queues (`drivers/kbase.h`), 0.14 ms for a pair (`tests/kbase.cc`). The G76's kernel has no such queues: each fence queues a soft-event wait and a soft-fence trigger as two 72-byte jobs, and `KBASE_IOCTL_SOFT_EVENT_UPDATE` wakes them when Android has shown the frame. `tests/kbase.cc` passes on both phones.
   * Huawei's kbase on the Honor 30 Pro rejects 64-byte job atoms for real work; it needs 72-byte atoms (with `seq_nr`). It also crashed when rotating HarmonyOS while `VK_KHR_swapchain_maintenance1` was offered. Both workarounds are limited to this GPU (`0x72110000`) and come from [soulexit's PanVK work](https://github.com/soulexit/panvk-kirin990). `drivers/mali/kirin990.patch` adds Bifrost v7 fixes on top (intra-batch varying clobber, 2x→4x MSAA promotion on `arch < 12`, JM fence export via ioctl 24, sleep in wait-any, and `PANVK_OVERLAP`). See [Kirin 990 notes](kirin990.md).
   * MediaTek's allocator puts two files of its own before the picture's memory; the first one is not it (`native/screen.cc`).

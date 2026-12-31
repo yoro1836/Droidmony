@@ -2,7 +2,7 @@
 # build.sh [all]: the app, build/droidmony.apk. VARIANT=debug: one that adb's run-as may look into, never to be given to others. all: the runtime, the drivers and Android's side first; without it only the app is made from what is there. Mesa and the security chip are built by hand once: docs/building.md
 set -e; cd "$(dirname "$0")"; . tools/env.sh
 if [ "$1" = all ]; then sh runtime/build.sh; sh drivers/build.sh; sh native/build.sh; fi
-need "Turnip, drivers/mesa/mesa.sh" build/vulkan.tu.so; need "PanVK, drivers/mali/mali.sh or drivers/mali/kirin.sh" build/vulkan.mali.so; need "the security chip, chip/build.sh" build/chip/libhuks_ca_hdi.z.so; need "the runtime, build.sh all" build/msh
+need "Turnip, drivers/mesa/mesa.sh" build/vulkan.tu.so; need "PanVK, drivers/mali/mali.sh or drivers/mali/kirin.sh" build/vulkan.mali.so; need "Xclipse RADV, drivers/xclipse/xclipse.sh" build/vulkan.xclipse.so; need "the security chip, chip/build.sh" build/chip/libhuks_ca_hdi.z.so; need "the runtime, build.sh all" build/msh
 # Android takes a new build only with the key of the one before; with another it wants the app removed first, and every container's data with it. Keep the key.
 # DROIDMONY_KEY, DROIDMONY_KEY_ALIAS and the passphrase in the file DROIDMONY_KEY_PASS_FILE (or in DROIDMONY_KEY_PASS) name the real one; without them, and for VARIANT=debug, it is build/debug.jks, made here
 V=${VARIANT:-release}; [ "$V" != debug ] || unset DROIDMONY_KEY DROIDMONY_KEY_ALIAS DROIDMONY_KEY_PASS DROIDMONY_KEY_PASS_FILE

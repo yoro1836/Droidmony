@@ -3,6 +3,7 @@
 #pragma once
 #include "disp.h"
 #include "kbase.h"
+#include "gpu.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
@@ -34,7 +35,7 @@ struct BufferHandle { int fd,width,stride,height,size,format; u64 usage; void*vi
 struct SyncSource { u32 id,pad[3]; };
 struct SourceFence { u32 id; int fd; u32 pad[4]; };
 struct PendingFence { u64 seq; int fd; PendingFence*next; };
-struct Ctx { int s=-1,kgsl=-1; Kbase mali; u32 tl=0; bool use_source=false; u32 source_id=0; PendingFence*pending=nullptr; u64 submits=0,done=0; }; static Ctx X; static Lock Xl;
+struct Ctx { int s=-1,kgsl=-1; Kbase mali; u32 tl=0; bool use_source=false,synchronous=false; u32 source_id=0; PendingFence*pending=nullptr; u64 submits=0,done=0; }; static Ctx X; static Lock Xl;
 static u64 now(){ timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return t.tv_sec*1000000000ull+t.tv_nsec; }
 static bool d_send(int s,const DMsg&m,size_t n,const int*fds,int nf){ iovec v={(void*)&m,n}; alignas(8) char c[CMSG_SPACE(4*(D_MAXL+1))]; msghdr h; memset(&h,0,sizeof h); h.msg_iov=&v; h.msg_iovlen=1; if(nf){ memset(c,0,sizeof c); h.msg_control=c; h.msg_controllen=CMSG_SPACE(4*nf); cmsghdr*q=CMSG_FIRSTHDR(&h); q->cmsg_level=SOL_SOCKET; q->cmsg_type=SCM_RIGHTS; q->cmsg_len=CMSG_LEN(4*nf); memcpy(CMSG_DATA(q),fds,4*nf); } ssize_t r; do r=sendmsg(s,&h,MSG_NOSIGNAL); while(r<0&&errno==EINTR); return r==(ssize_t)n; }
 static bool d_recv(int s,DMsg&m,int*fd){ iovec v={&m,sizeof m}; alignas(8) char c[CMSG_SPACE(16)]; msghdr h; memset(&h,0,sizeof h); h.msg_iov=&v; h.msg_iovlen=1; h.msg_control=c; h.msg_controllen=sizeof c; ssize_t r; do r=recvmsg(s,&h,MSG_CMSG_CLOEXEC); while(r<0&&errno==EINTR); if(fd)*fd=-1; if(r<(ssize_t)D_HEAD)return false; for(cmsghdr*q=CMSG_FIRSTHDR(&h);q;q=CMSG_NXTHDR(&h,q))if(q->cmsg_type==SCM_RIGHTS){ int f; memcpy(&f,CMSG_DATA(q),4); if(fd)*fd=f; else close(f); } return true; }
@@ -46,9 +47,16 @@ struct KtCreate { u64 seqno; u32 id,pad; }; struct KtVal { u64 seqno; u32 tl,pad
 // Older KGSL kernels have independent sync files instead of timelines.
 // The display handshake runs under the composer's lock before any frames.
 static bool fences(){
-  if(X.tl||X.use_source||X.mali.fd>=0)return true;
+  if(X.tl||X.use_source||X.mali.fd>=0||X.synchronous)return true;
   if(X.kgsl<0)X.kgsl=open("/dev/kgsl-3d0",O_RDWR|O_CLOEXEC);
-  if(X.kgsl<0)return kb_start(X.mali);
+  if(X.kgsl<0){
+    int kgsl_error=errno;
+    if(kb_start(X.mali))return true;
+    int mali_error=errno;
+    if((kgsl_error==ENOENT||kgsl_error==ENODEV)&&X.mali.step==1&&
+       (mali_error==ENOENT||mali_error==ENODEV)&&gpu_xclipse())return X.synchronous=true;
+    errno=mali_error; return false;
+  }
   KtCreate timeline={};
   if(!ioctl(X.kgsl,_IOWR(9,0x58,KtCreate),&timeline)){
     X.tl=timeline.id;
@@ -86,6 +94,7 @@ static void source_done(){
   }
 }
 static int seq_fd(u64 seq){
+  if(X.synchronous)return -1; // Commit waits for D_DONE before exposing the buffers.
   if(__atomic_load_n(&X.done,__ATOMIC_ACQUIRE)>=seq)return -1;
   if(X.mali.fd>=0||X.use_source){
     Xl.lock();

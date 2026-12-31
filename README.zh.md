@@ -34,7 +34,7 @@ Droidmony 可以在 Android 手机上启动 HUAWEI 原版的 HarmonyOS 7。程�
 
 以下是接下来想要实现的内容，没有固定的先后顺序，也欢迎参与。
 
-- **Adreno 和 Mali 以外的 GPU。** 搭载 Xclipse 或 PowerVR 的手机，以及 G57、G68、G77、G78 等较旧的 Mali GPU（[列表](docs/mali.md)），还无法运行 HarmonyOS。
+- **其他 GPU。** Xclipse 为实验性支持，尚未在实机验证；PowerVR 和 G57、G68、G77、G78 等较旧的 Mali GPU 尚不支持（[列表](docs/mali.md)）。
 - **从 AppGallery 下载应用，以及花瓣地图与卓易通。** AppGallery 和花瓣地图的在线底图／搜索都要求提供只有 HUAWEI 真机才有的硬件证明证书，因此无法使用（[原因说明](docs/appgallery.zh.md)）。HUAWEI ID 可以登录，应用可以通过 Droidmony 安装未加密 `.hap` 文件，地图可使用网页版或第三方地图 `.hap`。**卓易通**除了同样的云端校验外，底层还依赖华为内核级 `anco_hmos` Android 兼容容器，无法在 Android 里的无 root 容器中继续套娃运行 Android（卓易蒙已经尽力去优化体验了，请直接在宿主机 Android 上安装 APK）。
 - **通话和短信。** 可以显示 SIM 卡状态，但无法在 HarmonyOS 中打电话或收发短信。
 - **蓝牙和 NFC。**
@@ -51,7 +51,7 @@ Droidmony 可以在 Android 手机上启动 HUAWEI 原版的 HarmonyOS 7。程�
 
 HarmonyOS 的每个进程都作为应用内的普通 Linux 进程运行。Android 内核没有的功能，以及应用无权使用的系统调用，都由 Droidmony 的运行时代为处理。
 
-图形部分使用 Mesa 的 Turnip 驱动（Adreno）或 PanVK 驱动（Mali），加上为 HarmonyOS 编写的适配层，交给手机的 GPU 绘制。画面、触摸、声音、视频、相机、传感器、振动、Wi-Fi 和 SIM 卡通过专用驱动与 Android 连接。
+图形部分使用 Mesa 的 Turnip（Adreno）、PanVK（Mali）或实验性的 RADV（Xclipse），加上为 HarmonyOS 编写的适配层，交给手机的 GPU 绘制。画面、触摸、声音、视频、相机、传感器、振动、Wi-Fi 和 SIM 卡通过专用驱动与 Android 连接。
 
 详情请参阅 [docs/how-it-works.md](docs/how-it-works.md)（英文）。
 

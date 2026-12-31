@@ -16,7 +16,7 @@
     <string name="what_it_takes_to_run">ما يلزم لتشغيل HarmonyOS.</string>
     <string name="chip">المعالج</string>
     <!-- %1$s: name of the chip -->
-    <string name="needs_adreno_or_mali">%1$s · يتطلب معالج رسوميات Adreno أو Mali</string>
+    <string name="needs_adreno_or_mali">%1$s · يتطلب معالج رسوميات Adreno أو Mali أو Xclipse</string>
     <!-- %1$s: version of Android -->
     <string name="needs_12_or_newer">%1$s · يتطلب 12 أو أحدث</string>
     <string name="kernel">النواة</string>
@@ -27,7 +27,7 @@
     <string name="free_space">المساحة المتاحة</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · المطلوب %2$s</string>
-    <string name="only_adreno_and_mali_are_supported">لا يستطيع HarmonyOS رسم شاشته إلا على معالجات الرسوميات Adreno (Snapdragon) ومعالجات Mali أو Immortalis الأحدث، بدءًا من Mali-G310 وG610 وG710.</string>
+    <string name="only_adreno_and_mali_are_supported">يستطيع HarmonyOS رسم شاشته على Adreno (Snapdragon)، ومعالجات Mali أو Immortalis الأحدث بدءًا من Mali-G310 وG610 وG710، وXclipse مع عقدة amdgpu متاحة.</string>
     <string name="linux_4_19_or_newer">مطلوب Linux 4.19 أو أحدث.</string>
     <string name="not_enough_memory">الذاكرة غير كافية</string>
     <string name="memory_too_low">يلزم توفر 6 GB من الذاكرة على الأقل. في الأجهزة ذات الذاكرة الأقل، يغلق Android تطبيق Droidmony أثناء تشغيل HarmonyOS.</string>

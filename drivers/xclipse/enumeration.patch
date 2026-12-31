@@ -1,0 +1,31 @@
+--- a/src/vulkan/runtime/vk_instance.c
++++ b/src/vulkan/runtime/vk_instance.c
+@@ -412,12 +412,15 @@
+ static VkResult
+ enumerate_drm_physical_devices_locked(struct vk_instance *instance)
+ {
+-   /* libdrm returns a maximum of 256 devices (see MAX_DRM_NODES in libdrm) */
+-   drmDevicePtr devices[256];
+-   int max_devices = drmGetDevices2(0, devices, ARRAY_SIZE(devices));
+-
+-   if (max_devices < 1)
+-      return VK_SUCCESS;
++   /* The guest has a render node but no sysfs for libdrm enumeration. */
++   char *nodes[DRM_NODE_MAX] = { [DRM_NODE_RENDER] = "/dev/dri/renderD128" };
++   drmDevice device = {
++      .nodes = nodes,
++      .available_nodes = 1 << DRM_NODE_RENDER,
++      .bustype = DRM_BUS_PLATFORM,
++   };
++   drmDevicePtr devices[] = { &device };
++   int max_devices = ARRAY_SIZE(devices);
+ 
+    VkResult result;
+    for (uint32_t i = 0; i < (uint32_t)max_devices; i++) {
+@@ -437,7 +441,6 @@
+       list_addtail(&pdevice->link, &instance->physical_devices.list);
+    }
+ 
+-   drmFreeDevices(devices, max_devices);
+    return result;
+ }

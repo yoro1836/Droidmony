@@ -15,14 +15,14 @@
     <string name="requirements">動作要件</string>
     <string name="what_it_takes_to_run">HarmonyOSを動かすために必要な条件です。</string>
     <string name="chip">チップ</string>
-    <string name="needs_adreno_or_mali">%1$s（必要: AdrenoかMaliのGPU）</string>
+    <string name="needs_adreno_or_mali">%1$s（必要: Adreno・Mali・XclipseのGPU）</string>
     <string name="needs_12_or_newer">%1$s（必要: 12以上）</string>
     <string name="kernel">カーネル</string>
     <string name="needs_4_19_or_newer">%1$s（必要: 4.19以上）</string>
     <string name="needs_6_gb_or_more">%1$s（必要: 6 GB以上）</string>
     <string name="free_space">空き容量</string>
     <string name="needs">%1$s（必要: %2$s以上）</string>
-    <string name="only_adreno_and_mali_are_supported">HarmonyOSの画面を表示できるのは、Adreno（Snapdragon）と、Mali-G310・G610・G710以降のMali・ImmortalisのGPUだけです。</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOSの画面は、Adreno（Snapdragon）、Mali-G310・G610・G710以降のMali・Immortalis、およびアクセス可能なamdgpuノードを持つXclipseで表示できます。</string>
     <string name="linux_4_19_or_newer">カーネル4.19以上が必要です。</string>
     <string name="not_enough_memory">メモリが足りません</string>
     <string name="memory_too_low">6 GB以上のメモリが必要です。それ未満の端末では、HarmonyOSの起動中にAndroidがDroidmonyを終了してしまいます。</string>

@@ -42,8 +42,7 @@ object Limits {
         xiaomi -> Intent("miui.intent.action.OP_AUTO_START").setPackage("com.miui.securitycenter"); else -> null }?.takeIf { it.resolveActivity(c.packageManager) != null }
     fun openMaker(c: Context) { maker(c)?.let { open(c, it, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me(c))) } }
 
-    /** An Adreno or a Mali can draw it: the driver of the first is /dev/kgsl-3d0, of the second /dev/mali0. */
-    val gpu = java.io.File("/dev/mali0").exists() || Build.SOC_MANUFACTURER.let { it.equals("QTI", true) || it.equals("Qualcomm", true) } || java.io.File("/dev/kgsl-3d0").exists()
+    val gpu = java.io.File("/dev/mali0").exists() || Build.SOC_MANUFACTURER.let { it.equals("QTI", true) || it.equals("Qualcomm", true) } || java.io.File("/dev/kgsl-3d0").exists() || Gpu.hasXclipse
     val kernel: String = android.system.Os.uname().release
     /** Linux 4.19: the runtime puts programs at fixed places with MAP_FIXED_NOREPLACE (4.17), and learns of a dead process by pidfd_open, which Qualcomm's 4.19 has. */
     val kernelGood = kernel.split('.', '-').mapNotNull { it.toIntOrNull() }.let { it.size > 1 && (it[0] > 4 || it[0] == 4 && it[1] >= 19) }

@@ -1,0 +1,9 @@
+--- a/meson.build
++++ b/meson.build
+@@ -2153,6 +2153,3 @@
+ 
+ dep_elf = dependency('libelf', required : false)
+-if not with_platform_windows and not dep_elf.found()
+-  dep_elf = cc.find_library('elf', required : false)
+-endif
+ if dep_elf.found()

@@ -5,6 +5,8 @@
 #include <EGL/egl.h>
 #include <GLES2/gl2.h>
 #include <jni.h>
+#include "../drivers/gpu.h"
+extern "C" JNIEXPORT jboolean JNICALL Java_moe_n4tsu_ash_Gpu_xclipse(JNIEnv*,jclass){ return gpu_driver()==GPU_XCLIPSE; }
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>

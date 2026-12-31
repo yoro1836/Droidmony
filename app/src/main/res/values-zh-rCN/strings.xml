@@ -15,14 +15,14 @@
     <string name="requirements">运行要求</string>
     <string name="what_it_takes_to_run">运行HarmonyOS需要满足以下条件。</string>
     <string name="chip">芯片</string>
-    <string name="needs_adreno_or_mali">%1$s（需要：Adreno或Mali GPU）</string>
+    <string name="needs_adreno_or_mali">%1$s（需要：Adreno、Mali或Xclipse GPU）</string>
     <string name="needs_12_or_newer">%1$s（需要：12或更高版本）</string>
     <string name="kernel">内核</string>
     <string name="needs_4_19_or_newer">%1$s（需要：4.19或更高版本）</string>
     <string name="needs_6_gb_or_more">%1$s（需要：6 GB或更高）</string>
     <string name="free_space">可用空间</string>
     <string name="needs">%1$s（需要：至少%2$s）</string>
-    <string name="only_adreno_and_mali_are_supported">只有Adreno（Snapdragon）以及Mali-G310、G610、G710及更新的Mali、Immortalis GPU才能显示HarmonyOS的画面。</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOS可在Adreno（Snapdragon）、Mali-G310、G610、G710及更新的Mali或Immortalis GPU，以及具有可访问amdgpu节点的Xclipse GPU上显示画面。</string>
     <string name="linux_4_19_or_newer">需要4.19或更高版本的内核。</string>
     <string name="not_enough_memory">内存不足</string>
     <string name="memory_too_low">至少需要6 GB内存。内存低于此容量的设备在启动HarmonyOS时会被Android强制结束。</string>

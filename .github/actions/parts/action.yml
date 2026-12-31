@@ -48,9 +48,24 @@ runs:
       with:
         path: build/vulkan.mali.so
         key: mali-${{ runner.os }}-${{ hashFiles('drivers/mali/**', 'drivers/mesa/cross.sh', 'drivers/mesa/*.cc', 'drivers/mesa/mesa.patch', 'tools/sysroot.sh') }}
+    - name: Kept driver for Xclipse
+      if: inputs.cache != 'no' && inputs.only == ''
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: build/vulkan.xclipse.so
+        key: xclipse-${{ runner.os }}-${{ hashFiles('drivers/xclipse/**', 'drivers/mesa/cross.sh', 'drivers/mesa/*.cc', 'drivers/mesa/gnuar', 'drivers/mesa/mesa.patch', 'drivers/mali/libc.c', 'tools/sysroot.sh') }}
     - name: Headers
       shell: bash
       run: "[ -e build/sysroot/include ] || sh tools/sysroot.sh"
+    - name: GPU selection and synchronous display tests
+      if: inputs.only == ''
+      shell: bash
+      run: |
+        mkdir -p build/ci-tests
+        c++ -std=c++17 tests/gpu.cc -Wl,--wrap=open -Wl,--wrap=close -Wl,--wrap=ioctl -o build/ci-tests/gpu
+        build/ci-tests/gpu
+        c++ -std=c++17 -pthread -Idrivers -Iprotocol tests/sgpu.cc -ldl -o build/ci-tests/sgpu
+        build/ci-tests/sgpu
     - name: Runtime, drivers, Android's side
       if: inputs.only == ''
       shell: bash
@@ -73,3 +88,7 @@ runs:
       if: ${{ !cancelled() }}
       shell: bash
       run: "[ -e build/vulkan.mali.so ] || sh drivers/mali/mali.sh"
+    - name: Driver for Xclipse
+      if: ${{ !cancelled() && inputs.only == '' }}
+      shell: bash
+      run: "[ -e build/vulkan.xclipse.so ] || sh drivers/xclipse/xclipse.sh"

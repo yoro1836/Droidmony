@@ -16,7 +16,7 @@
     <string name="what_it_takes_to_run">Những gì cần có để chạy HarmonyOS.</string>
     <string name="chip">Chip</string>
     <!-- %1$s: name of the chip -->
-    <string name="needs_adreno_or_mali">%1$s · cần GPU Adreno hoặc Mali</string>
+    <string name="needs_adreno_or_mali">%1$s · cần GPU Adreno, Mali hoặc Xclipse</string>
     <!-- %1$s: version of Android -->
     <string name="needs_12_or_newer">%1$s · cần bản 12 trở lên</string>
     <string name="kernel">Kernel</string>
@@ -27,7 +27,7 @@
     <string name="free_space">Dung lượng trống</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · cần %2$s</string>
-    <string name="only_adreno_and_mali_are_supported">HarmonyOS chỉ hiển thị được trên GPU Adreno (Snapdragon) và các GPU Mali hoặc Immortalis đời mới, từ Mali-G310, G610 và G710 trở lên.</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOS có thể hiển thị trên GPU Adreno (Snapdragon), Mali hoặc Immortalis đời mới từ Mali-G310, G610 và G710, và Xclipse có nút amdgpu truy cập được.</string>
     <string name="linux_4_19_or_newer">Cần Linux 4.19 trở lên.</string>
     <string name="not_enough_memory">Không đủ RAM</string>
     <string name="memory_too_low">Cần ít nhất 6 GB RAM. Trên điện thoại có ít RAM hơn, Android sẽ đóng Droidmony khi HarmonyOS đang khởi động.</string>

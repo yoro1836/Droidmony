@@ -8,10 +8,11 @@ Works on a Mac, and on Ubuntu 24.04: that is how GitHub builds every change (`.g
 
 Once:
 
-1. `sh tools/sysroot.sh` puts the headers for HarmonyOS' side into `build/sysroot`.
+1. `sh tools/sysroot.sh` puts the headers and matching AArch64 libstdc++ archive for HarmonyOS' side into `build/sysroot`. Running it again upgrades an older sysroot missing the archive without replacing the headers; if the Alpine GCC version has changed it asks for a fresh sysroot instead.
 2. `MESA=GIT_CHECKOUT sh drivers/mesa/mesa.sh` builds Turnip and OpenGL ES (`build/vulkan.tu.so`, `build/gles`). The commit is named in the script.
 3. `sh drivers/mali/mali.sh` fetches Mesa and the patches for Arm's kernel driver at the commits named in it, and builds PanVK (`build/vulkan.mali.so`). On Linux only; the packages it needs are in `.github/actions/parts/action.yml`. For Kirin 990 / Mali-G76 (HarmonyOS 4.2), `sh drivers/mali/kirin.sh` instead fetches Mesa 27 and the soulexit PanVK patches at fixed commits and builds the same output; it needs clang 20 matching the sysroot headers (see [Kirin 990 notes](kirin990.md), including a Docker invocation for macOS). Inside a container that should ignore a workstation's `local.env`, set `DROIDMONY_IGNORE_LOCAL_ENV=1`.
-4. `sh chip/build.sh` fetches OpenHarmony's sources and builds the security chip (`build/chip`). The commits are in `chip/sources.txt`; `REF=master` takes the newest instead. No firmware is needed: the names of HarmonyOS' functions in `chip/names.txt` are enough for the linker.
+4. `sh drivers/xclipse/xclipse.sh` fetches the pinned Xclipse RADV fork and libdrm and builds `build/vulkan.xclipse.so`. It needs git, pkg-config, Rust's `rust-lld` and `rust-objcopy` (or set `OBJCOPY` to LLVM's objcopy), the Mesa build tools above, the matching AArch64 `build/sysroot/lib/libstdc++.a`, and the HarmonyOS Vulkan extension headers under `build/sysroot/vulkan/vulkan` from step 1. Network access is needed on the first build.
+5. `sh chip/build.sh` fetches OpenHarmony's sources and builds the security chip (`build/chip`). The commits are in `chip/sources.txt`; `REF=master` takes the newest instead. No firmware is needed: the names of HarmonyOS' functions in `chip/names.txt` are enough for the linker.
 
 Then:
 
@@ -29,6 +30,7 @@ Then:
 * `sh tools/licenses.sh` after changing a dependency: is every library on the app's page of licences?
 * `tests/` holds small programs for the runtime, each with its use in its head.
 * After `sh drivers/build.sh`, run `sh tests/blur.sh` and copy `build/tests/blur` into the running guest. Run it there to check the HPS descriptor set limit, scaling, both blur axes and reuse of larger work images. The timings include queue submission and waiting for the GPU, excluding upload and readback.
+* Xclipse is experimental and needs on-device validation: check that Android exposes an accessible SGPU amdgpu render node at `/dev/dri/renderD128`, start a guest, inspect logs for RADV selection and Vulkan errors, and exercise the home screen, rotation and GPU apps. Display presentation is synchronous; check responsiveness and frame pacing as well as rendering. Build the phone test from `tests/mali.cc` as described in its header, naming the output `phone-test`. With it and its musl loader on the device, place `vulkan.xclipse.so` alongside and run `LD_LIBRARY_PATH=. ./ld-musl-aarch64.so.1 ./phone-test --xclipse [N]` (omit `[N]` or replace it with a frame count). A successful build alone does not establish device support.
 
 ## Folders
 | Folder | What |

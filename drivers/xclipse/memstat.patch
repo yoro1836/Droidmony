@@ -1,0 +1,14 @@
+--- a/src/amd/vulkan/radv_xclipse_memstat.c
++++ b/src/amd/vulkan/radv_xclipse_memstat.c
+@@ -77,8 +77,7 @@
+       FILE *f = fopen(memstat_path, "a");
+       if (!f)
+          continue;
+-      const struct mallinfo mi = mallinfo();
+-      fprintf(f, "== pid %d t %" PRId64 " s: GPU %.1f MB, app %.1f, driver %.1f; malloc live %.1f free %.1f\n", getpid(),
+-              os_time_get_nano() / 1000000000, total / 1048576.0, app / 1048576.0, (total - app) / 1048576.0,
+-              (size_t)mi.uordblks / 1048576.0, (size_t)mi.fordblks / 1048576.0);
++      fprintf(f, "== pid %d t %" PRId64 " s: GPU %.1f MB, app %.1f, driver %.1f\n", getpid(),
++              os_time_get_nano() / 1000000000, total / 1048576.0, app / 1048576.0,
++              (total - app) / 1048576.0);
+       for (unsigned i = 1; i < MEMSTAT_SLOTS && copy[i].bytes; i++) {

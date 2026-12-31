@@ -1,0 +1,17 @@
+--- a/xf86drm.c
++++ b/xf86drm.c
+@@ -3353,6 +3353,15 @@ drm_public int drmGetNodeTypeFromFd(int fd)
+     if (fstat(fd, &sbuf))
+         return -1;
+ 
++#ifdef __linux__
++    /* The guest exposes this render node but does not expose DRM sysfs. */
++    struct stat render;
++    if (S_ISCHR(sbuf.st_mode) &&
++        stat("/dev/dri/renderD128", &render) == 0 &&
++        S_ISCHR(render.st_mode) && sbuf.st_rdev == render.st_rdev)
++        return DRM_NODE_RENDER;
++#endif
++
+     maj = major(sbuf.st_rdev);
+     min = minor(sbuf.st_rdev);
