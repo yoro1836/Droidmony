@@ -1,0 +1,552 @@
+{
+ "string": [
+  {
+   "name": "label",
+   "value": "Droidmony Tools"
+  },
+  {
+   "name": "home",
+   "value": "總覽"
+  },
+  {
+   "name": "apps",
+   "value": "應用程式"
+  },
+  {
+   "name": "files",
+   "value": "檔案"
+  },
+  {
+   "name": "running_in",
+   "value": "執行於 Droidmony %s"
+  },
+  {
+   "name": "system",
+   "value": "HarmonyOS"
+  },
+  {
+   "name": "android",
+   "value": "Android"
+  },
+  {
+   "name": "free",
+   "value": "可用空間"
+  },
+  {
+   "name": "install",
+   "value": "安裝套件"
+  },
+  {
+   "name": "browse",
+   "value": "系統檔案"
+  },
+  {
+   "name": "changes",
+   "value": "已變更的檔案"
+  },
+  {
+   "name": "changes_none",
+   "value": "沒有變更過系統檔案"
+  },
+  {
+   "name": "changes_some",
+   "value": "已變更 %d 個，原始檔案均已保留"
+  },
+  {
+   "name": "restart",
+   "value": "重新啟動 HarmonyOS"
+  },
+  {
+   "name": "restart_note",
+   "value": "系統檔案的變更大多在重新啟動後生效"
+  },
+  {
+   "name": "restart_ask",
+   "value": "開啟的應用程式將會關閉。"
+  },
+  {
+   "name": "cancel",
+   "value": "取消"
+  },
+  {
+   "name": "no_door",
+   "value": "Droidmony 沒有回應"
+  },
+  {
+   "name": "no_door_note",
+   "value": "此應用程式在 Droidmony 容器內執行。如果 Android 上的 Droidmony 版本較舊，請更新。"
+  },
+  {
+   "name": "again",
+   "value": "重試"
+  },
+  {
+   "name": "added",
+   "value": "已新增"
+  },
+  {
+   "name": "all",
+   "value": "全部"
+  },
+  {
+   "name": "search",
+   "value": "搜尋"
+  },
+  {
+   "name": "nothing",
+   "value": "沒有內容"
+  },
+  {
+   "name": "open",
+   "value": "開啟"
+  },
+  {
+   "name": "uninstall",
+   "value": "解除安裝"
+  },
+  {
+   "name": "uninstall_ask",
+   "value": "將刪除此應用程式及其資料。"
+  },
+  {
+   "name": "signed",
+   "value": "已簽章"
+  },
+  {
+   "name": "unsigned",
+   "value": "沒有簽章，由 Droidmony 簽章"
+  },
+  {
+   "name": "permissions",
+   "value": "要求的權限"
+  },
+  {
+   "name": "grant",
+   "value": "允許受限權限"
+  },
+  {
+   "name": "do_install",
+   "value": "安裝"
+  },
+  {
+   "name": "reading",
+   "value": "正在讀取套件…"
+  },
+  {
+   "name": "installed",
+   "value": "已安裝"
+  },
+  {
+   "name": "failed",
+   "value": "失敗"
+  },
+  {
+   "name": "close",
+   "value": "關閉"
+  },
+  {
+   "name": "root",
+   "value": "根目錄"
+  },
+  {
+   "name": "add_file",
+   "value": "新增檔案"
+  },
+  {
+   "name": "new_file",
+   "value": "新增文字檔"
+  },
+  {
+   "name": "new_folder",
+   "value": "新增資料夾"
+  },
+  {
+   "name": "name",
+   "value": "名稱"
+  },
+  {
+   "name": "create",
+   "value": "建立"
+  },
+  {
+   "name": "rename",
+   "value": "重新命名"
+  },
+  {
+   "name": "delete",
+   "value": "刪除"
+  },
+  {
+   "name": "delete_ask",
+   "value": "系統檔案的原件會保留，可以還原。"
+  },
+  {
+   "name": "save",
+   "value": "儲存"
+  },
+  {
+   "name": "saved",
+   "value": "已儲存"
+  },
+  {
+   "name": "unsaved",
+   "value": "要捨棄變更嗎？"
+  },
+  {
+   "name": "discard",
+   "value": "捨棄"
+  },
+  {
+   "name": "export",
+   "value": "儲存副本"
+  },
+  {
+   "name": "replace",
+   "value": "以檔案取代"
+  },
+  {
+   "name": "restore",
+   "value": "還原原件"
+  },
+  {
+   "name": "restored",
+   "value": "已還原"
+  },
+  {
+   "name": "mode",
+   "value": "權限"
+  },
+  {
+   "name": "done",
+   "value": "完成"
+  },
+  {
+   "name": "too_long",
+   "value": "此處只能編輯 1 MB 以內的文字檔"
+  },
+  {
+   "name": "in_front",
+   "value": "上一層"
+  },
+  {
+   "name": "step_0",
+   "value": "正在傳遞檔案"
+  },
+  {
+   "name": "step_1",
+   "value": "正在檢查簽章"
+  },
+  {
+   "name": "step_2",
+   "value": "HarmonyOS 正在安裝"
+  },
+  {
+   "name": "step_3",
+   "value": "正在清理"
+  },
+  {
+   "name": "delete_ask_data",
+   "value": "刪除後無法復原。"
+  },
+  {
+   "name": "about",
+   "value": "詳細資訊"
+  },
+  {
+   "name": "as_text",
+   "value": "以文字開啟"
+  },
+  {
+   "name": "as_hex",
+   "value": "以十六進位檢視"
+  },
+  {
+   "name": "below_too",
+   "value": "含子資料夾"
+  },
+  {
+   "name": "can_read",
+   "value": "讀取"
+  },
+  {
+   "name": "can_write",
+   "value": "寫入"
+  },
+  {
+   "name": "can_run",
+   "value": "執行"
+  },
+  {
+   "name": "clash",
+   "value": "此處已有同名項目。"
+  },
+  {
+   "name": "copy",
+   "value": "複製"
+  },
+  {
+   "name": "copy_path",
+   "value": "複製路徑"
+  },
+  {
+   "name": "cut",
+   "value": "剪下"
+  },
+  {
+   "name": "deep",
+   "value": "套用至其中所有項目"
+  },
+  {
+   "name": "e_archive",
+   "value": "無法讀取此壓縮檔。"
+  },
+  {
+   "name": "e_itself",
+   "value": "不能將資料夾放入其自身。"
+  },
+  {
+   "name": "e_missing",
+   "value": "檔案或資料夾不存在。"
+  },
+  {
+   "name": "e_name",
+   "value": "無法使用此名稱。"
+  },
+  {
+   "name": "e_read",
+   "value": "無法讀取。"
+  },
+  {
+   "name": "e_secret",
+   "value": "此檔案受 Droidmony 保護。"
+  },
+  {
+   "name": "e_stopped",
+   "value": "已取消"
+  },
+  {
+   "name": "e_table",
+   "value": "無法讀取此資料庫。"
+  },
+  {
+   "name": "go_to",
+   "value": "前往路徑"
+  },
+  {
+   "name": "group",
+   "value": "群組"
+  },
+  {
+   "name": "owner",
+   "value": "擁有者"
+  },
+  {
+   "name": "others",
+   "value": "其他"
+  },
+  {
+   "name": "h_data",
+   "value": "資料檔案夾"
+  },
+  {
+   "name": "h_data_n",
+   "value": "資料檔案夾（%s）"
+  },
+  {
+   "name": "h_db",
+   "value": "資料庫"
+  },
+  {
+   "name": "h_db_n",
+   "value": "資料庫（%s）"
+  },
+  {
+   "name": "h_shared",
+   "value": "共用檔案"
+  },
+  {
+   "name": "h_log",
+   "value": "記錄"
+  },
+  {
+   "name": "h_package",
+   "value": "已安裝的套件"
+  },
+  {
+   "name": "hidden",
+   "value": "顯示隱藏檔案"
+  },
+  {
+   "name": "inside",
+   "value": "內容"
+  },
+  {
+   "name": "inside_n",
+   "value": "%d 個檔案，%d 個資料夾"
+  },
+  {
+   "name": "items",
+   "value": "%d 個項目"
+  },
+  {
+   "name": "picked",
+   "value": "已選取 %d 項"
+  },
+  {
+   "name": "keep_both",
+   "value": "保留兩者"
+  },
+  {
+   "name": "overwrite",
+   "value": "取代"
+  },
+  {
+   "name": "skip",
+   "value": "略過"
+  },
+  {
+   "name": "kind",
+   "value": "類型"
+  },
+  {
+   "name": "size",
+   "value": "大小"
+  },
+  {
+   "name": "time",
+   "value": "修改時間"
+  },
+  {
+   "name": "where",
+   "value": "路徑"
+  },
+  {
+   "name": "leads_to",
+   "value": "連結至"
+  },
+  {
+   "name": "link_note",
+   "value": "輸入連結指向的路徑。連結會建立在目前的資料夾中。"
+  },
+  {
+   "name": "new_link",
+   "value": "新增連結"
+  },
+  {
+   "name": "mark",
+   "value": "加入收藏"
+  },
+  {
+   "name": "unmark",
+   "value": "從收藏移除"
+  },
+  {
+   "name": "marks",
+   "value": "收藏"
+  },
+  {
+   "name": "places",
+   "value": "位置"
+  },
+  {
+   "name": "more",
+   "value": "更多"
+  },
+  {
+   "name": "p_docs",
+   "value": "使用者檔案"
+  },
+  {
+   "name": "p_data",
+   "value": "應用程式資料"
+  },
+  {
+   "name": "p_packages",
+   "value": "已安裝的套件"
+  },
+  {
+   "name": "p_system",
+   "value": "系統"
+  },
+  {
+   "name": "p_config",
+   "value": "系統設定檔"
+  },
+  {
+   "name": "p_vendor",
+   "value": "裝置檔案（vendor）"
+  },
+  {
+   "name": "p_fonts",
+   "value": "字型"
+  },
+  {
+   "name": "p_crashes",
+   "value": "當機記錄"
+  },
+  {
+   "name": "p_tmp",
+   "value": "暫存檔"
+  },
+  {
+   "name": "pack",
+   "value": "壓縮為 ZIP"
+  },
+  {
+   "name": "unpack",
+   "value": "解壓縮"
+  },
+  {
+   "name": "unpack_ask",
+   "value": "內容會解壓縮到此檔案旁的新資料夾中。"
+  },
+  {
+   "name": "paste",
+   "value": "貼上"
+  },
+  {
+   "name": "refresh",
+   "value": "重新整理"
+  },
+  {
+   "name": "select",
+   "value": "選取項目"
+  },
+  {
+   "name": "shared",
+   "value": "儲存位置"
+  },
+  {
+   "name": "shared_note",
+   "value": "來源容器（修改時會複製到此容器）"
+  },
+  {
+   "name": "show_place",
+   "value": "在資料夾中顯示"
+  },
+  {
+   "name": "stopping",
+   "value": "正在取消…"
+  },
+  {
+   "name": "work_out",
+   "value": "計算"
+  },
+  {
+   "name": "working",
+   "value": "處理中…"
+  },
+  {
+   "name": "sort",
+   "value": "排序方式"
+  },
+  {
+   "name": "new",
+   "value": "新增"
+  },
+  {
+   "name": "choose_app",
+   "value": "請選擇應用程式"
+  }
+ ]
+}

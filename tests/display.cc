@@ -47,28 +47,37 @@ int main(){
     h.fd=screen_alloc(h.width,h.height,h.format,h.usage,h.stride,h.size);
     assert(h.fd>=0);
     assert(RegHotPlugCallback(connected,nullptr)==OK && plugged);
-    assert(SW==1080 && SH==2340 && HZ==60);
+    Disp&D=Ds[0];
+    assert(D.SW==1080 && D.SH==2340 && D.HZ==60);
     assert(SetDisplayClientBuffer(0,h,-1)==OK);
     int fd=-1;
-    assert(Commit(0,fd)==OK && fd>=0);
-    pollfd first={fd,POLLIN,0};
-    assert(poll(&first,1,2000)==1 && ready(fd));
-    close(fd);
+    assert(Commit(0,fd)==OK);
+    if(X.synchronous){
+        assert(fd==-1 && X.submits>0 && __atomic_load_n(&X.done,__ATOMIC_ACQUIRE)>=X.submits);
+    } else {
+        assert(fd>=0);
+        pollfd first={fd,POLLIN,0};
+        assert(poll(&first,1,2000)==1 && ready(fd));
+        close(fd);
+    }
     screen_free(h.fd,h.format,h.usage);
     close(h.fd);
-    printf("Buffers, display registration and frame acknowledgement passed (%s)\n",X.mali.fd>=0?"KBASE":X.use_source?"SYNCSOURCE":"TIMELINE");
+    printf("Buffers, display registration and frame acknowledgement passed (%s)\n",X.synchronous?"SYNCHRONOUS":X.mali.fd>=0?"KBASE":X.use_source?"SYNCSOURCE":"TIMELINE");
+    if(X.synchronous)return 0;
     // Commit and multiple layers may request the same sequence. Completion
     // can skip ahead and a caller can close its copy before presentation.
     int before=fd_count();
     for(u64 i=2;i<3002;i+=3){
-        int a=hand(i), b=hand(i), c=hand(i+1), d=hand(i+2);
+        pthread_mutex_lock(&D.M);
+        int a=hand(D,i), b=hand(D,i), c=hand(D,i+1), d=hand(D,i+2);
+        pthread_mutex_unlock(&D.M);
         assert(!ready(a) && !ready(b) && !ready(c) && !ready(d));
         close(a);
-        seq_done(i+1);
+        seq_done(X,i+1);
         assert(ready(b) && ready(c) && !ready(d));
-        seq_done(i);
-        assert(seq_fd(i)==-1 && !ready(d));
-        seq_done(i+2);
+        seq_done(X,i);
+        assert(seq_fd(X,i)==-1 && !ready(d));
+        seq_done(X,i+2);
         assert(ready(d));
         close(b); close(c); close(d);
     }

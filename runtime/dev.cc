@@ -24,7 +24,7 @@ i64 dev_open(const char*g,int fl){ if(pre(g,"/proc/")&&is_qos(g))return arena_ha
   if(eq(g,"/dev/snd/controlC0"))return mixer_open(ce);
   if(eq(g,"/dev/access_token_id"))return sc(N_memfd,(u64)"access_token",ce);
   if(eq(g,"/dev/code_sign"))return sc(N_memfd,(u64)"code_sign",ce);
-  if(eq(g,"/dev/kmsg")){ char b[300]; memcpy(b,root,rootlen); memcpy(b+rootlen,"/../run/kmsg",13); return sc(N_openat,-100,(u64)b,02000000|((fl&3)==0?0:02101),0600); } return -ENOENT; }
+  if(eq(g,"/dev/kmsg")){ if((fl&3)==0)return sc(19,0,fl&02004000); /* hilogd waits for more of it: at the end of a file it would ask again and again, for as long as HarmonyOS runs */ char b[300]; memcpy(b,root,rootlen); memcpy(b+rootlen,"/../run/kmsg",13); return sc(N_openat,-100,(u64)b,02002101,0600); } return -ENOENT; }
 // ashmem on a memfd: the size is the file's, the name is not kept; "from now on only for reading" is the seal against new writable mappings, which every holder of the file can ask about
 // Sealing of signed files (fs-verity and HarmonyOS' own variant of it) is the kernel's work and Android does not let an app ask for it: said to be done; as in a
 // kernel without that check, nothing guards the file afterwards except that it lies in the app's private folder; it keeps a mark, as programs look at its flags later.

@@ -9,6 +9,7 @@ local.properties
 *.o
 # never: firmware, packages, keys, secrets
 *.zip
+!/tools/inside.zip
 *.img
 *.hap
 *.app

@@ -48,6 +48,8 @@ class Version private constructor(private val n: List<Int>) : Comparable<Version
 class Release(val version: Version, val text: String, val page: String, val apk: String, val size: Long) {
     companion object {
         const val SOURCE = "https://github.com/NarYuki/Droidmony"
+        const val PACKAGE = "moe.n4tsu.ash"
+        fun official(packageName: String) = packageName == PACKAGE
         const val ASK = "https://api.github.com/repos/NarYuki/Droidmony/releases?per_page=30"
         fun newer(answer: String, now: Version) = list(answer).filter { it.version > now }
         /** The releases in GitHub's answer, the newest first. Drafts and trials do not count, nor does anything that leads elsewhere. */

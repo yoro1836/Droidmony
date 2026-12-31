@@ -25,16 +25,16 @@ import java.io.File
             for (f in Identity.fields) if (f.key != Identity.SERIAL) edit(when (f.key) { "device.name" -> R.drawable.ic_sell; "device.model" -> R.drawable.ic_phone_android; "device.hardware" -> R.drawable.ic_memory; else -> R.drawable.ic_badge }, l.t(f.text), s[f.key], Identity.original(original, f.key), check = { if (Identity.wrong(f.key, it.trim())) l.t(R.string.not_possible_here) else null }) { set(f.key, it) }
             val f = Identity.field(Identity.SERIAL)!!; edit(R.drawable.ic_key, l.t(f.text), s[f.key], "", check = { if (it.isBlank() || Identity.wrong(f.key, it.trim())) l.t(R.string.n_6_to_32_capitals_and) else null }) { set(f.key, it) }
             tap(R.drawable.ic_refresh, t(R.string.make_a_new_serial_number)) { ask = "serial" }
-            if (!d.pc) { line(R.drawable.ic_signal_cellular_alt, "IMEI", "${Identity.imei(s, 0)}\n${Identity.imei(s, 1)}"); tap(R.drawable.ic_refresh, t(R.string.make_new_imei)) { ask = "imei" } } }
+            if (!d.lies) { line(R.drawable.ic_signal_cellular_alt, "IMEI", "${Identity.imei(s, 0)}\n${Identity.imei(s, 1)}"); tap(R.drawable.ic_refresh, t(R.string.make_new_imei)) { ask = "imei" } } }
         Group(t(R.string.display)) {
-            if (d.pc) {
+            if (d.lies) {
                 val (shortPx, ppi) = remember {
                     val dm = c.resources.displayMetrics
                     val b = c.getSystemService(android.view.WindowManager::class.java).maximumWindowMetrics.bounds
                     minOf(b.width(), b.height()) to Panel.physicalPpi(dm.xdpi, dm.ydpi, dm.densityDpi)
                 }
                 val sizes = Panel.pcSizes(shortPx, ppi)
-                choice(R.drawable.ic_laptop_mac, t(R.string.size_of_the_desktop), listOf(sizes[0] to l.t(R.string.large_text), sizes[1] to l.t(R.string.usual), sizes[2] to l.t(R.string.wide), sizes[3] to l.t(R.string.widest)), Panel.pcChoice(shortPx, ppi, s[Settings.SIZE])) { set(Settings.SIZE, it) }
+                choice(outline(d.kind), t(R.string.size_of_the_desktop), listOf(sizes[0] to l.t(R.string.large_text), sizes[1] to l.t(R.string.usual), sizes[2] to l.t(R.string.wide), sizes[3] to l.t(R.string.widest)), Panel.pcChoice(shortPx, ppi, s[Settings.SIZE])) { set(Settings.SIZE, it) }
                 switch(R.drawable.ic_fullscreen, t(R.string.full_screen), t(R.string.also_beside_the_camera), s.on(Settings.FULL), set = yes(Settings.FULL)) }
             else choice(R.drawable.ic_phone_android, t(R.string.camera_cutout), listOf("auto" to l.t(R.string.cutout_auto), "center" to l.t(R.string.cutout_center), "none" to l.t(R.string.cutout_none)), s[Settings.CUTOUT]) { set(Settings.CUTOUT, it) }
             choice(R.drawable.ic_layers, t(R.string.glass), listOf("0" to l.t(R.string.full), "1" to l.t(R.string.less), "2" to l.t(R.string.least), "firmware" to l.t(R.string.as_the_model)), s[Settings.GLASS]) { set(Settings.GLASS, it) }
@@ -45,7 +45,8 @@ import java.io.File
             if (s.on(Settings.CAMERA)) { choice(R.drawable.ic_palette, t(R.string.colours), Look.all.map { it.id to l.t(it.text) }, s[Settings.LOOK]) { set(Settings.LOOK, it) }
                 row { sh -> var v by remember { mutableFloatStateOf(s.number(Settings.STRENGTH, 100).toFloat()) }; SegmentedListItem(sh, colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceBright), leadingContent = { Sign(R.drawable.ic_contrast) }, supportingContent = { Slider(v, { v = it }, onValueChangeFinished = { set(Settings.STRENGTH, "${v.toInt()}") }, valueRange = 0f..100f) }, trailingContent = { Text("${v.toInt()}%") }) { Text(t(R.string.strength)) } } }
             switch(R.drawable.ic_mic, t(R.string.microphone), null, s.on(Settings.MIC)) { set(Settings.MIC, if (it) "1" else "0"); if (it) home?.ask(Manifest.permission.RECORD_AUDIO) }
-            switch(R.drawable.ic_volume_up, t(R.string.volume_keys_for_harmonyos), t(R.string.its_volume_is_its_own), s.on(Settings.VOLUME), set = yes(Settings.VOLUME)) }
+            switch(R.drawable.ic_volume_up, t(R.string.volume_keys_for_harmonyos), t(R.string.its_volume_is_its_own), s.on(Settings.VOLUME), set = yes(Settings.VOLUME))
+            switch(R.drawable.ic_notifications, t(R.string.notifications_on_android), t(R.string.notifications_on_android_note), s.on(Settings.NOTES)) { set(Settings.NOTES, if (it) "1" else "0"); if (it) askNotes(home) } }
         Group(t(R.string.time_system)) { tap(R.drawable.ic_schedule, t(R.string.time_zone), s[Settings.ZONE].ifEmpty { t(R.string.as_androids_system, java.util.TimeZone.getDefault().id) }) { zones = true } }
         Group(t(R.string.deeper)) {
             tap(R.drawable.ic_tune, t(R.string.parameters), "const.*, persist.* …") { open("para") }

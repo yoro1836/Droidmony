@@ -11,9 +11,10 @@ class Work : Service() {
     private val h = Handler(Looper.getMainLooper()); private var lock: PowerManager.WakeLock? = null; private var wifi: android.net.wifi.WifiManager.WifiLock? = null
     private val notes by lazy { getSystemService(NotificationManager::class.java) }
     override fun onBind(i: Intent?) = null
-    override fun onCreate() { super.onCreate(); notes.createNotificationChannel(NotificationChannel("work", Store.say(this)(R.string.making_containers), NotificationManager.IMPORTANCE_LOW)) }
+    override fun onCreate() { super.onCreate(); Installer.ready(this); notes.createNotificationChannel(NotificationChannel("work", Store.say(this)(R.string.making_containers), NotificationManager.IMPORTANCE_LOW)) }
     override fun onStartCommand(i: Intent?, f: Int, id: Int): Int {
-        val j = now(); val n = note(j); if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC) else startForeground(1, n)
+        val n = note(now()); if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC) else startForeground(1, n)
+        if (i?.action == "apps") Installer.first(this, i.getStringExtra("device")!!, Store.say(this))
         if (i?.action == "stop") Installer.jobs.filter { it.running && it.big }.forEach { it.stop = true }
         if (lock == null) { lock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "msh:work").apply { acquire(6 * 3600_000L) }; @Suppress("DEPRECATION") wifi = applicationContext.getSystemService(android.net.wifi.WifiManager::class.java).createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "msh:work").apply { acquire() }; h.post(tick) }
         return START_NOT_STICKY
@@ -29,5 +30,6 @@ class Work : Service() {
     /** Android gives such work a limited time a day; the work itself goes on as long as the app is in front. */
     override fun onTimeout(id: Int, type: Int) { stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }
     override fun onDestroy() { h.removeCallbacks(tick); lock?.let { if (it.isHeld) it.release() }; wifi?.let { if (it.isHeld) it.release() }; super.onDestroy() }
-    companion object { fun begin(c: Context) { try { c.startForegroundService(Intent(c, Work::class.java)) } catch (e: Exception) { android.util.Log.w("msh", "work", e) } } }
+    companion object { /** `apps`: this container has started, and what was chosen for it can be installed. */
+        fun begin(c: Context, apps: String? = null) { try { c.startForegroundService(Intent(c, Work::class.java).apply { if (apps != null) setAction("apps").putExtra("device", apps) }) } catch (e: Exception) { android.util.Log.w("msh", "work", e) } } }
 }

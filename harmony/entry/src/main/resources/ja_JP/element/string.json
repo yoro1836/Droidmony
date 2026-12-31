@@ -1,0 +1,552 @@
+{
+ "string": [
+  {
+   "name": "label",
+   "value": "Droidmony Tools"
+  },
+  {
+   "name": "home",
+   "value": "概要"
+  },
+  {
+   "name": "apps",
+   "value": "アプリ"
+  },
+  {
+   "name": "files",
+   "value": "ファイル"
+  },
+  {
+   "name": "running_in",
+   "value": "Droidmony %sで動作中"
+  },
+  {
+   "name": "system",
+   "value": "HarmonyOS"
+  },
+  {
+   "name": "android",
+   "value": "Android"
+  },
+  {
+   "name": "free",
+   "value": "空き容量"
+  },
+  {
+   "name": "install",
+   "value": "パッケージをインストール"
+  },
+  {
+   "name": "browse",
+   "value": "システムファイル"
+  },
+  {
+   "name": "changes",
+   "value": "変更したファイル"
+  },
+  {
+   "name": "changes_none",
+   "value": "変更したシステムファイルはありません"
+  },
+  {
+   "name": "changes_some",
+   "value": "%d件を変更。元のファイルは保管してあります"
+  },
+  {
+   "name": "restart",
+   "value": "HarmonyOSを再起動"
+  },
+  {
+   "name": "restart_note",
+   "value": "システムファイルの変更の多くは、再起動後に反映されます"
+  },
+  {
+   "name": "restart_ask",
+   "value": "開いているアプリは終了します。"
+  },
+  {
+   "name": "cancel",
+   "value": "キャンセル"
+  },
+  {
+   "name": "no_door",
+   "value": "Droidmonyから応答がありません"
+  },
+  {
+   "name": "no_door_note",
+   "value": "このアプリはDroidmonyのコンテナ内で動作します。Android側のDroidmonyが古い場合は更新してください。"
+  },
+  {
+   "name": "again",
+   "value": "再試行"
+  },
+  {
+   "name": "added",
+   "value": "追加したもの"
+  },
+  {
+   "name": "all",
+   "value": "すべて"
+  },
+  {
+   "name": "search",
+   "value": "検索"
+  },
+  {
+   "name": "nothing",
+   "value": "項目がありません"
+  },
+  {
+   "name": "open",
+   "value": "開く"
+  },
+  {
+   "name": "uninstall",
+   "value": "アンインストール"
+  },
+  {
+   "name": "uninstall_ask",
+   "value": "アプリとそのデータを削除します。"
+  },
+  {
+   "name": "signed",
+   "value": "署名あり"
+  },
+  {
+   "name": "unsigned",
+   "value": "署名なし。Droidmonyが署名します"
+  },
+  {
+   "name": "permissions",
+   "value": "要求する権限"
+  },
+  {
+   "name": "grant",
+   "value": "制限付きの権限を許可"
+  },
+  {
+   "name": "do_install",
+   "value": "インストール"
+  },
+  {
+   "name": "reading",
+   "value": "パッケージを読み込んでいます…"
+  },
+  {
+   "name": "installed",
+   "value": "インストールしました"
+  },
+  {
+   "name": "failed",
+   "value": "失敗しました"
+  },
+  {
+   "name": "close",
+   "value": "閉じる"
+  },
+  {
+   "name": "root",
+   "value": "ルート"
+  },
+  {
+   "name": "add_file",
+   "value": "ファイルを追加"
+  },
+  {
+   "name": "new_file",
+   "value": "新しいテキストファイル"
+  },
+  {
+   "name": "new_folder",
+   "value": "新しいフォルダー"
+  },
+  {
+   "name": "name",
+   "value": "名前"
+  },
+  {
+   "name": "create",
+   "value": "作成"
+  },
+  {
+   "name": "rename",
+   "value": "名前を変更"
+  },
+  {
+   "name": "delete",
+   "value": "削除"
+  },
+  {
+   "name": "delete_ask",
+   "value": "システムファイルの元の内容は保管され、復元できます。"
+  },
+  {
+   "name": "save",
+   "value": "保存"
+  },
+  {
+   "name": "saved",
+   "value": "保存しました"
+  },
+  {
+   "name": "unsaved",
+   "value": "変更を破棄しますか？"
+  },
+  {
+   "name": "discard",
+   "value": "破棄"
+  },
+  {
+   "name": "export",
+   "value": "コピーを保存"
+  },
+  {
+   "name": "replace",
+   "value": "ファイルで置き換え"
+  },
+  {
+   "name": "restore",
+   "value": "元に戻す"
+  },
+  {
+   "name": "restored",
+   "value": "元に戻しました"
+  },
+  {
+   "name": "mode",
+   "value": "アクセス権"
+  },
+  {
+   "name": "done",
+   "value": "完了しました"
+  },
+  {
+   "name": "too_long",
+   "value": "ここで編集できるのは1 MBまでのテキストファイルです"
+  },
+  {
+   "name": "in_front",
+   "value": "上の階層へ"
+  },
+  {
+   "name": "step_0",
+   "value": "ファイルを渡しています"
+  },
+  {
+   "name": "step_1",
+   "value": "署名を確認しています"
+  },
+  {
+   "name": "step_2",
+   "value": "HarmonyOSがインストールしています"
+  },
+  {
+   "name": "step_3",
+   "value": "後片付けをしています"
+  },
+  {
+   "name": "delete_ask_data",
+   "value": "元に戻すことはできません。"
+  },
+  {
+   "name": "about",
+   "value": "詳細"
+  },
+  {
+   "name": "as_text",
+   "value": "テキストとして開く"
+  },
+  {
+   "name": "as_hex",
+   "value": "16進数で表示"
+  },
+  {
+   "name": "below_too",
+   "value": "下の階層も"
+  },
+  {
+   "name": "can_read",
+   "value": "読み取り"
+  },
+  {
+   "name": "can_write",
+   "value": "書き込み"
+  },
+  {
+   "name": "can_run",
+   "value": "実行"
+  },
+  {
+   "name": "clash",
+   "value": "同じ名前の項目がすでにあります。"
+  },
+  {
+   "name": "copy",
+   "value": "コピー"
+  },
+  {
+   "name": "copy_path",
+   "value": "パスをコピー"
+  },
+  {
+   "name": "cut",
+   "value": "切り取り"
+  },
+  {
+   "name": "deep",
+   "value": "フォルダー内のすべてに適用"
+  },
+  {
+   "name": "e_archive",
+   "value": "このアーカイブは読み込めません。"
+  },
+  {
+   "name": "e_itself",
+   "value": "フォルダーをそのフォルダー自身の中には入れられません。"
+  },
+  {
+   "name": "e_missing",
+   "value": "ファイルまたはフォルダーが見つかりません。"
+  },
+  {
+   "name": "e_name",
+   "value": "この名前は使えません。"
+  },
+  {
+   "name": "e_read",
+   "value": "読み込めませんでした。"
+  },
+  {
+   "name": "e_secret",
+   "value": "Droidmonyが保護しているファイルです。"
+  },
+  {
+   "name": "e_stopped",
+   "value": "キャンセルしました"
+  },
+  {
+   "name": "e_table",
+   "value": "このデータベースは読み込めません。"
+  },
+  {
+   "name": "go_to",
+   "value": "パスを指定して移動"
+  },
+  {
+   "name": "group",
+   "value": "グループ"
+  },
+  {
+   "name": "owner",
+   "value": "所有者"
+  },
+  {
+   "name": "others",
+   "value": "その他"
+  },
+  {
+   "name": "h_data",
+   "value": "データフォルダー"
+  },
+  {
+   "name": "h_data_n",
+   "value": "データフォルダー（%s）"
+  },
+  {
+   "name": "h_db",
+   "value": "データベース"
+  },
+  {
+   "name": "h_db_n",
+   "value": "データベース（%s）"
+  },
+  {
+   "name": "h_shared",
+   "value": "共有ファイル"
+  },
+  {
+   "name": "h_log",
+   "value": "ログ"
+  },
+  {
+   "name": "h_package",
+   "value": "インストールされたパッケージ"
+  },
+  {
+   "name": "hidden",
+   "value": "隠しファイルを表示"
+  },
+  {
+   "name": "inside",
+   "value": "内容"
+  },
+  {
+   "name": "inside_n",
+   "value": "ファイル%d件、フォルダー%d件"
+  },
+  {
+   "name": "items",
+   "value": "%d項目"
+  },
+  {
+   "name": "picked",
+   "value": "%d件を選択中"
+  },
+  {
+   "name": "keep_both",
+   "value": "両方を残す"
+  },
+  {
+   "name": "overwrite",
+   "value": "置き換える"
+  },
+  {
+   "name": "skip",
+   "value": "スキップ"
+  },
+  {
+   "name": "kind",
+   "value": "種類"
+  },
+  {
+   "name": "size",
+   "value": "サイズ"
+  },
+  {
+   "name": "time",
+   "value": "更新日時"
+  },
+  {
+   "name": "where",
+   "value": "パス"
+  },
+  {
+   "name": "leads_to",
+   "value": "リンク先"
+  },
+  {
+   "name": "link_note",
+   "value": "リンク先のパスを入力してください。リンクは表示中のフォルダーに作成されます。"
+  },
+  {
+   "name": "new_link",
+   "value": "新しいリンク"
+  },
+  {
+   "name": "mark",
+   "value": "お気に入りに追加"
+  },
+  {
+   "name": "unmark",
+   "value": "お気に入りから削除"
+  },
+  {
+   "name": "marks",
+   "value": "お気に入り"
+  },
+  {
+   "name": "places",
+   "value": "場所"
+  },
+  {
+   "name": "more",
+   "value": "その他の操作"
+  },
+  {
+   "name": "p_docs",
+   "value": "ユーザーのファイル"
+  },
+  {
+   "name": "p_data",
+   "value": "アプリのデータ"
+  },
+  {
+   "name": "p_packages",
+   "value": "インストール済みパッケージ"
+  },
+  {
+   "name": "p_system",
+   "value": "システム"
+  },
+  {
+   "name": "p_config",
+   "value": "システムの設定ファイル"
+  },
+  {
+   "name": "p_vendor",
+   "value": "機種別のファイル（vendor）"
+  },
+  {
+   "name": "p_fonts",
+   "value": "フォント"
+  },
+  {
+   "name": "p_crashes",
+   "value": "クラッシュの記録"
+  },
+  {
+   "name": "p_tmp",
+   "value": "一時ファイル"
+  },
+  {
+   "name": "pack",
+   "value": "ZIPに圧縮"
+  },
+  {
+   "name": "unpack",
+   "value": "展開"
+  },
+  {
+   "name": "unpack_ask",
+   "value": "このファイルと同じ場所に新しいフォルダーを作り、そこに展開します。"
+  },
+  {
+   "name": "paste",
+   "value": "貼り付け"
+  },
+  {
+   "name": "refresh",
+   "value": "再読み込み"
+  },
+  {
+   "name": "select",
+   "value": "項目を選択"
+  },
+  {
+   "name": "shared",
+   "value": "保存場所"
+  },
+  {
+   "name": "shared_note",
+   "value": "複製元のコンテナ（変更すると、このコンテナにコピーされます）"
+  },
+  {
+   "name": "show_place",
+   "value": "フォルダーを表示"
+  },
+  {
+   "name": "stopping",
+   "value": "キャンセルしています…"
+  },
+  {
+   "name": "work_out",
+   "value": "計算する"
+  },
+  {
+   "name": "working",
+   "value": "処理中…"
+  },
+  {
+   "name": "sort",
+   "value": "並べ替え"
+  },
+  {
+   "name": "new",
+   "value": "新規作成"
+  },
+  {
+   "name": "choose_app",
+   "value": "アプリを選んでください"
+  }
+ ]
+}

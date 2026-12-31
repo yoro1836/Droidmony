@@ -38,6 +38,7 @@
     <activity android:name=".Menu" android:process=":home" android:exported="false" android:taskAffinity="moe.n4tsu.ash.screen" android:excludeFromRecents="true" android:theme="@style/Over" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|layoutDirection|locale|fontScale"/>
     <!-- HarmonyOS goes on while another app is in front -->
     <service android:name=".Running" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Runs the operating system of a container the user has started"/></service>
+    <receiver android:name=".Notices$Dropped" android:exported="false"/>
     <service android:name=".Work" android:process=":home" android:exported="false" android:foregroundServiceType="dataSync"/>
   </application>
 </manifest>

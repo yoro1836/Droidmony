@@ -101,9 +101,11 @@ static void unpack(int fd,const char*from,const char*as,const char*out,const cha
   else if(x==0xef53){ u32 lg,inc; memcpy(&lg,h+24,4); memcpy(&i.per,h+40,4); memcpy(&i.first,h+20,4); u16 is,ds; memcpy(&is,h+88,2); memcpy(&ds,h+254,2); memcpy(&inc,h+96,4); i.ext=true; i.bs=lg<7?1024u<<lg:0; i.isz=is; i.wide=inc&0x80; i.dsz=i.wide?ds:32; root=2; if(!i.bs||!i.per||is<128||i.dsz<32||inc&~(u32)(0x2|0x40|0x80|0x200|0x8000|0x2000))snprintf(j.err,sizeof j.err,"a newer kind of ext4 (%x)",inc); else ok=true; }
   else snprintf(j.err,sizeof j.err,"not a file system that is known here");
   char path[1100],in[1100]; if(strlen(out)+strlen(from)+strlen(as)>300){ ok=false; } if(ok){ int len=snprintf(path,sizeof path,"%s%s",out,as),il=snprintf(in,sizeof in,"%s",as);
-    if(*from){ // one folder of the image only
-      Node n; node(i,root,n); u8*b=(u8*)malloc(n.size+1); Out o{-1,b,n.size,0}; ok=false; if(n.size<1<<20&&data(j,n,o)&&!i.ext)for(u64 at=0;at<o.len&&!ok;at+=4096){ u8*p=b+at; u32 room=o.len-at<4096?o.len-at:4096; u16 fo; memcpy(&fo,p+8,2); for(u32 k=0;k<fo/12u&&fo<=room;k++){ u64 id; u16 no; memcpy(&id,p+12*k,8); memcpy(&no,p+12*k+8,2); if(no<room&&strlen(from)<=room-no&&!strncmp((char*)p+no,from,strlen(from))&&(no+strlen(from)==room||!p[no+strlen(from)]||k+1<fo/12u&&[&]{ u16 q; memcpy(&q,p+12*k+20,2); return q==no+strlen(from); }())){ root=id; ok=true; break; } } } free(b);
-      if(!ok)snprintf(j.err,sizeof j.err,"no folder %s",from); else { len+=snprintf(path+len,sizeof path-len,"/%s",from); il+=snprintf(in+il,sizeof in-il,"/%s",from); } }
+    for(const char*f=from;ok&&*f;){ // one folder of the image only, "system" or "app/Name"
+      char w[300]; u32 wl=strcspn(f,"/"); memcpy(w,f,wl); w[wl]=0; f+=wl; while(*f=='/')f++;
+      Node n; if(!node(i,root,n)||n.size>=1<<20)n.size=0; u8*b=(u8*)malloc(n.size+1); Out o{-1,b,n.size,0}; ok=false; if(n.size<1<<20&&data(j,n,o)&&!i.ext)for(u64 at=0;at<o.len&&!ok;at+=4096){ u8*p=b+at; u32 room=o.len-at<4096?o.len-at:4096; u16 fo; memcpy(&fo,p+8,2); for(u32 k=0;k<fo/12u&&fo<=room;k++){ u64 id; u16 no; memcpy(&id,p+12*k,8); memcpy(&no,p+12*k+8,2); if(no<room&&wl<=room-no&&!strncmp((char*)p+no,w,wl)&&(no+wl==room||!p[no+wl]||k+1<fo/12u&&[&]{ u16 q; memcpy(&q,p+12*k+20,2); return q==no+wl; }())){ root=id; ok=true; break; } } } free(b);
+      if(!ok)snprintf(j.err,sizeof j.err,"no folder %s",from); }
+    if(ok&&*from){ len+=snprintf(path+len,sizeof path-len,"/%s",from); il+=snprintf(in+il,sizeof in-il,"/%s",from); }
     if(ok){ for(char*q=path+strlen(out)+1;*q;q++)if(*q=='/'){ *q=0; mkdir(path,0700); *q='/'; } folder(j,root,path,len,in,il,0); } }
 #ifdef POSIX_FADV_DONTNEED
   posix_fadvise(fd,0,0,POSIX_FADV_DONTNEED);

@@ -12,6 +12,7 @@
     <string name="create_a_container">إنشاء حاوية</string>
     <string name="done">تم</string>
     <string name="welcome_to_droidmony">مرحبًا بك في Droidmony</string>
+    <string name="free_and_open_source_note">مجاني ومفتوح المصدر · %1$s</string>
     <string name="requirements">المتطلبات</string>
     <string name="what_it_takes_to_run">ما يلزم لتشغيل HarmonyOS.</string>
     <string name="chip">المعالج</string>
@@ -27,7 +28,7 @@
     <string name="free_space">المساحة المتاحة</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · المطلوب %2$s</string>
-    <string name="only_adreno_and_mali_are_supported">يستطيع HarmonyOS رسم شاشته على Adreno (Snapdragon)، ومعالجات Mali أو Immortalis الأحدث بدءًا من Mali-G310 وG610 وG710، وXclipse مع عقدة amdgpu متاحة.</string>
+    <string name="only_adreno_and_mali_are_supported">يستطيع HarmonyOS رسم شاشته على Adreno (Snapdragon) وMali-G76 (Kirin 990) ومعالجات Mali أو Immortalis الأحدث بدءًا من Mali-G310 وG610 وG710، وXclipse التجريبي مع عقدة amdgpu متاحة.</string>
     <string name="linux_4_19_or_newer">مطلوب Linux 4.19 أو أحدث.</string>
     <string name="not_enough_memory">الذاكرة غير كافية</string>
     <string name="memory_too_low">يلزم توفر 6 GB من الذاكرة على الأقل. في الأجهزة ذات الذاكرة الأقل، يغلق Android تطبيق Droidmony أثناء تشغيل HarmonyOS.</string>
@@ -75,6 +76,13 @@
     <string name="n_2_the_switch">2. المفتاح</string>
     <string name="if_the_switch_is_not">إذا لم يكن المفتاح موجودًا</string>
     <string name="developer_options_stay_on_switched">تبقى خيارات المطوّر مفعّلة؛ فعند إيقافها يعيد Android القيود. القيد المرفوع عبر device_config وحده لا يظهر هنا.</string>
+    <string name="adb_expected_output_note">عند النجاح يطبع الأمر false و2147483647. إذا ظهر خطأ صلاحية فقد منع النظام الكتابة؛ وبعض الأجهزة تحتاج إلى إعادة التشغيل.</string>
+    <string name="adb_hint_oplus">OPPO / OnePlus / realme: بدّل لغة النظام مؤقتًا إلى الإنجليزية، وفعّل “Disable permission monitoring” في خيارات المطوّر قبل تشغيل الأمر، ثم أعد اللغة كما كانت.</string>
+    <string name="adb_hint_xiaomi">Xiaomi / Redmi / POCO: فعّل «تصحيح أخطاء USB (إعدادات الأمان)» في خيارات المطوّر وإلا سيرفض النظام كتابة الإعداد.</string>
+    <string name="adb_hint_huawei">HUAWEI / HONOR: فعّل «السماح بتصحيح أخطاء ADB في وضع الشحن فقط» في خيارات المطوّر حتى لا يفشل تنفيذ أوامر ADB.</string>
+    <string name="adb_hint_vivo">vivo / iQOO: إذا ظهر رفض الصلاحية، ففعّل أذونات أمان USB في خيارات المطوّر أولًا.</string>
+    <string name="current_setting_value">القيمة الحالية المقروءة</string>
+    <string name="not_set">غير مضبوط</string>
     <string name="copy">نسخ</string>
     <string name="with_adb_from_a_computer">عبر adb من كمبيوتر</string>
     <string name="copy_the_command">انسخ الأمر</string>
@@ -244,6 +252,7 @@
     <string name="no_hap_inside">لا يوجد ملف HAP بالداخل</string>
     <string name="packages_without_a_signature_need">تحتاج الحزم غير الموقّعة إلى تشغيل HarmonyOS مرة أخرى</string>
     <string name="the_same_app_is_there">التطبيق نفسه موجود بتوقيع مختلف؛ أزل تثبيته أولًا.</string>
+    <string name="harmonyos_could_not_ask_huawei">قبل التثبيت يسأل HarmonyOS هذا شركة HUAWEI عمّا إذا كان الجهاز مقفلًا بسبب فقدانه. لم يصل رد، فرُفض التثبيت.</string>
     <string name="android_has_too_little_free">المساحة الحرة في Android قليلة جدًا. وفّر 200 MB على الأقل ثم حاول مجددًا.</string>
     <string name="a_file_the_container_needs">ملف تحتاجه الحاوية مفقود.</string>
     <string name="the_files_droidmony_brings_cannot">تعذّر قراءة الملفات المرفقة مع Droidmony. أعد تثبيت Droidmony.</string>
@@ -257,6 +266,24 @@
 
     <!-- ==== Page of a container ==== -->
 
+    <string name="download_and_save_package">تنزيل الحزمة وحفظها</string>
+    <string name="local_firmware_packages">حزم firmware المحلية</string>
+    <string name="local_firmware_packages_note">إدارة حزم التحديث المخزّنة مؤقتًا والتنزيلات غير المكتملة</string>
+    <string name="firmware_cache_folder_note">محفوظة في %1$s لتبقى الحزم بعد إعادة التثبيت</string>
+    <string name="keep_firmware_zip">الاحتفاظ بحزمة firmware</string>
+    <string name="keep_firmware_zip_note">يدعم استئناف التنزيل على مستوى البايت عند الانقطاع وإعادة الاستخدام بين الحاويات</string>
+    <string name="add_firmware_folder">إضافة مجلد للفحص</string>
+    <string name="add_firmware_folder_note">امنح حق القراءة لمجلد موجود مثل Download/Droidmony</string>
+    <string name="no_local_firmware">لا توجد حزم firmware محفوظة</string>
+    <string name="no_local_firmware_note">فعّل «الاحتفاظ بحزمة firmware» أثناء التنزيل، أو أضف مجلدًا يحتوي على update_full_base.zip.</string>
+    <string name="saved_firmware_list">الحزم المحفوظة</string>
+    <string name="incomplete_downloads">التنزيلات غير المكتملة (قابلة للاستئناف)</string>
+    <string name="resume_progress_line">تم تنزيل %1$s من %2$s</string>
+    <string name="discard_partial_download">تجاهل التنزيل غير المكتمل</string>
+    <string name="cached_firmware_found">وُجد %1$s مخزّن مؤقتًا — سيُفك مباشرة دون إعادة التنزيل.</string>
+    <string name="resume_available_notice">تم تنزيل %1$s من %2$s — سيُستأنف من حيث توقف.</string>
+    <string name="using_cached_package">مخزّنة على الهاتف</string>
+    <string name="switch_to_stream_install">التبديل إلى التثبيت المتدفق (يوفر %1$s)</string>
     <string name="n_1_to_40_characters">من 1 إلى 40 حرفًا</string>
     <!-- %1$s: name of the container -->
     <string name="delete">حذف «%1$s»؟</string>
@@ -372,9 +399,49 @@
 
     <!-- ==== Apps of a container ==== -->
 
+    <string name="upgrade_details">ما غيّرته الترقية</string>
+    <string name="what_has_changed">ما الذي تغيّر</string>
+    <string name="changed_system_files">ملفات النظام المتغيّرة</string>
+    <string name="apps_data_and_settings_were">لم تتغيّر التطبيقات والبيانات والإعدادات.</string>
+    <string name="no_list_of_files">لا توجد قائمة بالملفات المتغيّرة</string>
+    <string name="which_files_an_upgrade_changes">تُسجَّل الملفات التي تغيّرها الترقية بدءًا من Droidmony 0.1.1.</string>
+    <string name="no_file_has_changed">لم يتغيّر أي ملف نظام</string>
+    <!-- %1$s: name of a file -->
+    <string name="file_added">أُضيف: %1$s</string>
+    <!-- %1$s: name of a file -->
+    <string name="file_changed">تغيّر: %1$s</string>
+    <!-- %1$s: name of a file -->
+    <string name="file_removed">أُزيل: %1$s</string>
+    <string name="area_gpu">مشغّل GPU</string>
+    <string name="area_screen">الشاشة</string>
+    <string name="area_sound">الصوت</string>
+    <string name="area_video">تشغيل الفيديو</string>
+    <string name="area_camera">الكاميرا</string>
+    <string name="area_wifi">Wi-Fi</string>
+    <string name="area_sim">SIM والشبكة المحمولة</string>
+    <string name="area_security">شريحة الأمان وفتح القفل</string>
+    <string name="area_mouse">الفأرة ولوحة اللمس</string>
+    <string name="area_library">مكتبة C</string>
+    <string name="area_start">بدء التشغيل والخدمات</string>
+    <string name="area_recovery">الاسترداد</string>
     <string name="uninstall">إزالة التثبيت؟</string>
     <string name="uninstall_apps">إزالة التثبيت</string>
     <string name="refresh">تحديث</string>
+    <string name="preload_apps">التطبيقات المثبتة مسبقًا</string>
+    <string name="preload_apps_note">أضف تطبيقات الشركات الأخرى التي تأتي مع أجهزة HUAWEI، مثل Taobao وDouyin</string>
+    <string name="preload_about">تُنزَّل من خادم HUAWEI الأجزاء اللازمة للتطبيقات المختارة فقط، وتُثبَّت بتوقيعها الأصلي.</string>
+    <string name="preload_made">تاريخ القائمة: %1$s</string>
+    <string name="preload_zip">استخدام ملف zip لديك</string>
+    <string name="preload_zip_note">التطبيقات الموجودة في ملف update_full_preload_….zip المختار لا تُنزَّل</string>
+    <string name="preload_zip_used">تُقرأ %1$s من التطبيقات من ملف zip المختار</string>
+    <string name="preload_zip_unknown">لا يعرف Droidmony هذه الحزمة.</string>
+    <string name="preload_add">إضافة %1$s · %2$s</string>
+    <string name="preload_there">مثبَّت</string>
+    <string name="preload_failed">تعذّر تثبيت: %1$s</string>
+    <string name="preload_which">ما التطبيقات التي تريدها؟</string>
+    <string name="preload_which_note">تطبيقات الشركات الأخرى التي تأتي مع أجهزة HUAWEI. يمكنك المتابعة دون اختيار أي منها.</string>
+    <string name="preload_first">بعد اكتمال أول تشغيل لنظام HarmonyOS، يُنزّل Droidmony التطبيقات المختارة من خادم HUAWEI ويثبّتها. عند استخدام بيانات الجوّال ينتظر الاتصال بشبكة Wi-Fi.</string>
+    <string name="preload_waiting">لم يُثبَّت بعد %1$s من التطبيقات المختارة. تُثبَّت عندما يعمل HarmonyOS ويكون الهاتف متصلًا بشبكة Wi-Fi.</string>
     <string name="install_hap_apps">تثبيت HAP</string>
     <string name="harmonyos_is_not_running">HarmonyOS غير قيد التشغيل</string>
     <string name="its_own_bundle_manager_installs">مدير الحزم الخاص به يثبّت التطبيقات، لذا يجب أن يكون قيد التشغيل.</string>
@@ -387,6 +454,15 @@
 
     <!-- ==== Files ==== -->
 
+    <string name="keep_original_signature">الإبقاء على التوقيع الأصلي</string>
+    <string name="keep_original_signature_note">لا تُعِد توقيع حزم HAP الموقّعة عند فشل التثبيت؛ اعرض الخطأ بدلًا من ذلك.</string>
+    <string name="import_trusted_ca">استيراد شهادة الجذر الموثوقة (CA)</string>
+    <string name="import_trusted_ca_note">شهادة .cer/.pem عامة فقط؛ تسري بعد إعادة تشغيل HarmonyOS.</string>
+    <string name="ca_imported_restart">تم استيراد CA (%1$s). أعد تشغيل HarmonyOS للتطبيق.</string>
+    <string name="original_signature_kept_failed">أُبقي على التوقيع الأصلي (دون إعادة توقيع).</string>
+    <string name="original_signature_kept_profile_hint">أُبقي على التوقيع الأصلي (دون إعادة توقيع). عدم تطابق Cert/Profile/UDID: أضف UDID هذه الحاوية إلى Profile أو استخدم توقيع Release.</string>
+    <string name="original_signature_kept_delivery_devmode">أُبقي على التوقيع الأصلي (دون إعادة توقيع). اجتاز Profile فحص UDID، لكن فشل التسليم (9568404). وضع المطوّر متوقف — فعّله في النظام ← وضع المطوّر، وأعد تشغيل HarmonyOS، ثم حاول مجددًا.</string>
+    <string name="original_signature_kept_delivery_hint">أُبقي على التوقيع الأصلي (دون إعادة توقيع). اجتاز Profile فحص UDID، لكن فشل التسليم (9568404 — خطأ في مسار أو صلاحيات profile الخاص بـ installd/code_sign/debug).</string>
     <!-- %1$s: a number -->
     <string name="added_files">تمت إضافة %1$s</string>
     <string name="add_a_file_to_this">إضافة ملف إلى هذا المجلد</string>
@@ -483,6 +559,9 @@
     <string name="not_possible_here">غير متاح هنا</string>
     <string name="n_6_to_32_capitals_and">من 6 إلى 32 حرفًا كبيرًا ورقمًا</string>
     <string name="make_a_new_serial_number">إنشاء رقم تسلسلي جديد</string>
+    <string name="new_imei">IMEI جديد؟</string>
+    <string name="both_imei_are_replaced">يحصل HarmonyOS على رقمي IMEI وMEID جديدين عشوائيين. قد تعتبر التطبيقات ذلك جهازًا آخر. لا يتغيّر IMEI الخاص بالهاتف.</string>
+    <string name="make_new_imei">إنشاء IMEI جديد</string>
     <string name="display">العرض</string>
     <string name="size_of_the_desktop">حجم سطح المكتب</string>
     <string name="large_text">نص كبير</string>
@@ -491,6 +570,10 @@
     <string name="widest">الأعرض</string>
     <string name="full_screen">ملء الشاشة</string>
     <string name="also_beside_the_camera">وكذلك بجانب الكاميرا</string>
+    <string name="camera_cutout">فتحة الكاميرا</string>
+    <string name="cutout_auto">الهاتف</string>
+    <string name="cutout_center">ثقب في المنتصف</string>
+    <string name="cutout_none">بلا</string>
     <string name="glass">زجاجي</string>
     <string name="full">كامل</string>
     <string name="less">أقل</string>
@@ -505,6 +588,9 @@
     <string name="microphone">الميكروفون</string>
     <string name="volume_keys_for_harmonyos">أزرار الصوت لـ HarmonyOS</string>
     <string name="its_volume_is_its_own">مستوى صوته مستقل ضمن حدود Android</string>
+    <string name="notifications_on_android">الإشعارات على Android</string>
+    <string name="notifications_on_android_note">تظهر إشعارات HarmonyOS ضمن إشعارات Android</string>
+    <string name="silent_notifications">%1$s، صامت</string>
     <string name="time_system">الوقت</string>
     <string name="time_zone">المنطقة الزمنية</string>
     <!-- %1$s: name of a time zone -->
@@ -538,6 +624,23 @@
     <!-- %1$s: version of Droidmony -->
     <string name="version_settings">الإصدار %1$s</string>
     <string name="start_the_last_container_with">تشغيل آخر حاوية مع التطبيق</string>
+    <string name="update_droidmony">تحديثات Droidmony</string>
+    <string name="check_for_updates">التحقق من التحديثات</string>
+    <string name="asking_github">جارٍ سؤال GitHub</string>
+    <string name="this_is_the_newest_version">أحدث إصدار مثبّت</string>
+    <string name="github_could_not_be_reached">تعذّر الوصول إلى GitHub</string>
+    <string name="check_when_the_app_starts">التحقق عند بدء التطبيق</string>
+    <string name="see_what_is_new">اطّلع على الجديد</string>
+    <!-- %1$s: version of Droidmony -->
+    <string name="droidmony_is_available">الإصدار Droidmony %1$s متاح</string>
+    <!-- Headings of a release's text -->
+    <string name="before_updating">قبل التحديث</string>
+    <string name="new_in_it">الجديد</string>
+    <string name="fixed_in_it">المُصلَح</string>
+    <string name="container_system">نظام الحاوية</string>
+    <string name="known_issues">مشكلات معروفة</string>
+    <!-- Name of the kind of notification, in Android's settings -->
+    <string name="updates_of_droidmony">تحديثات Droidmony</string>
     <string name="menu_over_harmonyos">القائمة فوق HarmonyOS</string>
     <string name="if_three_fingers_already_do_settings">إذا كانت الأصابع الثلاثة تنفّذ إجراءً آخر في Android، فاختر الزر؛ ويمكن سحبه إلى أي مكان على الشاشة.</string>
     <string name="open_it_with">فتحها عبر</string>
@@ -553,7 +656,8 @@
     <string name="shizuku_not_running">غير قيد التشغيل</string>
     <string name="all_in_androids_settings">الكل في إعدادات Android</string>
     <string name="about_droidmony">حول Droidmony</string>
-    <string name="runs_harmonyos_own_programs_as">يشغّل برامج HarmonyOS الأصلية كعمليات عادية لتطبيق Android؛ دون آلة افتراضية ودون root. الـ firmware خاص بـ HUAWEI وليس جزءًا من التطبيق، والتطبيق غير مطوّر أو معتمد من HUAWEI.</string>
+    <string name="runs_harmonyos_own_programs_as">يشغّل برامج HarmonyOS الأصلية كعمليات عادية لتطبيق Android؛ دون آلة افتراضية ودون root. الـ firmware خاص بـ HUAWEI وليس جزءًا من التطبيق، والتطبيق غير مطوّر أو معتمد من HUAWEI. برنامج مجاني ومفتوح المصدر (AGPL-3.0)، والإصدارات الرسمية متاحة مجانًا على GitHub.</string>
+    <string name="unofficial_package">حزمة غير رسمية</string>
     <string name="licenses">التراخيص</string>
     <string name="go_through_the_setup_again">إعادة خطوات الإعداد</string>
 
@@ -564,6 +668,7 @@
     <string name="license_droidmony">Droidmony برمجية مفتوحة المصدر صادرة بموجب رخصة GNU Affero General Public License v3.0. يمكنك استخدامها وتعديلها ومشاركتها وفق شروط تلك الرخصة، وتأتي دون أي ضمان.</string>
     <string name="licenses_inside_the_app">داخل التطبيق</string>
     <string name="license_mesa">Turnip وzink وEGL وOpenGL ES: تعريفات GPU، معدّلة لصالح Droidmony</string>
+    <string name="license_panvk_kbase">رِقَع تُشغّل PanVK من Mesa على مشغّل النواة الموجود في هواتف GPU Mali</string>
     <string name="license_openharmony_huks">مخزن المفاتيح، معدّل لصالح Droidmony</string>
     <string name="license_openharmony_drivers_peripheral">رمز PIN ومصادقة المستخدم، معدّلة لصالح Droidmony</string>
     <string name="license_openharmony_drivers_interface">كيفية استدعاء HarmonyOS لتعريفاته، مع ترويسات تعريف الصوت</string>
@@ -603,6 +708,32 @@
     <string name="upgrading_the_container">جارٍ ترقية الحاوية</string>
     <!-- %1$s: version of Droidmony -->
     <string name="harmonyos_system_files_are_being">يتم تحديث ملفات نظام HarmonyOS لتتوافق مع Droidmony %1$s، وتبقى التطبيقات والبيانات كما هي.\n\nسيبدأ HarmonyOS تلقائيًا بعد ذلك.</string>
+    <!-- %1$s: programs started so far; %2$s: milestones reached; %3$s: milestones in all -->
+    <string name="programs_and_steps">البرامج %1$s · الخطوات %2$s/%3$s</string>
+    <!-- %1$s: seconds since the start; %2$s: load of the processor; %3$s: memory in use, like 1.2 GB -->
+    <string name="seconds_cpu_memory">%1$s ثانية   المعالج %2$s%%   %3$s</string>
+    <string name="the_container_will_be_upgraded">سيتم ترقية الحاوية</string>
+    <!-- %1$s: version of Droidmony -->
+    <string name="upgrade_begins_soon">ستُحدَّث ملفات نظام HarmonyOS إلى Droidmony %1$s. تبقى التطبيقات والبيانات كما هي.\n\nإذا ألغيت، لن يبدأ HarmonyOS. وسيُطلب منك مجددًا عند التشغيل التالي.</string>
+    <string name="tap_the_screen_to_cancel">اضغط على الشاشة للإلغاء</string>
+    <!-- %1$s: seconds -->
+    <plurals name="begins_in_seconds">
+        <item quantity="one">يبدأ خلال %1$s ثانية</item>
+        <item quantity="other">يبدأ خلال %1$s ثوانٍ</item>
+    </plurals>
+    <string name="harmonyos_could_not_be_started">تعذّر بدء HarmonyOS</string>
+    <string name="the_gpu_cannot_be_used">لا يستطيع HarmonyOS رسم شاشته، لأن مشغّل GPU لا يدعم معالج الرسوميات في الهاتف. قد يدعمه إصدار أحدث من Droidmony.</string>
+    <!-- %1$s: maker and name of the chip -->
+    <string name="the_gpu_driver_does_not">مشغّل GPU في Droidmony لا يدعم معالج الرسوميات في %1$s.</string>
+    <string name="a_needed_program_keeps_ending">انهار برنامج يحتاج HarmonyOS لتشغيله، لذا أُوقف البدء. التطبيقات والبيانات ما زالت موجودة.\n\nإذا تكرر ذلك في كل مرة، احفظ جميع السجلات من صفحة «السجلات» في الحاوية وأبلغ على GitHub.</string>
+    <!-- %1$s: name of a program; %2$s: how it ended, like signal 11 -->
+    <string name="ended_with">انتهى %1$s بشكل غير متوقع (%2$s).</string>
+    <string name="android_ends_harmonyos_programs">يستمر Android في إنهاء برامج HarmonyOS، لذا أُوقف البدء. ارفع «قيد العمليات» في إعدادات Droidmony ثم حاول مجددًا.</string>
+    <!-- %1$s: name of a program -->
+    <string name="was_ended_from_outside">أُنهي %1$s قسرًا (الإشارة 9).</string>
+    <string name="the_first_program_did_not">انتهى أول برنامج في HarmonyOS قبل أن يعمل النظام. التطبيقات والبيانات ما زالت موجودة.</string>
+    <string name="an_error_came_up_before">حدث خطأ أثناء تجهيز بدء HarmonyOS. التطبيقات والبيانات ما زالت موجودة.</string>
+    <string name="error_of_the_preparation">تعذّر إكمال التجهيز.</string>
     <!-- %1$s: files in all; %2$s: files done -->
     <plurals name="of_files">
         <item quantity="one">%2$s من %1$s ملف</item>
@@ -633,4 +764,26 @@
 
     <string name="pip_short">نافذة مصغّرة</string>
     <string name="picture_in_picture">نافذة ضمن النافذة</string>
+    <string name="inspecting_packages">جارٍ فحص الحزم…</string>
+    <string name="package_signed">موقّعة</string>
+    <string name="package_unsigned">غير موقّعة (ستُوقَّع على الهاتف)</string>
+    <string name="declared_permissions">الأذونات المعلنة (%1$s)</string>
+    <string name="no_permissions_requested">لم تُطلب أذونات خاصة</string>
+    <string name="grant_acl_permissions">منح أذونات ACL المعلنة</string>
+    <string name="grant_acl_permissions_note">أوقفه لمنح الأذونات العادية فقط عندما يوقّع Droidmony هذه الحزمة.</string>
+    <string name="too_many_entries_in_app">حزم كثيرة جدًا داخل أرشيف .app</string>
+    <string name="send_from_browser">الإرسال من الكمبيوتر (LAN)</string>
+    <string name="send_from_browser_note">ارفع ملفات .hap أو .hsp أو .app من متصفح على نفس شبكة Wi-Fi أو نقطة الاتصال</string>
+    <string name="drop_hap_or_choose">أفلت ملفات .hap / .hsp / .app هنا، أو اضغط للاختيار</string>
+    <string name="open_address_in_browser">فتح في المتصفح (اضغط للنسخ)</string>
+    <string name="lan_closes_in">يُغلق تلقائيًا خلال %1$s</string>
+    <string name="no_lan_address">لم يُعثر على عنوان IPv4 لـ Wi-Fi أو نقطة الاتصال. اتصل بـ Wi-Fi، أو فعّل نقطة الاتصال، أو استخدم adb forward على 127.0.0.1.</string>
+    <string name="uploading_package">جارٍ استقبال %1$s…</string>
+    <string name="received_packages">المستلَم (%1$s)</string>
+    <string name="lan_url_copied">نُسخ العنوان إلى الحافظة</string>
+    <string name="droidmony_in_harmonyos">Droidmony Tools</string>
+    <string name="droidmony_in_harmonyos_note">تثبيت الحزم وتعديل ملفات النظام من داخل HarmonyOS</string>
+    <string name="droidmony_in_harmonyos_there">مثبّت، انقر للفتح</string>
+    <string name="this_name_is_reserved">%1$s هو اسم تطبيق Droidmony نفسه</string>
+    <string name="there_is_already_one">يوجد عنصر بهذا الاسم</string>
 </resources>

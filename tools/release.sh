@@ -12,6 +12,7 @@ git merge-base --is-ancestor "$C" "$M" || bad "the tagged commit is not in main"
 for t in $(git tag -l 'v*'); do [ "$t" != "$T" ] || continue; k=$(code "$t"); [ -z "$k" ] || [ "${K:-0}" -gt "$k" ] || bad "versionCode $K is not larger than $k of $t: Android would refuse the update"; done
 git cat-file -e "$C:docs/notes/$V.md" 2> /dev/null || bad "docs/notes/$V.md, what is new in it, is missing"
 F=$(git show "$C:docs/notes/$V.md" 2> /dev/null | python3 tools/notes.py -) || bad "docs/notes/$V.md has not the form the app can show: $F"
+F=$(python3 tools/inside.py known 2>&1) || bad "a release has Droidmony Tools in it: ${F#::error::}"
 if [ -n "$R" ]; then
   [ "$WHO" = "$OWNER" ] || bad "only $OWNER makes releases, not $WHO"
   [ "$(gh api "repos/$R" --jq .private)" = false ] || bad "the repository is not public: nobody could be asked for the approval"

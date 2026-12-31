@@ -21,9 +21,9 @@ import kotlinx.coroutines.*
 /** Starting, showing, stopping, with the question it takes when another one runs. */
 class Power(private val l: Live, private val scope: CoroutineScope) { var ask by mutableStateOf<Pair<String, Boolean>?>(null)
     fun start(id: String, menu: Boolean = false) { if (l.other(id) != null) ask = id to menu else l.start(id, menu) }
-    fun go() { val (id, m) = ask ?: return; ask = null; scope.launch { l.instead(id, m) } } }
+    fun go(id: String, menu: Boolean) { scope.launch { l.instead(id, menu) } } }
 @Composable fun rememberPower(): Power { val l = LocalLive.current; val s = rememberCoroutineScope(); val p = remember { Power(l, s) }
-    p.ask?.let { (id, _) -> val o = l.other(id); Sure(t(R.string.switch_to, l.device(id)?.name), t(R.string.is_running_it_will_be, o?.name), t(R.string.switch_it), close = { p.ask = null }) { p.go() } }; return p }
+    p.ask?.let { (id, menu) -> val o = l.other(id); Sure(t(R.string.switch_to, l.device(id)?.name), t(R.string.is_running_it_will_be, o?.name), t(R.string.switch_it), close = { p.ask = null }) { p.go(id, menu) } }; return p }
 
 /** The first tab: every container as a card, what is being made above them. */
 @Composable fun ContainersPage(open: (String) -> Unit) {

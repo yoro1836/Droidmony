@@ -23,6 +23,13 @@ object Updates {
     /** What the last answer said, without asking again. */
     fun known(c: Context): List<Release> = try { Release.list(Store.read(kept(c))) } catch (e: Exception) { emptyList() }
 
+    /** Which apps can be fetched one by one (tools/preload.py): the newer of the list that came with Droidmony and the last one from GitHub. */
+    fun preload(c: Context): Preload = Preload.newest(listOf(c.assets.open("preload.json").use { it.readBytes().decodeToString() }, Store.read(File(c.filesDir, "preload.json"))))!!
+    /** Asks GitHub for the list; throws if there is none that can be used. */
+    fun askPreload(c: Context): Preload { val u = URL(Preload.ASK).openConnection() as HttpURLConnection
+        try { u.connectTimeout = 10000; u.readTimeout = 15000; u.setRequestProperty("User-Agent", "Droidmony"); if (u.responseCode != 200) throw IOException("GitHub: ${u.responseCode}")
+            val b = u.inputStream.use { it.readNBytes(4 shl 20) }.decodeToString(); try { Preload(b) } catch (e: RuntimeException) { throw IOException("the list on GitHub: ${e.message}") }; Store.write(File(c.filesDir, "preload.json"), b); return preload(c) } finally { u.disconnect() } }
+
     fun language(c: Context): String = c.resources.configuration.locales[0].language
     /** Tells of a version once. A tap opens the same text in the app. */
     fun tell(c: Context, r: Release) { if (Store.app(c)[Settings.TOLD] == "${r.version}") return; val n = c.getSystemService(NotificationManager::class.java); if (!n.areNotificationsEnabled()) return; val say = Store.say(c)

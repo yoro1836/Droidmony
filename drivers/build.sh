@@ -42,10 +42,11 @@ for x in hal:libwifi_hal_hw wpa:libwpa; do s=${x%%:*}; d=${x#*:}.z.so; $F -c dri
 $F -c drivers/sim/ril.cc -o $T/ril.o; $L -soname libmsh_ril.z.so --no-undefined $T/ril.o $T/libhilog.so $S/lib/libc.so -o $O/libmsh_ril.z.so
 $F -c drivers/camera/camera.cc -o $T/camera.o; $L -soname libdistributed_camera_host_config.z.so --no-undefined $T/camera.o $T/libhdf_host.z.so $T/libhdf_ipc_adapter.z.so $T/libhdf_utils.z.so $T/libhilog.so $S/lib/libc.so -o $O/libdistributed_camera_host_config.z.so
 
-# small programs: hdfload asks for the camera host at every start, msh_zone keeps time zone and battery, msh_follow the network
+# small programs: hdfload asks for the camera host at every start, msh_zone keeps time zone and battery, msh_follow the network, msh_notes the notifications
 printf '.text\n.globl _start\n_start: mov x29,#0\nmov x30,#0\nldr x1,[sp]\nadd x2,sp,#8\nadrp x0,main\nadd x0,x0,:lo12:main\nmov x3,#0\nmov x4,#0\nmov x5,#0\nbl __libc_start_main\n' > $T/start.s; clang -target aarch64-linux-musl -c $T/start.s -o $T/start.o
 program() { clang $H -O1 -fPIC -Wall -Wno-empty-body -c drivers/helpers/$1.c -o $T/$1.o; $LINK -pie -dynamic-linker /lib/ld-musl-aarch64.so.1 $T/start.o $T/$1.o $3 $S/lib/libc.so -o build/$2; }
 program hdfload hdfload $T/libhdi.z.so; program zone msh_zone; program follow msh_follow
+$F -c drivers/helpers/notes.cc -o $T/notes.o; $LINK -pie -dynamic-linker /lib/ld-musl-aarch64.so.1 $T/start.o $T/notes.o $S/lib/libc.so -o build/msh_notes
 
 # the developer mode's switch, and what the firmware's own recovery program finds instead of a device
 clang $H -O1 -fPIC -fvisibility=hidden -Wall -c chip/teec.c -o $T/teec.o; $LINK -shared -z max-page-size=16384 -soname libteec.so --no-undefined $T/teec.o $S/lib/libc.so -o build/libteec.so

@@ -39,10 +39,11 @@ val LocalLive = staticCompositionLocalOf<Live> { error("no Live") }
 
 /** Droidmony's own icon, round as on the home screen. */
 @Composable fun Logo(size: Dp) = Box(Modifier.size(size).clip(CircleShape).background(Color(0xffd3e3fd)), Alignment.Center) { androidx.compose.foundation.Image(painterResource(R.drawable.front), null, Modifier.requiredSize(size * 1.5f)) }
+fun outline(kind: String) = when (kind) { "pc" -> R.drawable.ic_laptop_mac; "tablet" -> R.drawable.ic_tablet; else -> R.drawable.ic_phone_android }
 /** The device's picture: a circle, in the strong colour while it runs. */
-@Composable fun Face(pc: Boolean, awake: Boolean, size: Dp = 64.dp, modifier: Modifier = Modifier) {
+@Composable fun Face(kind: String, awake: Boolean, size: Dp = 64.dp, modifier: Modifier = Modifier) {
     val back by animateColorAsState2(if (awake) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer); val fore by animateColorAsState2(if (awake) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer)
-    Box(modifier.size(size).background(back, CircleShape), Alignment.Center) { Sign(if (pc) R.drawable.ic_laptop_mac else R.drawable.ic_phone_android, null, Modifier.size(size * .46f), fore) }
+    Box(modifier.size(size).background(back, CircleShape), Alignment.Center) { Sign(outline(kind), null, Modifier.size(size * .46f), fore) }
 }
 /** The container as a device with its last picture on the screen; before there is one, the circle. */
 @Composable fun Shot(d: droidmony.Device, awake: Boolean) { val c = LocalContext.current; val f = remember(d.id) { moe.n4tsu.ash.Store.picture(c, d.id) }; var at by remember(d.id) { mutableLongStateOf(0L) }
@@ -50,7 +51,11 @@ val LocalLive = staticCompositionLocalOf<Live> { error("no Live") }
     val picture by produceState<ImageBitmap?>(null, d.id, at) { if (at > 0) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { android.graphics.BitmapFactory.decodeFile(f.path)?.apply { setHasMipMap(true) }?.asImageBitmap() } }
     // always the same place, the device in its middle: so the words of all cards begin on one line, whatever shape the screen has
     val l = LocalLive.current; val s = l.states[d.id]; val g = l.stage(d.id); val shows = awake && s?.asleep != true && g != droidmony.Stage.STOPPING && g.ordinal >= droidmony.Stage.PICTURE.ordinal && g != droidmony.Stage.RECOVERY; val size = if (shows) screenSize() else null
-    val p = picture; Box(if (p == null && size == null) Modifier.width(96.dp) else Modifier.size(96.dp), Alignment.Center) { if (p == null && size == null) Face(d.pc, awake) else DeviceFrame(p, d.pc, !awake || s?.asleep == true, size) } }
+    val p = picture; Box(if (p == null && size == null) Modifier.width(96.dp) else Modifier.size(96.dp), Alignment.Center) { if (p == null && size == null) Face(d.kind, awake) else DeviceFrame(p, shape(d), !awake || s?.asleep == true, size) } }
+private val folding = mutableMapOf<String, Boolean>()
+/** Whether it folds stands in its firmware, which does not change. */
+@Composable private fun shape(d: droidmony.Device): Form { val c = LocalContext.current; val folds by produceState(folding[d.id] == true, d.id) { value = folding[d.id] ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { droidmony.Fold.two(moe.n4tsu.ash.Store.firmware(moe.n4tsu.ash.Store.folder(c, d.id), d.conf)) }.getOrDefault(false) }.also { folding[d.id] = it } }
+    return when { d.pc -> Form.LAPTOP; d.kind == "tablet" -> Form.TABLET; folds -> Form.FOLD; else -> Form.HAND } }
 /** The head of a card: a circle, and right of it what it is and how it stands. */
 @Composable fun Head(title: String, below: String, circle: @Composable () -> Unit, end: (@Composable () -> Unit)? = null) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) { circle(); Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { Text(ltr(title), style = MaterialTheme.typography.titleLargeEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis); if (below.isNotEmpty()) Text(ltr(below), style = MaterialTheme.typography.bodyMedium, color = LocalContentColor.current.copy(alpha = .8f), maxLines = 8, overflow = TextOverflow.Ellipsis) }; end?.invoke() }
 /** How far something is, around its percentage. */

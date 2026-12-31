@@ -1,0 +1,552 @@
+{
+ "string": [
+  {
+   "name": "label",
+   "value": "Droidmony Tools"
+  },
+  {
+   "name": "home",
+   "value": "نظرة عامة"
+  },
+  {
+   "name": "apps",
+   "value": "التطبيقات"
+  },
+  {
+   "name": "files",
+   "value": "الملفات"
+  },
+  {
+   "name": "running_in",
+   "value": "يعمل داخل Droidmony %s"
+  },
+  {
+   "name": "system",
+   "value": "HarmonyOS"
+  },
+  {
+   "name": "android",
+   "value": "Android"
+  },
+  {
+   "name": "free",
+   "value": "المساحة المتاحة"
+  },
+  {
+   "name": "install",
+   "value": "تثبيت حزمة"
+  },
+  {
+   "name": "browse",
+   "value": "ملفات النظام"
+  },
+  {
+   "name": "changes",
+   "value": "الملفات المعدّلة"
+  },
+  {
+   "name": "changes_none",
+   "value": "لم يُعدَّل أي ملف نظام"
+  },
+  {
+   "name": "changes_some",
+   "value": "عُدّل %d، والنسخ الأصلية محفوظة"
+  },
+  {
+   "name": "restart",
+   "value": "إعادة تشغيل HarmonyOS"
+  },
+  {
+   "name": "restart_note",
+   "value": "تسري معظم تعديلات ملفات النظام بعد إعادة التشغيل"
+  },
+  {
+   "name": "restart_ask",
+   "value": "ستُغلق التطبيقات المفتوحة."
+  },
+  {
+   "name": "cancel",
+   "value": "إلغاء"
+  },
+  {
+   "name": "no_door",
+   "value": "لا يستجيب Droidmony"
+  },
+  {
+   "name": "no_door_note",
+   "value": "يعمل هذا التطبيق داخل حاوية Droidmony. حدّث Droidmony على Android إن كان أقدم."
+  },
+  {
+   "name": "again",
+   "value": "إعادة المحاولة"
+  },
+  {
+   "name": "added",
+   "value": "المضافة"
+  },
+  {
+   "name": "all",
+   "value": "الكل"
+  },
+  {
+   "name": "search",
+   "value": "بحث"
+  },
+  {
+   "name": "nothing",
+   "value": "لا شيء هنا"
+  },
+  {
+   "name": "open",
+   "value": "فتح"
+  },
+  {
+   "name": "uninstall",
+   "value": "إلغاء التثبيت"
+  },
+  {
+   "name": "uninstall_ask",
+   "value": "سيُحذف التطبيق وبياناته."
+  },
+  {
+   "name": "signed",
+   "value": "موقّعة"
+  },
+  {
+   "name": "unsigned",
+   "value": "دون توقيع، وسيوقّعها Droidmony"
+  },
+  {
+   "name": "permissions",
+   "value": "الأذونات المطلوبة"
+  },
+  {
+   "name": "grant",
+   "value": "السماح بالأذونات المقيّدة"
+  },
+  {
+   "name": "do_install",
+   "value": "تثبيت"
+  },
+  {
+   "name": "reading",
+   "value": "جارٍ قراءة الحزمة…"
+  },
+  {
+   "name": "installed",
+   "value": "تم التثبيت"
+  },
+  {
+   "name": "failed",
+   "value": "فشل"
+  },
+  {
+   "name": "close",
+   "value": "إغلاق"
+  },
+  {
+   "name": "root",
+   "value": "المجلد الجذر"
+  },
+  {
+   "name": "add_file",
+   "value": "إضافة ملف"
+  },
+  {
+   "name": "new_file",
+   "value": "ملف نصي جديد"
+  },
+  {
+   "name": "new_folder",
+   "value": "مجلد جديد"
+  },
+  {
+   "name": "name",
+   "value": "الاسم"
+  },
+  {
+   "name": "create",
+   "value": "إنشاء"
+  },
+  {
+   "name": "rename",
+   "value": "إعادة تسمية"
+  },
+  {
+   "name": "delete",
+   "value": "حذف"
+  },
+  {
+   "name": "delete_ask",
+   "value": "تُحفظ النسخة الأصلية من ملف النظام ويمكن استعادتها."
+  },
+  {
+   "name": "save",
+   "value": "حفظ"
+  },
+  {
+   "name": "saved",
+   "value": "تم الحفظ"
+  },
+  {
+   "name": "unsaved",
+   "value": "هل تريد تجاهل التعديلات؟"
+  },
+  {
+   "name": "discard",
+   "value": "تجاهل"
+  },
+  {
+   "name": "export",
+   "value": "حفظ نسخة"
+  },
+  {
+   "name": "replace",
+   "value": "استبدال بملف"
+  },
+  {
+   "name": "restore",
+   "value": "استعادة الأصل"
+  },
+  {
+   "name": "restored",
+   "value": "تمت الاستعادة"
+  },
+  {
+   "name": "mode",
+   "value": "الأذونات"
+  },
+  {
+   "name": "done",
+   "value": "تم"
+  },
+  {
+   "name": "too_long",
+   "value": "يمكن هنا تعديل الملفات النصية حتى 1 ميغابايت فقط"
+  },
+  {
+   "name": "in_front",
+   "value": "مستوى أعلى"
+  },
+  {
+   "name": "step_0",
+   "value": "جارٍ تسليم الملفات"
+  },
+  {
+   "name": "step_1",
+   "value": "جارٍ التحقق من التوقيع"
+  },
+  {
+   "name": "step_2",
+   "value": "يقوم HarmonyOS بالتثبيت"
+  },
+  {
+   "name": "step_3",
+   "value": "جارٍ التنظيف"
+  },
+  {
+   "name": "delete_ask_data",
+   "value": "لا يمكن استعادته."
+  },
+  {
+   "name": "about",
+   "value": "التفاصيل"
+  },
+  {
+   "name": "as_text",
+   "value": "فتح كنص"
+  },
+  {
+   "name": "as_hex",
+   "value": "عرض بالنظام الست عشري"
+  },
+  {
+   "name": "below_too",
+   "value": "المجلدات الفرعية"
+  },
+  {
+   "name": "can_read",
+   "value": "قراءة"
+  },
+  {
+   "name": "can_write",
+   "value": "كتابة"
+  },
+  {
+   "name": "can_run",
+   "value": "تنفيذ"
+  },
+  {
+   "name": "clash",
+   "value": "يوجد هنا عنصر بهذا الاسم."
+  },
+  {
+   "name": "copy",
+   "value": "نسخ"
+  },
+  {
+   "name": "copy_path",
+   "value": "نسخ المسار"
+  },
+  {
+   "name": "cut",
+   "value": "قص"
+  },
+  {
+   "name": "deep",
+   "value": "تطبيق على كل المحتويات"
+  },
+  {
+   "name": "e_archive",
+   "value": "تعذرت قراءة هذا الأرشيف."
+  },
+  {
+   "name": "e_itself",
+   "value": "لا يمكن وضع المجلد داخل نفسه."
+  },
+  {
+   "name": "e_missing",
+   "value": "الملف أو المجلد غير موجود."
+  },
+  {
+   "name": "e_name",
+   "value": "لا يمكن استخدام هذا الاسم."
+  },
+  {
+   "name": "e_read",
+   "value": "تعذرت القراءة."
+  },
+  {
+   "name": "e_secret",
+   "value": "هذا الملف محمي بواسطة Droidmony."
+  },
+  {
+   "name": "e_stopped",
+   "value": "تم الإلغاء"
+  },
+  {
+   "name": "e_table",
+   "value": "تعذرت قراءة قاعدة البيانات هذه."
+  },
+  {
+   "name": "go_to",
+   "value": "الانتقال إلى مسار"
+  },
+  {
+   "name": "group",
+   "value": "المجموعة"
+  },
+  {
+   "name": "owner",
+   "value": "المالك"
+  },
+  {
+   "name": "others",
+   "value": "الآخرون"
+  },
+  {
+   "name": "h_data",
+   "value": "مجلد البيانات"
+  },
+  {
+   "name": "h_data_n",
+   "value": "مجلد البيانات (%s)"
+  },
+  {
+   "name": "h_db",
+   "value": "قواعد البيانات"
+  },
+  {
+   "name": "h_db_n",
+   "value": "قواعد البيانات (%s)"
+  },
+  {
+   "name": "h_shared",
+   "value": "الملفات المشتركة"
+  },
+  {
+   "name": "h_log",
+   "value": "السجلات"
+  },
+  {
+   "name": "h_package",
+   "value": "الحزمة المثبتة"
+  },
+  {
+   "name": "hidden",
+   "value": "إظهار الملفات المخفية"
+  },
+  {
+   "name": "inside",
+   "value": "المحتويات"
+  },
+  {
+   "name": "inside_n",
+   "value": "الملفات: %d، المجلدات: %d"
+  },
+  {
+   "name": "items",
+   "value": "العناصر: %d"
+  },
+  {
+   "name": "picked",
+   "value": "المحدد: %d"
+  },
+  {
+   "name": "keep_both",
+   "value": "الاحتفاظ بكليهما"
+  },
+  {
+   "name": "overwrite",
+   "value": "استبدال"
+  },
+  {
+   "name": "skip",
+   "value": "تخطي"
+  },
+  {
+   "name": "kind",
+   "value": "النوع"
+  },
+  {
+   "name": "size",
+   "value": "الحجم"
+  },
+  {
+   "name": "time",
+   "value": "تاريخ التعديل"
+  },
+  {
+   "name": "where",
+   "value": "المسار"
+  },
+  {
+   "name": "leads_to",
+   "value": "الرابط إلى"
+  },
+  {
+   "name": "link_note",
+   "value": "أدخل المسار الذي يشير إليه الرابط. سيُنشأ الرابط في المجلد الحالي."
+  },
+  {
+   "name": "new_link",
+   "value": "رابط جديد"
+  },
+  {
+   "name": "mark",
+   "value": "إضافة إلى المفضلة"
+  },
+  {
+   "name": "unmark",
+   "value": "إزالة من المفضلة"
+  },
+  {
+   "name": "marks",
+   "value": "المفضلة"
+  },
+  {
+   "name": "places",
+   "value": "الأماكن"
+  },
+  {
+   "name": "more",
+   "value": "المزيد"
+  },
+  {
+   "name": "p_docs",
+   "value": "ملفات المستخدم"
+  },
+  {
+   "name": "p_data",
+   "value": "بيانات التطبيقات"
+  },
+  {
+   "name": "p_packages",
+   "value": "الحزم المثبتة"
+  },
+  {
+   "name": "p_system",
+   "value": "النظام"
+  },
+  {
+   "name": "p_config",
+   "value": "ملفات إعدادات النظام"
+  },
+  {
+   "name": "p_vendor",
+   "value": "ملفات الجهاز (vendor)"
+  },
+  {
+   "name": "p_fonts",
+   "value": "الخطوط"
+  },
+  {
+   "name": "p_crashes",
+   "value": "تقارير الأعطال"
+  },
+  {
+   "name": "p_tmp",
+   "value": "الملفات المؤقتة"
+  },
+  {
+   "name": "pack",
+   "value": "ضغط إلى ZIP"
+  },
+  {
+   "name": "unpack",
+   "value": "استخراج"
+  },
+  {
+   "name": "unpack_ask",
+   "value": "سيتم استخراج المحتويات إلى مجلد جديد بجوار هذا الملف."
+  },
+  {
+   "name": "paste",
+   "value": "لصق"
+  },
+  {
+   "name": "refresh",
+   "value": "تحديث"
+  },
+  {
+   "name": "select",
+   "value": "تحديد العناصر"
+  },
+  {
+   "name": "shared",
+   "value": "مخزن في"
+  },
+  {
+   "name": "shared_note",
+   "value": "حاوية أخرى (يُنسخ هنا عند تغييره)"
+  },
+  {
+   "name": "show_place",
+   "value": "إظهار في المجلد"
+  },
+  {
+   "name": "stopping",
+   "value": "جارٍ الإلغاء…"
+  },
+  {
+   "name": "work_out",
+   "value": "حساب"
+  },
+  {
+   "name": "working",
+   "value": "جارٍ العمل…"
+  },
+  {
+   "name": "sort",
+   "value": "الترتيب حسب"
+  },
+  {
+   "name": "new",
+   "value": "جديد"
+  },
+  {
+   "name": "choose_app",
+   "value": "اختر تطبيقًا"
+  }
+ ]
+}

@@ -1,0 +1,552 @@
+{
+ "string": [
+  {
+   "name": "label",
+   "value": "Droidmony Tools"
+  },
+  {
+   "name": "home",
+   "value": "Overview"
+  },
+  {
+   "name": "apps",
+   "value": "Apps"
+  },
+  {
+   "name": "files",
+   "value": "Files"
+  },
+  {
+   "name": "running_in",
+   "value": "Running in Droidmony %s"
+  },
+  {
+   "name": "system",
+   "value": "HarmonyOS"
+  },
+  {
+   "name": "android",
+   "value": "Android"
+  },
+  {
+   "name": "free",
+   "value": "Free space"
+  },
+  {
+   "name": "install",
+   "value": "Install a package"
+  },
+  {
+   "name": "browse",
+   "value": "System files"
+  },
+  {
+   "name": "changes",
+   "value": "Changed files"
+  },
+  {
+   "name": "changes_none",
+   "value": "No system file has been changed"
+  },
+  {
+   "name": "changes_some",
+   "value": "%d changed; the originals are kept"
+  },
+  {
+   "name": "restart",
+   "value": "Restart HarmonyOS"
+  },
+  {
+   "name": "restart_note",
+   "value": "Most changes to system files take effect after a restart"
+  },
+  {
+   "name": "restart_ask",
+   "value": "Open apps will be closed."
+  },
+  {
+   "name": "cancel",
+   "value": "Cancel"
+  },
+  {
+   "name": "no_door",
+   "value": "Droidmony does not answer"
+  },
+  {
+   "name": "no_door_note",
+   "value": "This app works inside a Droidmony container. Update Droidmony on Android if it is older than this app."
+  },
+  {
+   "name": "again",
+   "value": "Try again"
+  },
+  {
+   "name": "added",
+   "value": "Added"
+  },
+  {
+   "name": "all",
+   "value": "All"
+  },
+  {
+   "name": "search",
+   "value": "Search"
+  },
+  {
+   "name": "nothing",
+   "value": "Nothing here"
+  },
+  {
+   "name": "open",
+   "value": "Open"
+  },
+  {
+   "name": "uninstall",
+   "value": "Uninstall"
+  },
+  {
+   "name": "uninstall_ask",
+   "value": "The app and its data will be deleted."
+  },
+  {
+   "name": "signed",
+   "value": "Signed"
+  },
+  {
+   "name": "unsigned",
+   "value": "No signature; Droidmony signs it"
+  },
+  {
+   "name": "permissions",
+   "value": "Requested permissions"
+  },
+  {
+   "name": "grant",
+   "value": "Allow restricted permissions"
+  },
+  {
+   "name": "do_install",
+   "value": "Install"
+  },
+  {
+   "name": "reading",
+   "value": "Reading the package…"
+  },
+  {
+   "name": "installed",
+   "value": "Installed"
+  },
+  {
+   "name": "failed",
+   "value": "Failed"
+  },
+  {
+   "name": "close",
+   "value": "Close"
+  },
+  {
+   "name": "root",
+   "value": "Root folder"
+  },
+  {
+   "name": "add_file",
+   "value": "Add a file"
+  },
+  {
+   "name": "new_file",
+   "value": "New text file"
+  },
+  {
+   "name": "new_folder",
+   "value": "New folder"
+  },
+  {
+   "name": "name",
+   "value": "Name"
+  },
+  {
+   "name": "create",
+   "value": "Create"
+  },
+  {
+   "name": "rename",
+   "value": "Rename"
+  },
+  {
+   "name": "delete",
+   "value": "Delete"
+  },
+  {
+   "name": "delete_ask",
+   "value": "The original of a system file is kept and can be restored."
+  },
+  {
+   "name": "save",
+   "value": "Save"
+  },
+  {
+   "name": "saved",
+   "value": "Saved"
+  },
+  {
+   "name": "unsaved",
+   "value": "Discard the changes?"
+  },
+  {
+   "name": "discard",
+   "value": "Discard"
+  },
+  {
+   "name": "export",
+   "value": "Save a copy"
+  },
+  {
+   "name": "replace",
+   "value": "Replace with a file"
+  },
+  {
+   "name": "restore",
+   "value": "Restore the original"
+  },
+  {
+   "name": "restored",
+   "value": "Restored"
+  },
+  {
+   "name": "mode",
+   "value": "Permissions"
+  },
+  {
+   "name": "done",
+   "value": "Done"
+  },
+  {
+   "name": "too_long",
+   "value": "Only text files up to 1 MB can be edited here"
+  },
+  {
+   "name": "in_front",
+   "value": "Up one level"
+  },
+  {
+   "name": "step_0",
+   "value": "Handing over the files"
+  },
+  {
+   "name": "step_1",
+   "value": "Checking the signature"
+  },
+  {
+   "name": "step_2",
+   "value": "HarmonyOS is installing it"
+  },
+  {
+   "name": "step_3",
+   "value": "Tidying up"
+  },
+  {
+   "name": "delete_ask_data",
+   "value": "It cannot be brought back."
+  },
+  {
+   "name": "about",
+   "value": "Details"
+  },
+  {
+   "name": "as_text",
+   "value": "Open as text"
+  },
+  {
+   "name": "as_hex",
+   "value": "Open as hex"
+  },
+  {
+   "name": "below_too",
+   "value": "Subfolders"
+  },
+  {
+   "name": "can_read",
+   "value": "Read"
+  },
+  {
+   "name": "can_write",
+   "value": "Write"
+  },
+  {
+   "name": "can_run",
+   "value": "Execute"
+  },
+  {
+   "name": "clash",
+   "value": "An item with this name already exists here."
+  },
+  {
+   "name": "copy",
+   "value": "Copy"
+  },
+  {
+   "name": "copy_path",
+   "value": "Copy path"
+  },
+  {
+   "name": "cut",
+   "value": "Cut"
+  },
+  {
+   "name": "deep",
+   "value": "Apply to everything inside"
+  },
+  {
+   "name": "e_archive",
+   "value": "This archive cannot be read."
+  },
+  {
+   "name": "e_itself",
+   "value": "A folder cannot be put into itself."
+  },
+  {
+   "name": "e_missing",
+   "value": "This file or folder does not exist."
+  },
+  {
+   "name": "e_name",
+   "value": "This name cannot be used."
+  },
+  {
+   "name": "e_read",
+   "value": "This cannot be read."
+  },
+  {
+   "name": "e_secret",
+   "value": "Droidmony protects this file."
+  },
+  {
+   "name": "e_stopped",
+   "value": "Cancelled"
+  },
+  {
+   "name": "e_table",
+   "value": "This database cannot be read."
+  },
+  {
+   "name": "go_to",
+   "value": "Go to a path"
+  },
+  {
+   "name": "group",
+   "value": "Group"
+  },
+  {
+   "name": "owner",
+   "value": "Owner"
+  },
+  {
+   "name": "others",
+   "value": "Others"
+  },
+  {
+   "name": "h_data",
+   "value": "Data folder"
+  },
+  {
+   "name": "h_data_n",
+   "value": "Data folder (%s)"
+  },
+  {
+   "name": "h_db",
+   "value": "Databases"
+  },
+  {
+   "name": "h_db_n",
+   "value": "Databases (%s)"
+  },
+  {
+   "name": "h_shared",
+   "value": "Shared files"
+  },
+  {
+   "name": "h_log",
+   "value": "Logs"
+  },
+  {
+   "name": "h_package",
+   "value": "Installed package"
+  },
+  {
+   "name": "hidden",
+   "value": "Show hidden files"
+  },
+  {
+   "name": "inside",
+   "value": "Contents"
+  },
+  {
+   "name": "inside_n",
+   "value": "Files: %d, folders: %d"
+  },
+  {
+   "name": "items",
+   "value": "Items: %d"
+  },
+  {
+   "name": "picked",
+   "value": "Selected: %d"
+  },
+  {
+   "name": "keep_both",
+   "value": "Keep both"
+  },
+  {
+   "name": "overwrite",
+   "value": "Replace"
+  },
+  {
+   "name": "skip",
+   "value": "Skip"
+  },
+  {
+   "name": "kind",
+   "value": "Type"
+  },
+  {
+   "name": "size",
+   "value": "Size"
+  },
+  {
+   "name": "time",
+   "value": "Modified"
+  },
+  {
+   "name": "where",
+   "value": "Path"
+  },
+  {
+   "name": "leads_to",
+   "value": "Link to"
+  },
+  {
+   "name": "link_note",
+   "value": "Enter the path the link leads to. The link is created in the current folder."
+  },
+  {
+   "name": "new_link",
+   "value": "New link"
+  },
+  {
+   "name": "mark",
+   "value": "Add to favourites"
+  },
+  {
+   "name": "unmark",
+   "value": "Remove from favourites"
+  },
+  {
+   "name": "marks",
+   "value": "Favourites"
+  },
+  {
+   "name": "places",
+   "value": "Places"
+  },
+  {
+   "name": "more",
+   "value": "More"
+  },
+  {
+   "name": "p_docs",
+   "value": "User files"
+  },
+  {
+   "name": "p_data",
+   "value": "App data"
+  },
+  {
+   "name": "p_packages",
+   "value": "Installed packages"
+  },
+  {
+   "name": "p_system",
+   "value": "System"
+  },
+  {
+   "name": "p_config",
+   "value": "System settings files"
+  },
+  {
+   "name": "p_vendor",
+   "value": "Device files (vendor)"
+  },
+  {
+   "name": "p_fonts",
+   "value": "Fonts"
+  },
+  {
+   "name": "p_crashes",
+   "value": "Crash reports"
+  },
+  {
+   "name": "p_tmp",
+   "value": "Temporary files"
+  },
+  {
+   "name": "pack",
+   "value": "Compress to ZIP"
+  },
+  {
+   "name": "unpack",
+   "value": "Extract"
+  },
+  {
+   "name": "unpack_ask",
+   "value": "The contents are extracted into a new folder next to this file."
+  },
+  {
+   "name": "paste",
+   "value": "Paste"
+  },
+  {
+   "name": "refresh",
+   "value": "Refresh"
+  },
+  {
+   "name": "select",
+   "value": "Select items"
+  },
+  {
+   "name": "shared",
+   "value": "Stored in"
+  },
+  {
+   "name": "shared_note",
+   "value": "Another container (copied here when changed)"
+  },
+  {
+   "name": "show_place",
+   "value": "Show in folder"
+  },
+  {
+   "name": "stopping",
+   "value": "Cancelling…"
+  },
+  {
+   "name": "work_out",
+   "value": "Calculate"
+  },
+  {
+   "name": "working",
+   "value": "Working…"
+  },
+  {
+   "name": "sort",
+   "value": "Sort by"
+  },
+  {
+   "name": "new",
+   "value": "New"
+  },
+  {
+   "name": "choose_app",
+   "value": "Choose an app"
+  }
+ ]
+}

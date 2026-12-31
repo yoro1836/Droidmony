@@ -44,75 +44,76 @@ static bool up(){ if(X.s>=0)return true; Xl.lock(); if(X.s<0)X.s=d_connect(); Xl
 static bool nb_from(const BufferHandle*h,NB*n){ struct stat st; if(!h||h->fd<0||fstat(h->fd,&st))return false; *n=NB{1,(u64)st.st_ino,(u64)h->size,(u32)h->width,(u32)h->height,(u32)h->stride,(u32)h->format,h->usage}; return true; }
 // ---- fences ----
 struct KtCreate { u64 seqno; u32 id,pad; }; struct KtVal { u64 seqno; u32 tl,pad; }; struct KtSignal { u64 p; u32 count,size; }; struct KtGet { u64 seqno; u32 tl; int fd; };
+// One timeline for each screen: a number that is done means that all before it are, which holds for the pictures of one screen only.
 // Older KGSL kernels have independent sync files instead of timelines.
 // The display handshake runs under the composer's lock before any frames.
-static bool fences(){
-  if(X.tl||X.use_source||X.mali.fd>=0||X.synchronous)return true;
-  if(X.kgsl<0)X.kgsl=open("/dev/kgsl-3d0",O_RDWR|O_CLOEXEC);
-  if(X.kgsl<0){
+static bool fences(Ctx&c=X){
+  if(c.tl||c.use_source||c.mali.fd>=0||c.synchronous)return true;
+  if(c.kgsl<0)c.kgsl=open("/dev/kgsl-3d0",O_RDWR|O_CLOEXEC);
+  if(c.kgsl<0){
     int kgsl_error=errno;
-    if(kb_start(X.mali))return true;
+    if(kb_start(c.mali))return true;
     int mali_error=errno;
-    if((kgsl_error==ENOENT||kgsl_error==ENODEV)&&X.mali.step==1&&
-       (mali_error==ENOENT||mali_error==ENODEV)&&gpu_xclipse())return X.synchronous=true;
+    if((kgsl_error==ENOENT||kgsl_error==ENODEV)&&c.mali.step==1&&
+       (mali_error==ENOENT||mali_error==ENODEV)&&gpu_xclipse())return c.synchronous=true;
     errno=mali_error; return false;
   }
   KtCreate timeline={};
-  if(!ioctl(X.kgsl,_IOWR(9,0x58,KtCreate),&timeline)){
-    X.tl=timeline.id;
-    return X.tl!=0;
+  if(!ioctl(c.kgsl,_IOWR(9,0x58,KtCreate),&timeline)){
+    c.tl=timeline.id;
+    return c.tl!=0;
   }
   if(errno!=ENOTTY&&errno!=EINVAL&&errno!=EOPNOTSUPP&&errno!=ENOSYS)return false;
   SyncSource source={};
-  if(ioctl(X.kgsl,_IOWR(9,0x40,SyncSource),&source))return false;
-  X.source_id=source.id; X.use_source=true;
+  if(ioctl(c.kgsl,_IOWR(9,0x40,SyncSource),&source))return false;
+  c.source_id=source.id; c.use_source=true;
   return true;
 }
 // One private fd per frame, a duplicate for each layer.
 // Xl is held from the done check until the fence is queued. Otherwise a
 // completion arriving during creation could leave a fence waiting forever.
-static int source_fd(u64 seq){
-  for(auto*p=X.pending;p;p=p->next)if(p->seq==seq)return fcntl(p->fd,F_DUPFD_CLOEXEC,0);
+static int source_fd(Ctx&c,u64 seq){
+  for(auto*p=c.pending;p;p=p->next)if(p->seq==seq)return fcntl(p->fd,F_DUPFD_CLOEXEC,0);
   auto*p=(PendingFence*)malloc(sizeof(PendingFence));
   if(!p)return -1;
-  SourceFence f={X.source_id,-1,{}};
-  if(ioctl(X.kgsl,_IOWR(9,0x42,SourceFence),&f)||f.fd<0){ free(p); return -1; }
+  SourceFence f={c.source_id,-1,{}};
+  if(ioctl(c.kgsl,_IOWR(9,0x42,SourceFence),&f)||f.fd<0){ free(p); return -1; }
   fcntl(f.fd,F_SETFD,FD_CLOEXEC);
-  *p={seq,f.fd,X.pending}; X.pending=p;
+  *p={seq,f.fd,c.pending}; c.pending=p;
   return fcntl(f.fd,F_DUPFD_CLOEXEC,0);
 }
 // D_DONE can skip frames. Retry transient failures on the next acknowledgement.
-static void source_done(){
-  for(auto**at=&X.pending;*at;){
+static void source_done(Ctx&c){
+  for(auto**at=&c.pending;*at;){
     auto*p=*at;
-    if(p->seq>X.done){ at=&p->next; continue; }
-    SourceFence f={X.source_id,p->fd,{}};
+    if(p->seq>c.done){ at=&p->next; continue; }
+    SourceFence f={c.source_id,p->fd,{}};
     int r;
-    do r=ioctl(X.kgsl,_IOWR(9,0x43,SourceFence),&f); while(r<0&&errno==EINTR);
+    do r=ioctl(c.kgsl,_IOWR(9,0x43,SourceFence),&f); while(r<0&&errno==EINTR);
     if(r<0&&errno!=EBADF&&errno!=EINVAL){ at=&p->next; continue; }
     *at=p->next; close(p->fd); free(p);
   }
 }
-static int seq_fd(u64 seq){
-  if(X.synchronous)return -1; // Commit waits for D_DONE before exposing the buffers.
-  if(__atomic_load_n(&X.done,__ATOMIC_ACQUIRE)>=seq)return -1;
-  if(X.mali.fd>=0||X.use_source){
+static int seq_fd(Ctx&c,u64 seq){
+  if(c.synchronous)return -1; // Commit waits for this screen's D_DONE.
+  if(__atomic_load_n(&c.done,__ATOMIC_ACQUIRE)>=seq)return -1;
+  if(c.mali.fd>=0||c.use_source){
     Xl.lock();
     int fd=-1;
-    if(seq>X.done)fd=X.mali.fd>=0?kb_fence(X.mali,seq):source_fd(seq);
+    if(seq>c.done)fd=c.mali.fd>=0?kb_fence(c.mali,seq):source_fd(c,seq);
     Xl.unlock();
     return fd;
   }
-  KtGet g={seq,X.tl,-1}; if(ioctl(X.kgsl,_IOWR(9,0x5C,KtGet),&g))return -1; return g.fd;
+  KtGet g={seq,c.tl,-1}; if(ioctl(c.kgsl,_IOWR(9,0x5C,KtGet),&g))return -1; return g.fd;
 }
-static void seq_done(u64 seq){
+static void seq_done(Ctx&c,u64 seq){
   Xl.lock();
-  bool on=seq>X.done;
-  if(on)__atomic_store_n(&X.done,seq,__ATOMIC_RELEASE);
-  if(on&&X.mali.fd>=0)kb_done(X.mali,seq);
-  if(X.use_source)source_done();
+  bool on=seq>c.done;
+  if(on)__atomic_store_n(&c.done,seq,__ATOMIC_RELEASE);
+  if(on&&c.mali.fd>=0)kb_done(c.mali,seq);
+  if(c.use_source)source_done(c);
   Xl.unlock();
-  if(on&&X.kgsl>=0&&X.tl){ KtVal v={seq,X.tl,0}; KtSignal s={(u64)&v,1,sizeof v}; ioctl(X.kgsl,_IOW(9,0x5B,KtSignal),&s); }
+  if(on&&c.kgsl>=0&&c.tl){ KtVal v={seq,c.tl,0}; KtSignal s={(u64)&v,1,sizeof v}; ioctl(c.kgsl,_IOW(9,0x5B,KtSignal),&s); }
 }
 // ---- buffers ----
 struct HeapAlloc { u64 len; u32 fd,fd_flags; u64 heap_flags; };

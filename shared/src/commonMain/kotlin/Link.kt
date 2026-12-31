@@ -8,7 +8,7 @@ object Link {
     val kinds = listOf("20" to "5G", "19" to "4G+", "13" to "4G", "15" to "3G (HSPA+)", "2" to "2G (EDGE)")
     val modes = listOf("auto", "wifi", "mobile", "cable", "off")
 
-    fun mode(s: Settings, real: Int): Int = when (s[Settings.NET]) { "wifi" -> WIFI; "mobile" -> if (s.pc) CABLE else MOBILE; "cable" -> CABLE; "off" -> OFF; else -> real }
+    fun mode(s: Settings, real: Int): Int = when (s[Settings.NET]) { "wifi" -> WIFI; "mobile" -> if (s.lies) CABLE else MOBILE; "cable" -> CABLE; "off" -> OFF; else -> real }
 
     private fun lines(t: String) = LinkedHashMap<String, String>().apply { for (l in t.lines()) { val i = l.indexOf('='); if (i > 0) put(l.substring(0, i), l.substring(i + 1)) } }
     private fun text(m: Map<String, String>) = m.entries.joinToString("") { "${it.key}=${it.value}\n" }

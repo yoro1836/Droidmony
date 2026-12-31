@@ -5,7 +5,7 @@
 = @licenses_inside_the_app
 Mesa|27.0.0-devel|MIT, BSD, BSL-1.0, CC0|Brian Paul, Intel, Red Hat, Valve, Google, Igalia, Collabora …|https://gitlab.freedesktop.org/mesa/mesa|mesa.txt|@license_mesa
 radv-xclipse|2.0.0|MIT, BSD, BSL-1.0, CC0|JimVulkan, Mesa and libdrm contributors|https://github.com/JimVulkan/radv-xclipse|radv-xclipse.txt|Experimental Xclipse RADV and libdrm
-panvk-kbase-android||MIT, GPL-2.0 WITH Linux-syscall-note|Abhay Byte, XclipseTools, panvk-kbase-android contributors, ARM Limited|https://github.com/zenithblue-oss/panvk-kbase-android|mesa.txt|@license_panvk_kbase
+panvk-kbase-android, panvk-kirin990||MIT, GPL-2.0 WITH Linux-syscall-note|Abhay Byte, soulexit, XclipseTools, panvk-kbase-android contributors, ARM Limited|https://github.com/zenithblue-oss/panvk-kbase-android|mesa.txt|@license_panvk_kbase
 OpenHarmony HUKS||Apache-2.0|Huawei Device Co., Ltd.|https://github.com/openharmony/security_huks|apache-2.0.txt|@license_openharmony_huks
 OpenHarmony Drivers Peripheral||Apache-2.0|Huawei Device Co., Ltd.|https://github.com/openharmony/drivers_peripheral|apache-2.0.txt|@license_openharmony_drivers_peripheral
 OpenHarmony Drivers Interface||Apache-2.0|Huawei Device Co., Ltd.|https://github.com/openharmony/drivers_interface|apache-2.0.txt|@license_openharmony_drivers_interface

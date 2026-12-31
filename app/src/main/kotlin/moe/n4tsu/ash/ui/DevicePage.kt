@@ -43,7 +43,7 @@ import kotlinx.coroutines.*
             PowerButtons(d, power, true) } }
         for (j in Installer.jobs.filter { it.device == d.id && !(it.big && it.done) }) key(j.number) { JobCard(j) { go("job/${j.number}") } }
         val m = s?.meter; val sim = d.conf["sim.0.type"]
-        val way = remember { moe.n4tsu.ash.Store.app(c)[Settings.MENU] }; Group(note = if (way == "button") t(R.string.on_harmonyos_screen_the_round) else if (d.pc) t(R.string.on_harmonyos_screen_swipe_with) else t(R.string.on_harmonyos_screen_swipe_with_device)) {
+        val way = remember { moe.n4tsu.ash.Store.app(c)[Settings.MENU] }; Group(note = if (way == "button") t(R.string.on_harmonyos_screen_the_round) else if (d.lies) t(R.string.on_harmonyos_screen_swipe_with) else t(R.string.on_harmonyos_screen_swipe_with_device)) {
             page(R.drawable.ic_speed, t(R.string.performance), if (g == Stage.READY && m != null) "${m.fps.toInt()} FPS · CPU ${m.cpu.toInt()}%" else if (d.conf.on(Settings.OVERLAY)) t(R.string.overlay_on) else t(R.string.overlay_off)) { open("speed") }
             page(R.drawable.ic_wifi, t(R.string.network), if (d.conf[Settings.NET] == "auto" && sim.isEmpty()) t(R.string.as_androids) else listOfNotNull(modeName(d.conf[Settings.NET]).takeIf { d.conf[Settings.NET] != "auto" }, Link.kinds.firstOrNull { it.first == sim }?.second).joinToString(" · ")) { open("net") }
             page(R.drawable.ic_apps, t(R.string.apps), t(R.string.install_hap)) { open("apps") }

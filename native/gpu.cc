@@ -3,7 +3,9 @@
 // If the two drivers disagree, a compressed picture is read the wrong way whenever the other one drew last: blocks go missing for single frames. The kernel does not let a program read the register,
 // so this lets Android's driver draw one point and looks into the commands it wrote for that.
 #include <EGL/egl.h>
+#include <EGL/eglext.h>
 #include <GLES2/gl2.h>
+#include <GLES2/gl2ext.h>
 #include <jni.h>
 #include "../drivers/gpu.h"
 extern "C" JNIEXPORT jboolean JNICALL Java_moe_n4tsu_ash_Gpu_xclipse(JNIEnv*,jclass){ return gpu_driver()==GPU_XCLIPSE; }
@@ -28,3 +30,7 @@ extern "C" JNIEXPORT jint JNICALL Java_moe_n4tsu_ash_Gpu_hint(JNIEnv*,jclass){ E
   EGLSurface s=eglCreatePbufferSurface(d,c,size); EGLContext x=eglCreateContext(d,c,EGL_NO_CONTEXT,two); int r=-1;
   if(s&&x&&eglMakeCurrent(d,s,s,x)){ const char*g=(const char*)glGetString(GL_RENDERER); if(g&&strstr(g,"Adreno")&&strstr(g,"740")){ glClearColor(1,0,0,1); glClear(GL_COLOR_BUFFER_BIT); u32 p; glReadPixels(0,0,1,1,GL_RGBA,GL_UNSIGNED_BYTE,&p); r=written(); } eglMakeCurrent(d,EGL_NO_SURFACE,EGL_NO_SURFACE,EGL_NO_CONTEXT); }
   if(x)eglDestroyContext(d,x); if(s)eglDestroySurface(d,s); eglReleaseThread(); return r; }
+// For the copies of HarmonyOS' pictures (Copy.kt): the memory `b` (AHardwareBuffer) becomes the external texture that is bound; 0: the driver does not take it
+extern "C" JNIEXPORT jlong JNICALL Java_moe_n4tsu_ash_Copy_bind(JNIEnv*,jobject,jlong b){ static auto of=(PFNEGLGETNATIVECLIENTBUFFERANDROIDPROC)eglGetProcAddress("eglGetNativeClientBufferANDROID"); static auto make=(PFNEGLCREATEIMAGEKHRPROC)eglGetProcAddress("eglCreateImageKHR"); static auto bind=(PFNGLEGLIMAGETARGETTEXTURE2DOESPROC)eglGetProcAddress("glEGLImageTargetTexture2DOES"); if(!of||!make||!bind)return 0;
+  EGLImageKHR i=make(eglGetCurrentDisplay(),EGL_NO_CONTEXT,EGL_NATIVE_BUFFER_ANDROID,of((AHardwareBuffer*)b),nullptr); if(i)bind(GL_TEXTURE_EXTERNAL_OES,i); return (jlong)i; }
+extern "C" JNIEXPORT void JNICALL Java_moe_n4tsu_ash_Copy_free(JNIEnv*,jobject,jlong i){ static auto gone=(PFNEGLDESTROYIMAGEKHRPROC)eglGetProcAddress("eglDestroyImageKHR"); if(gone)gone(eglGetCurrentDisplay(),(EGLImageKHR)i); }

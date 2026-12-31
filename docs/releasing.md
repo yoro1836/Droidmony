@@ -15,6 +15,7 @@
 - The tag is the same as `versionName`, and its commit is in `main`.
 - `versionCode` is larger than in every earlier release, or Android would refuse the update.
 - `docs/notes/VERSION.md` exists and has the form below, and this version is not published yet.
+- `tools/inside.zip`, Droidmony Tools, is made from `harmony/` as it is (see [building.md](building.md)).
 - There is a draft of the release, and the app can show its text. `tools/release.sh` looks for it on the computer; on GitHub the job that publishes does, before it signs.
 - The owner's approval is required (environment `release`). Whether the key is stored there is looked at after the approval, by the job that signs.
 

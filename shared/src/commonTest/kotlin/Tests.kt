@@ -7,9 +7,11 @@ import kotlin.test.*
 class Tests {
 
     @Test fun graphics() {
+        assertEquals(mapOf("PANVK_KBASE_TILER_IR" to "0"), Graphics.environment("Tensor G3", true) { error("not an Adreno") })
+        assertTrue(Graphics.environment("Tensor G3", false) { -1 }.isEmpty())
         assertEquals(mapOf("PANVK_KBASE_TILER_IR" to "0"), Graphics.environment("Tensor G4", true) { error("not an Adreno") })
         assertTrue(Graphics.environment("Tensor G4", false) { -1 }.isEmpty())
-        assertTrue(Graphics.environment("Tensor G3", true) { -1 }.isEmpty())
+        assertTrue(Graphics.environment("Tensor G2", true) { -1 }.isEmpty())
         assertTrue(Graphics.environment("unknown", false) { -1 }.isEmpty())
         assertTrue(Graphics.environment("SM8550", false) { 0 }.isEmpty())
         assertEquals(mapOf("FD_DEV_FEATURES" to "enable_tp_ubwc_flag_hint=1"), Graphics.environment("SM8550", false) { 1 })
@@ -35,6 +37,11 @@ class Tests {
         val factor = if (inches < 8) .7f else if (inches < 18) 1f else if (inches < 27) 1.2f else if (inches < 55) 1.6f else 2.4f
         return kotlin.math.hypot(w.toDouble(), h.toDouble()) * 25.4 / mm / standard * factor
     }
+    @Test fun notice() {
+        val n = Notice.read("app=a.b\ntitle=Two \\\\ lines\\nhere=1\ntext=short\nlong=all of it\nslot=1\nwhen=1798625531000\nfixed=0\nonce=1\nicon=0\npicture=0\nmost=100\nvalue=40\ngoes=Open\ndoes=Stop\nline=a\nline=b\n")!!
+        assertEquals("Two \\ lines\nhere=1", n.title); assertEquals("all of it", n.text); assertEquals(1798625531000, n.at); assertTrue(n.loud && n.once && !n.fixed && !n.icon); assertEquals(40, n.value); assertEquals(listOf("Open" to true, "Stop" to false), n.buttons.map { it.title to it.opens }); assertEquals(listOf("a", "b"), n.lines)
+        assertEquals(null, Notice.read("")); assertEquals(null, Notice.read("app=a.b\nslot=1\n")); assertEquals(null, Notice.read("title=cut off\n")); assertFalse(Notice.read("text=x\nslot=65535\npicture=0\n")!!.loud)
+        assertTrue(Notice.named("00ff00ff00ff00ff")); for (f in listOf("do", "00ff00ff00ff00ff.new", "00FF00ff00ff00ff", "../f00ff00ff00ff0")) assertFalse(Notice.named(f)) }
     @Test fun mouse() {
         val screens = listOf(Triple(1080, 2340, 450), Triple(1440, 3200, 560), Triple(2560, 1600, 320), Triple(1920, 1080, 160), Triple(2560, 1440, 160), Triple(3840, 2160, 320), Triple(3840, 2160, 120))
         for ((w, h, dots) in screens) {
@@ -82,7 +89,23 @@ class Tests {
         assertTrue(v("0.1.10") > v("v0.1.9")); assertEquals(v("0.1.0"), v("0.1.0 (1)")); assertNull(Version.of("v0.1")); assertNull(Version.of("0.1.0-mali.1")); val s = Release.SOURCE
         fun one(t: String, more: String = "", page: String = "$s/releases/tag/$t") = "{\"tag_name\":\"$t\",\"html_url\":\"$page\",\"body\":\"## English\\r\\n\",\"draft\":false,\"prerelease\":false,\"assets\":[{\"name\":\"SHA256SUMS\",\"size\":1,\"browser_download_url\":\"$s/releases/download/$t/SHA256SUMS\"},{\"name\":\"droidmony-${t.drop(1)}.apk\",\"size\":11364786,\"browser_download_url\":\"$s/releases/download/$t/a.apk\"}]$more}"
         val l = Release.newer("[${one("v0.1.1")},${one("v0.2.0")},${one("v0.1.0")},${one("v0.3.0", ",\"draft\":true")},${one("v0.4.0", ",\"prerelease\":true")},${one("v0.5.0", page = "https://example.com/")},${one("nightly")}]", v("0.1.0 (1)")); assertEquals(listOf("0.2.0", "0.1.1"), l.map { "${it.version}" }); assertEquals(11364786L, l[0].size); assertEquals("$s/releases/download/v0.2.0/a.apk", l[0].apk)
-        assertTrue(Release.newer("[]", v("0.1.0")).isEmpty()); assertFailsWith<IllegalArgumentException> { Release.newer("{\"message\":\"rate limit\"}", v("0.1.0")) } }
+        assertTrue(Release.newer("[]", v("0.1.0")).isEmpty()); assertFailsWith<IllegalArgumentException> { Release.newer("{\"message\":\"rate limit\"}", v("0.1.0")) }
+        assertTrue(Release.official("moe.n4tsu.ash")); assertFalse(Release.official("com.example.clone")) }
+    @Test fun phantom() {
+        assertFalse(Phantom.disabled(null, null)); assertFalse(Phantom.disabled("", "")); assertFalse(Phantom.disabled("null", "")); assertFalse(Phantom.disabled("true", "false"))
+        assertTrue(Phantom.disabled("false", null)); assertTrue(Phantom.disabled("FALSE", "true")); assertTrue(Phantom.disabled("0", null))
+        assertTrue(Phantom.disabled(null, "false")); assertTrue(Phantom.disabled("null", "false")); assertFalse(Phantom.disabled("1", "false")); assertFalse(Phantom.disabled("garbage", null))
+        assertNull(Phantom.clean("null")); assertNull(Phantom.clean("  ")); assertEquals("false", Phantom.clean(" false "))
+        // PowerShell 5.1 / 7.1.1 / CMD compatibility: single outer double-quoted string, no $, %, &, or inner quotes
+        assertTrue(Phantom.ADB.startsWith("adb shell \"") && Phantom.ADB.endsWith("\""))
+        val inner = Phantom.ADB.removePrefix("adb shell \"").removeSuffix("\"")
+        for (bad in listOf("\"", "'", "$", "%", "&", "`")) assertFalse(bad in inner, "forbidden char $bad in ADB")
+        assertTrue("settings get global ${Phantom.WATCH}" in inner && "/system/bin/device_config get activity_manager max_phantom_processes" in inner)
+        assertEquals(Phantom.Hint.OPLUS, Phantom.hint("OPPO")); assertEquals(Phantom.Hint.OPLUS, Phantom.hint("OnePlus")); assertEquals(Phantom.Hint.OPLUS, Phantom.hint("realme"))
+        assertEquals(Phantom.Hint.XIAOMI, Phantom.hint("Xiaomi")); assertEquals(Phantom.Hint.XIAOMI, Phantom.hint("Xiaomi", "Redmi")); assertEquals(Phantom.Hint.XIAOMI, Phantom.hint("Black Shark"))
+        assertEquals(Phantom.Hint.HUAWEI, Phantom.hint("HUAWEI")); assertEquals(Phantom.Hint.HUAWEI, Phantom.hint("HONOR"))
+        assertEquals(Phantom.Hint.VIVO, Phantom.hint("vivo", "iQOO")); assertNull(Phantom.hint("Google", "google")); assertNull(Phantom.hint("samsung"))
+    }
     @Test fun changed() { val l = Changed.between(mapOf("a" to "1", "b" to "1", "c" to "1"), mapOf("a" to "1", "b" to "2", "d" to "1")); assertEquals("~ b\n- c\n+ d\n", Changed.write(l)); assertEquals(Changed.write(l), Changed.write(Changed.read(Changed.write(l))))
         for ((p, a) in listOf("vendor/lib64/passthrough/vulkan.tu.so" to Changed.Area.GPU, "chip_prod/etc/init/CameraDaemon.cfg" to Changed.Area.CAMERA, "recovery/lib64/libmsh_recovery.so" to Changed.Area.RECOVERY, "system/etc/init/teecd.cfg" to Changed.Area.SECURITY, "vendor/bin/hdfload" to Changed.Area.START, "vendor/lib64/libmsh_ril.z.so" to Changed.Area.SIM, "vendor/etc/audio/audio_policy_config.xml" to Changed.Area.SOUND)) assertEquals(a, Changed.Area.of(p), p) }
     private fun begins(vararg n: String) = n.joinToString("") { "<6>[pid=1][Init][INFO][init_common_service.c:7]ServiceStart started info $it(pid 7 uid 0)" }
@@ -107,6 +130,36 @@ class Tests {
     }
     @Test fun parameters() { val g = "const.hds.immersive_material_level = 1\n"; assertEquals("const.hds.immersive_material_level=0\nconst.a=2\n", Identity.first(g, Settings(), listOf("const.a" to "2", "persist.b" to "3"))); assertEquals("", Identity.first(g, Settings("glass=firmware\n"))); assertEquals("", Identity.first("", Settings()))
         assertEquals("const.product.name=My Phone\nconst.product.marketname=My Phone\nconst.product.model=ABC-1\n", Identity.first("", Settings("device.name=My Phone\ndevice.model=ABC-1\n"))) }
+    @Test fun folds() { val f = "const.window.foldscreen.type"; val o = "const.window.phyrotation.offset"; val x7 = "$f=1,2,0,0\n$o=0;270\n"; assertTrue(Identity.folds(x7)); for (t in listOf("", "$f=\n", "$f=0,0,0,0\n", "#$f=1,2,0,0\n")) assertFalse(Identity.folds(t))
+        val l = Identity.first(x7, Settings()).lines(); assertTrue("$f=" in l); assertTrue("$o=0" in l); assertEquals("", Identity.first("$f=0,0,0,0\n", Settings())); assertTrue("$f=2" in Identity.first(x7, Settings(), listOf(f to "2")).lines()) }
+    @Test fun fold() {
+        val type = "const.window.foldscreen.type"; val x7 = "$type=1,2,0,0\nconst.window.phyrotation.offset=0;270\nconst.display.foldscreen.crease_region=1024,0,162,2416\n"
+        val xml = "<dpi>500</dpi><defaultDeviceRotationOffset>270</defaultDeviceRotationOffset><defaultDisplayCutoutPath>M1 2</defaultDisplayCutoutPath>\n<subDisplayCutoutPath>M3 4</subDisplayCutoutPath><physicalDisplayResolution displayMode=\"FOLD_DISPLAY_MODE_MAIN\">1080:2444</physicalDisplayResolution><physicalDisplayResolution displayMode=\"FOLD_DISPLAY_MODE_FULL\">2416:2210</physicalDisplayResolution>"
+        // a phone that does not fold: its own screen is the outer one, and the inner one has the real one's room
+        val f = Fold.of(x7, xml, 1440, 3200, false)!!; assertEquals(listOf(1440, 3200, 640, 1), listOf(f.outerW, f.outerH, f.dpi, f.mount)); assertEquals(2210 * 160 / 500.0, f.innerW * 160.0 / f.dpi, 1.0); assertEquals(2416.0 / 2210, f.innerH.toDouble() / f.innerW, .002); assertEquals(f.innerW, f.panelH); assertEquals(f.innerH, f.panelW)
+        val d = f.display(xml, "", "M9 9"); for (s in listOf("<dpi>640<", "<defaultDisplayCutoutPath><", "<subDisplayCutoutPath>M9 9<", "MAIN\">1440:3200<", "FULL\">${f.panelW}:${f.panelH}<", "Offset>270<")) assertTrue(s in d, s)
+        val l = Json.parse(f.launcher("{\"defaultLayout\":{\"screenWidth\":1080,\"screenHeight\":2444},\"expand\":{\"screenWidth\": 1105,\"screenHeight\":2416},\"expandLand\":{\"screenWidth\":1208,\"screenHeight\":2210,\"spaceOfRow\":30},\"expandLandCompact\":{\"spaceOfRow\":30}}")) as Map<*, *>
+        fun size(k: String): String { val m = l[k] as Map<*, *>; return listOf("screenWidth", "screenHeight", "spaceOfRow").joinToString(" ") { m[it].toString() } }
+        assertEquals("1440 3200 null", size("defaultLayout")); assertEquals("${f.innerW / 2} ${f.innerH} null", size("expand")); assertEquals("${f.innerH / 2} ${f.innerW} 30", size("expandLand"))
+        val p = Identity.first(x7, Settings(), emptyList(), f); assertEquals("const.display.foldscreen.crease_region=${1024 * f.innerW / 2210},0,${162 * f.innerW / 2210},${f.innerH}\n", p)
+        // phones that fold: what is open is known, the other one from the last time, else from the firmware
+        val o = Fold.of(x7, xml, 1968, 2184, true)!!; assertEquals(listOf(1968, 2184), listOf(o.innerW, o.innerH)); assertEquals(1968 * 360 / 707, o.outerW, "outer") ; assertEquals(2444.0 / 1080, o.outerH.toDouble() / o.outerW, .003)
+        val b = Fold.of(x7, xml, 1968, 2184, true, 1080, 2520)!!; assertEquals(listOf(1080, 2520, 480), listOf(b.outerW, b.outerH, b.dpi)); val c = Fold.of(x7, xml, 1080, 2520, false, 1968, 2184)!!; assertEquals(listOf(b.innerW, b.innerH, b.dpi), listOf(c.innerW, c.innerH, c.dpi))
+        assertTrue(Fold.large(1968, 2184, 420)); assertTrue(Fold.large(2184, 1968, 420)); for ((w, h, n) in listOf(Triple(1440, 3200, 560), Triple(1080, 2520, 420), Triple(948, 1048, 420))) assertFalse(Fold.large(w, h, n))
+        for (t in listOf("", "$type=\n", "$type=0,0,0,0\n", "$type=4,2,0,0\nconst.window.phyrotation.offset=0;270\n", "$type=1,2,0,0\n")) assertNull(Fold.of(t, xml, 1440, 3200, false)); assertNull(Fold.of(x7, "<dpi>500</dpi>", 1440, 3200, false))
+    }
+    @Test fun side() { fun held(x: Float, y: Float) = Shake().apply { see(0, x, y, 0f) }.side()
+        assertEquals(listOf(1, 3, 0, 0, 0), listOf(held(9.8f, 0f), held(-9.8f, 1f), held(0f, 9.8f), held(5.5f, 8f), held(.2f, .1f))) }
+
+    @Test fun shake() {
+        fun count(ms: Int, f: (Int) -> Triple<Double, Double, Double>): Int { val s = Shake(); return (0 until ms step 20).count { val (x, y, z) = f(it); s.see(it.toLong(), x.toFloat(), y.toFloat(), z.toFloat()) } }
+        fun wave(at: Int, hz: Double, high: Double) = high * kotlin.math.sin(at / 1000.0 * hz * 2 * kotlin.math.PI)
+        assertEquals(1, count(1500) { Triple(if (it < 1000) wave(it, 4.0, 25.0) else 0.0, 0.0, 9.8) }) // shaken once
+        assertEquals(0, count(5000) { Triple(wave(it, 2.0, 5.0), 9.8 + wave(it, 2.0, 6.0), 0.0) }) // walking
+        assertEquals(0, count(3000) { Triple(if (it in 1000..1040) 40.0 else 0.0, 0.0, 9.8) }); assertEquals(0, count(3000) { if (it < 1500) Triple(0.0, 9.8, 0.0) else Triple(9.8, 0.0, 0.0) }) // a knock; turned on its side
+    }
+    @Test fun tablet() { val t = Settings("kind=tablet\n"); assertTrue(t.lies); assertFalse(t.pc); assertTrue(Settings("kind=pc\n").lies); assertFalse(Settings().lies)
+        t[Settings.NET] = "mobile"; assertEquals(Link.CABLE, Link.mode(t, 2)) }
     @Test fun variant() { val all = mapOf("B-AL80" to "const.product.name=HUAWEI X+\n", "B-AL00" to "a=b\n", "B-AL10" to "const.product.name=HUAWEI X+\n"); fun of(t: String) = Identity.variant(all, Settings(t))
         assertEquals("B-AL10", of("firmware.model=X+\n")); assertEquals("B-AL00", of("firmware.model=X\n")); assertEquals("B-AL80", of("firmware.model=X+\ndevice.model=B-AL80\n")); assertEquals("B-AL10", of("firmware.model=X+\ndevice.model=Z\n")); assertEquals("", Identity.variant(emptyMap(), Settings())) }
     @Test fun cmdline() { assertEquals("a=b mode=c ohos.boot.sn=0 quiet\n", Identity.cmdline("a=b ohos.boot.sn=7  mode=c\n", Settings())); assertEquals("a=b ohos.boot.msh_zone=Asia/Tokyo ohos.boot.sn=0 quiet\n", Identity.cmdline("a=b ohos.boot.msh_zone=UTC", Settings(), "Asia/Tokyo"))

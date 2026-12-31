@@ -99,20 +99,31 @@ object Signer {
     /** Whether somebody has signed the package (which does not say that HarmonyOS trusts them). */
     fun signed(f: File): Boolean = RandomAccessFile(f, "r").use { isSigned(Zip(RafBytes(it))) }
 
-    class About(val bundle: String, val permissions: List<String>)
-    class Inspection(val name: String, val bundle: String, val permissions: List<String>, val signed: Boolean)
+    class About(val bundle: String, val permissions: List<String>, val deviceTypes: List<String> = emptyList())
+    class Inspection(val name: String, val bundle: String, val permissions: List<String>, val signed: Boolean, val deviceTypes: List<String> = emptyList()) {
+        /** Whether this module is built for the given HarmonyOS device type, such as "phone", "tablet" or "2in1". Modules that do not name their types, or name "default", are kept. */
+        fun runsOn(device: String): Boolean = deviceTypes.isEmpty() || "default" in deviceTypes || device in deviceTypes
+    }
+    /** Keeps modules compatible with `device`. On tablets, falls back to phone modules when no tablet `.hap` is present so phone-only apps stay installable. */
+    fun <T> select(device: String, modules: Map<T, Inspection>): Map<T, Inspection> {
+        val direct = modules.filterValues { it.runsOn(device) }
+        val hasHap = modules.values.any { it.name.endsWith(".hap", true) }
+        if (device != "tablet" || (if (hasHap) direct.values.any { it.name.endsWith(".hap", true) } else direct.isNotEmpty())) return direct
+        return modules.filterValues { it.runsOn("tablet") || it.runsOn("phone") }
+    }
     private fun about(z: Zip): About { val t = z.text("module.json") ?: z.text("config.json") ?: throw IOException("not a HAP (no module.json)"); val m = try { Json.parse(t) as Map<*, *> } catch (e: RuntimeException) { throw IOException("module.json cannot be read") }; val name = (m["app"] as? Map<*, *>)?.get("bundleName") as? String ?: throw IOException("module.json has no bundle name"); if (!Regex("[A-Za-z][A-Za-z0-9_.]{0,127}").matches(name)) throw IOException("a bad bundle name")
-        val b = m["module"] as? Map<*, *>; return About(name, ((b?.get("requestPermissions") ?: b?.get("reqPermissions")) as? List<*>)?.mapNotNull { (it as? Map<*, *>)?.get("name") as? String }?.distinct() ?: emptyList()) }
+        val b = m["module"] as? Map<*, *>; val d = b?.get("deviceTypes") ?: b?.get("deviceType"); val types = (if (d is List<*>) d.mapNotNull { it as? String } else if (d is String) listOf(d) else emptyList()).distinct()
+        return About(name, ((b?.get("requestPermissions") ?: b?.get("reqPermissions")) as? List<*>)?.mapNotNull { (it as? Map<*, *>)?.get("name") as? String }?.distinct() ?: emptyList(), types) }
     fun about(f: File): About = RandomAccessFile(f, "r").use { about(Zip(RafBytes(it))) }
-    fun inspect(c: FileChannel, name: String = "app.hap"): Inspection { val z = Zip(ChannelBytes(c)); val a = about(z); return Inspection(name, a.bundle, a.permissions, isSigned(z)) }
-    fun inspect(f: File): Inspection = RandomAccessFile(f, "r").use { val z = Zip(RafBytes(it)); val a = about(z); Inspection(f.name, a.bundle, a.permissions, isSigned(z)) }
+    fun inspect(c: FileChannel, name: String = "app.hap"): Inspection { val z = Zip(ChannelBytes(c)); val a = about(z); return Inspection(name, a.bundle, a.permissions, isSigned(z), a.deviceTypes) }
+    fun inspect(f: File): Inspection = RandomAccessFile(f, "r").use { val z = Zip(RafBytes(it)); val a = about(z); Inspection(f.name, a.bundle, a.permissions, isSigned(z), a.deviceTypes) }
     /** Inspects an .app bundle in place for STORED entries, spilling only DEFLATED modules with size bounds. */
     fun inspectApp(c: FileChannel, scratch: File): List<Inspection> {
         val outer = Zip(ChannelBytes(c)); val list = outer.items.filter { !it.text.endsWith("/") && (it.text.endsWith(".hap", true) || it.text.endsWith(".hsp", true)) }
         if (list.isEmpty()) throw IOException("no HAP inside"); if (list.size > 200) throw IOException("too many packages in .app")
         return list.map { i -> val nm = i.text.substringAfterLast('/')
-            if (i.method == 0) { val z = Zip(ChannelBytes(c, i.at, i.packed)); val a = about(z); Inspection(nm, a.bundle, a.permissions, isSigned(z)) }
-            else { scratch.mkdirs(); val tmp = File.createTempFile("inspect-", ".hap", scratch); try { var w = 0L; tmp.outputStream().use { o -> outer.stream(i) { b, n -> w += n; if (w > 4L shl 30) throw IOException("$nm: too large"); o.write(b, 0, n) } }; inspect(tmp).let { Inspection(nm, it.bundle, it.permissions, it.signed) } } finally { tmp.delete() } } }
+            if (i.method == 0) { val z = Zip(ChannelBytes(c, i.at, i.packed)); val a = about(z); Inspection(nm, a.bundle, a.permissions, isSigned(z), a.deviceTypes) }
+            else { scratch.mkdirs(); val tmp = File.createTempFile("inspect-", ".hap", scratch); try { var w = 0L; tmp.outputStream().use { o -> outer.stream(i) { b, n -> w += n; if (w > 4L shl 30) throw IOException("$nm: too large"); o.write(b, 0, n) } }; inspect(tmp).let { Inspection(nm, it.bundle, it.permissions, it.signed, it.deviceTypes) } } finally { tmp.delete() } } }
     }
 
     /** What the package may do, as the publisher would state it: an ordinary app, with the permissions its packages ask for (or `acls` if restricted). */

@@ -35,10 +35,63 @@ index e4525a9..42d0225 100644
        }
     } else if (dec->decoration == SpvDecorationArrayStrideIdEXT) {
 diff --git a/src/panfrost/lib/kmod/kbase_kmod.c b/src/panfrost/lib/kmod/kbase_kmod.c
-index 8999e4b..54b0f69 100644
+index 93187ac..c53f68b 100644
 --- a/src/panfrost/lib/kmod/kbase_kmod.c
 +++ b/src/panfrost/lib/kmod/kbase_kmod.c
-@@ -2592,6 +2592,8 @@ kbase_kmod_diag_sample_imports(const char *why)
+@@ -2058,23 +2058,44 @@ kbase_kmod_dev_create(int fd, uint32_t flags,
+        pan_arch(raw_id & 0xffffffffu) < 9)
+       atom_stride = kbase_check_bifrost_atom_stride(fd, &atom_seq_nr);
+ 
+-   /* Bifrost kernels that accepted the 72-byte probe: MediaTek's kbase
+-    * also takes stride 64 (base_jd_atom_v2 + frame_nr), but Huawei's
+-    * kbase on kernel 5.10 (HarmonyOS 4.2 / EMUI 12, uAPI 11.38) refuses
+-    * every stride-64 submit with EINVAL and only takes the full 72-byte
++   /* Huawei HarmonyOS 4.2 / Kirin 990 Mali-G76 (0x7211xxxx): kbase accepts the
++    * 72-byte layout probe with DONE + matching udata (selecting stride 64),
++    * yet rejects real GPU jobs with EINVAL unless submitted as full 72-byte
++    * atoms (seq_nr + base_jd_atom). Match all G76 steppings (0x7211xxxx),
++    * with PANVK_H42_ATOM72=0 to restore the unmodified probe selection. */
++   const char *h42_opt = getenv("PANVK_H42_ATOM72");
++   if (!is_csf && atom_stride == 64 && !atom_seq_nr && raw_id &&
++       (raw_id & 0xffff0000u) == 0x72110000u) {
++      if (!h42_opt || h42_opt[0] != '0') {
++         atom_stride = 72;
++         atom_seq_nr = true;
++         mesa_logi("kbase: H42 Mali-G76 (0x%x) accepted 72-byte probe; using "
++                   "full 72-byte job atoms (seq_nr+atom), "
++                   "PANVK_H42_ATOM72=0 to disable",
++                   (unsigned)(raw_id & 0xffffffffu));
++      } else {
++         mesa_logi("kbase: H42 full 72-byte atom override disabled via "
++                   "PANVK_H42_ATOM72=0");
++      }
++   }
++
++   /* JM kernels (Bifrost and Valhall JM, arch <= 9) that accepted the 72-byte
++    * probe: MediaTek's kbase also takes stride 64 (base_jd_atom_v2 + frame_nr),
++    * but Huawei's kbase on kernel 5.10 (HarmonyOS 4.2 / EMUI 12, uAPI 11.38)
++    * refuses every stride-64 submit with EINVAL and only takes the full 72-byte
+     * atom (seq_nr + base_jd_atom_v2 + frame_nr): black screen with sound.
+     * Check 64 with one dependency-only atom and use 72 if it is refused.
+     * Found by dissidius (soulexit/panvk-kirin990#8, #9). */
+-   if (!is_csf && atom_stride == 64 && !atom_seq_nr && raw_id &&
+-       pan_arch(raw_id & 0xffffffffu) < 9 &&
++   if ((!h42_opt || h42_opt[0] != '0') && !is_csf && atom_stride == 64 && !atom_seq_nr && raw_id &&
++       pan_arch(raw_id & 0xffffffffu) <= 9 &&
+        !kbase_try_atom_stride(fd, 64, false)) {
+       if (kbase_try_atom_stride(fd, 72, true)) {
+          atom_stride = 72;
+          atom_seq_nr = true;
+-         mesa_logi("kbase: Bifrost JM atom stride 64 refused, stride 72 "
++         mesa_logi("kbase: JM atom stride 64 refused, stride 72 "
+                    "(seq_nr + base_jd_atom_v2 + frame_nr)");
+       } else {
+-         mesa_logw("kbase: Bifrost JM atom strides 64 and 72 refused, "
++         mesa_logw("kbase: JM atom strides 64 and 72 refused, "
+                    "keeping 64");
+       }
+    }
+@@ -2563,6 +2584,8 @@ kbase_kmod_diag_sample_imports(const char *why)
     simple_mtx_unlock(&kbase_diag_lock);
  }
  
@@ -47,7 +100,7 @@ index 8999e4b..54b0f69 100644
  static struct pan_kmod_bo *
  kbase_kmod_import_dmabuf(struct pan_kmod_dev *dev,
                           struct pan_kmod_vm *exclusive_vm, int fd,
-@@ -2622,6 +2624,13 @@ kbase_kmod_import_dmabuf(struct pan_kmod_dev *dev,
+@@ -2593,6 +2616,13 @@ kbase_kmod_import_dmabuf(struct pan_kmod_dev *dev,
     if (kmod_flags & PAN_KMOD_BO_FLAG_WB_MMAP)
        import_flags |= BASE_MEM_CACHED_CPU;
  
@@ -61,7 +114,7 @@ index 8999e4b..54b0f69 100644
     /* Bring-up escape hatch: PANVK_KBASE_IMPORT_CLEAR/SET adjust the
      * MEM_IMPORT flag word (hex masks) to probe DDK-specific import
      * behavior without rebuilding. */
-@@ -3917,6 +3926,8 @@ struct kbase_ioctl_stream_create_jm {
+@@ -3888,6 +3918,8 @@ struct kbase_ioctl_stream_create_jm {
  };
  #define KBASE_IOCTL_STREAM_CREATE_JM \
     _IOW(KBASE_IOCTL_TYPE, 18, struct kbase_ioctl_stream_create_jm)
@@ -70,7 +123,7 @@ index 8999e4b..54b0f69 100644
  
  /* jm-v7 120: present without a CPU wait. JM has no CQS, so the WSI's
   * release fence used to be exported by waiting for the frame on the CPU:
-@@ -3945,7 +3956,9 @@ kbase_kmod_jm_export_fence(struct pan_kmod_dev *dev, uint64_t dep0,
+@@ -3916,7 +3948,9 @@ kbase_kmod_jm_export_fence(struct pan_kmod_dev *dev, uint64_t dep0,
  
     if (p_atomic_read(&stream_fd) == -2) {
        struct kbase_ioctl_stream_create_jm sc = { .name = "panvk" };
@@ -81,7 +134,7 @@ index 8999e4b..54b0f69 100644
        if (fd < 0)
           fd = -1;
        if (p_atomic_cmpxchg(&stream_fd, -2, fd) != -2 && fd >= 0)
-@@ -4005,6 +4018,12 @@ kbase_kmod_jm_export_fence(struct pan_kmod_dev *dev, uint64_t dep0,
+@@ -3976,6 +4010,12 @@ kbase_kmod_jm_export_fence(struct pan_kmod_dev *dev, uint64_t dep0,
        errno = ENOTSUP;
        return -1;
     }
@@ -255,10 +308,10 @@ index afae9b2..2f6f46c 100644
     VkImageSparseMemoryRequirementsInfo2 info2 = {
        .sType = VK_STRUCTURE_TYPE_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2,
 diff --git a/src/panfrost/vulkan/panvk_physical_device.c b/src/panfrost/vulkan/panvk_physical_device.c
-index 30c811f..3d4adcf 100644
+index d69cf7a..019688d 100644
 --- a/src/panfrost/vulkan/panvk_physical_device.c
 +++ b/src/panfrost/vulkan/panvk_physical_device.c
-@@ -1093,6 +1093,7 @@ kbase_cpu_sync_wait_many_impl(struct vk_device *device,
+@@ -1088,6 +1088,7 @@ kbase_cpu_sync_wait_many_impl(struct vk_device *device,
        return VK_SUCCESS;
     }
  
@@ -266,7 +319,7 @@ index 30c811f..3d4adcf 100644
     while (true) {
        for (uint32_t i = 0; i < wait_count; i++) {
           struct kbase_cpu_sync *ks =
-@@ -1105,7 +1106,10 @@ kbase_cpu_sync_wait_many_impl(struct vk_device *device,
+@@ -1100,7 +1101,10 @@ kbase_cpu_sync_wait_many_impl(struct vk_device *device,
        }
        if (abs_timeout_ns == 0 || os_time_get_nano() >= abs_timeout_ns)
           return VK_TIMEOUT;
@@ -278,7 +331,7 @@ index 30c811f..3d4adcf 100644
     }
  }
  
-@@ -1347,7 +1351,10 @@ kbase_cpu_sync_export_sync_file_jm(struct vk_device *device,
+@@ -1342,7 +1346,10 @@ kbase_cpu_sync_export_sync_file_jm(struct vk_device *device,
        use_fence = !(e && e[0] == '0');
     }
     uint64_t newest[2] = {0, 0};
@@ -290,6 +343,40 @@ index 30c811f..3d4adcf 100644
                     (ks->state == KBASE_CPU_SYNC_PENDING ||
                                   ks->state == KBASE_CPU_SYNC_WAITING);
     for (unsigned i = 0; fence_ok && i < PANVK_KBASE_SYNC_TARGET_COUNT; i++) {
+@@ -1775,18 +1782,21 @@ panvk_physical_device_init_kbase(struct panvk_physical_device *device,
+    if (!device->drm.primary_rdev && !device->drm.render_rdev)
+       supported_extensions.EXT_physical_device_drm = false;
+ 
+-#ifdef VK_USE_PLATFORM_ANDROID_KHR
+-   /* On Android the platform loader owns swapchains (VK_ANDROID_native_buffer)
+-    * and passes calls it does not implement straight to the driver with its
+-    * own VkSwapchainKHR. Android 16's loader does not implement
+-    * vkReleaseSwapchainImagesKHR, so the driver's WSI took the loader's
+-    * swapchain object for a wsi_swapchain and called a NULL get_wsi_image:
+-    * ARMSX2 crashed whenever the screen rotated (soulexit/panvk-kirin990#8,
+-    * #11). Loaders before Android 14 do not implement the EXT version
+-    * either, and it uses the same entry points, so hide both: apps then
+-    * recreate the swapchain instead. */
+-   supported_extensions.KHR_swapchain_maintenance1 = false;
+-   supported_extensions.EXT_swapchain_maintenance1 = false;
++#if defined(VK_USE_PLATFORM_ANDROID_KHR) || defined(MSH_OHOS)
++   /* On Android and HarmonyOS the platform loader owns swapchains
++    * (VK_ANDROID_native_buffer / VK_OHOS_native_buffer) and passes calls it
++    * does not implement straight to the driver with its own VkSwapchainKHR.
++    * When vkReleaseSwapchainImagesKHR is unimplemented in the loader, the
++    * driver's WSI takes the loader's swapchain object for a wsi_swapchain and
++    * calls a NULL get_wsi_image (soulexit/panvk-kirin990#8, #11). Hide both
++    * unless PANVK_H42_ROTATION_COMPAT=0 opts out under MSH_OHOS. */
++   {
++      const char *rot_opt = getenv("PANVK_H42_ROTATION_COMPAT");
++      if (!rot_opt || rot_opt[0] != '0') {
++         supported_extensions.KHR_swapchain_maintenance1 = false;
++         supported_extensions.EXT_swapchain_maintenance1 = false;
++      }
++   }
+ #endif
+ 
+    struct vk_features supported_features;
 diff --git a/src/panfrost/vulkan/panvk_v7_knobs.h b/src/panfrost/vulkan/panvk_v7_knobs.h
 index a7aa9ff..9226817 100644
 --- a/src/panfrost/vulkan/panvk_v7_knobs.h

@@ -24,23 +24,33 @@ class Settings(text: String = "") {
 
     /** The computer's HarmonyOS lies on its side and has a desktop with windows. */
     val pc get() = get(KIND) == "pc"
+    /** So does a tablet's, without the windows. Neither has a place for a SIM card. */
+    val lies get() = pc || get(KIND) == "tablet"
     override fun toString() = map.entries.joinToString("") { "${it.key}=${it.value}\n" }
 
     companion object {
-        const val NAME = "name"; const val KIND = "kind"
+        const val NAME = "name"
+        /** "phone", "tablet" or "pc" */
+        const val KIND = "kind"
         /** The folder whose system files this device uses; empty: its own. */
         const val BASE = "base"
         const val AWAKE = "screen.awake"; const val CAMERA = "camera.on"; const val MIC = "mic.on"; const val LOOK = "camera.look"; const val STRENGTH = "camera.strength"
         const val SIZE = "pc.size"; const val FULL = "pc.full"; const val VOLUME = "volume.keys"; const val OVERLAY = "overlay"; const val ZONE = "zone"
         /** How rich HarmonyOS draws glass: 0 all of it, 1 less, 2 the least, "firmware" what this model has of itself. */
         const val GLASS = "glass"
+        /** HarmonyOS' notifications appear among Android's. */
+        const val NOTES = "notes"
         /** Phone display cutout passed to HarmonyOS: "auto" (follow phone), "center" (centered punch-hole), "none". */
         const val CUTOUT = "screen.cutout"
         const val HDR = "hdr"
+        /** Which build of Droidmony's app for HarmonyOS was installed last. */
+        const val INSIDE = "inside"
         /** HarmonyOS' own log is written to a file all the time (Journal.kt). */
         const val JOURNAL = "log.all"
         /** Keep the original signature of signed HAP packages when installation fails instead of re-signing. */
         const val KEEP_SIG = "hap.keep_sig"
+        /** Preinstalled apps chosen when the container was made and not installed yet, with commas between them. */
+        const val APPS = "apps.first"
         const val NET = "net.mode"; const val WIFI = "net.wifi"
         // of the app itself
         const val LAST = "last"; const val AUTOSTART = "start.auto"; const val SETUP = "setup"; const val PIP = "pip"
@@ -53,7 +63,7 @@ class Settings(text: String = "") {
 
         val DEFAULTS = mapOf(
             KIND to "phone", AWAKE to "1", CAMERA to "1", MIC to "1", LOOK to "natural", STRENGTH to "100", SIZE to "auto", FULL to "1", VOLUME to "1",
-            OVERLAY to "0", PIP to "0", GLASS to "0", CUTOUT to "auto", HDR to "0", JOURNAL to "0", KEEP_SIG to "0", NET to "auto", AUTOSTART to "0", MENU to "swipe", CHECK to "1", KEEP_ZIP to "0",
+            OVERLAY to "0", PIP to "0", GLASS to "0", CUTOUT to "auto", HDR to "0", NOTES to "1", JOURNAL to "0", KEEP_SIG to "0", NET to "auto", AUTOSTART to "0", MENU to "swipe", CHECK to "1", KEEP_ZIP to "0",
         )
     }
 }

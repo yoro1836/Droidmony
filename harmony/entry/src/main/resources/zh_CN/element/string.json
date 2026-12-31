@@ -1,0 +1,552 @@
+{
+ "string": [
+  {
+   "name": "label",
+   "value": "Droidmony Tools"
+  },
+  {
+   "name": "home",
+   "value": "概览"
+  },
+  {
+   "name": "apps",
+   "value": "应用"
+  },
+  {
+   "name": "files",
+   "value": "文件"
+  },
+  {
+   "name": "running_in",
+   "value": "运行于 Droidmony %s"
+  },
+  {
+   "name": "system",
+   "value": "HarmonyOS"
+  },
+  {
+   "name": "android",
+   "value": "Android"
+  },
+  {
+   "name": "free",
+   "value": "可用空间"
+  },
+  {
+   "name": "install",
+   "value": "安装软件包"
+  },
+  {
+   "name": "browse",
+   "value": "系统文件"
+  },
+  {
+   "name": "changes",
+   "value": "已更改的文件"
+  },
+  {
+   "name": "changes_none",
+   "value": "没有更改过系统文件"
+  },
+  {
+   "name": "changes_some",
+   "value": "已更改 %d 个，原文件均已保留"
+  },
+  {
+   "name": "restart",
+   "value": "重启 HarmonyOS"
+  },
+  {
+   "name": "restart_note",
+   "value": "系统文件的更改大多在重启后生效"
+  },
+  {
+   "name": "restart_ask",
+   "value": "打开的应用将被关闭。"
+  },
+  {
+   "name": "cancel",
+   "value": "取消"
+  },
+  {
+   "name": "no_door",
+   "value": "Droidmony 没有响应"
+  },
+  {
+   "name": "no_door_note",
+   "value": "此应用在 Droidmony 容器内运行。如果 Android 上的 Droidmony 版本较旧，请更新。"
+  },
+  {
+   "name": "again",
+   "value": "重试"
+  },
+  {
+   "name": "added",
+   "value": "已添加"
+  },
+  {
+   "name": "all",
+   "value": "全部"
+  },
+  {
+   "name": "search",
+   "value": "搜索"
+  },
+  {
+   "name": "nothing",
+   "value": "没有内容"
+  },
+  {
+   "name": "open",
+   "value": "打开"
+  },
+  {
+   "name": "uninstall",
+   "value": "卸载"
+  },
+  {
+   "name": "uninstall_ask",
+   "value": "将删除此应用及其数据。"
+  },
+  {
+   "name": "signed",
+   "value": "已签名"
+  },
+  {
+   "name": "unsigned",
+   "value": "没有签名，由 Droidmony 签名"
+  },
+  {
+   "name": "permissions",
+   "value": "请求的权限"
+  },
+  {
+   "name": "grant",
+   "value": "允许受限权限"
+  },
+  {
+   "name": "do_install",
+   "value": "安装"
+  },
+  {
+   "name": "reading",
+   "value": "正在读取软件包…"
+  },
+  {
+   "name": "installed",
+   "value": "已安装"
+  },
+  {
+   "name": "failed",
+   "value": "失败"
+  },
+  {
+   "name": "close",
+   "value": "关闭"
+  },
+  {
+   "name": "root",
+   "value": "根目录"
+  },
+  {
+   "name": "add_file",
+   "value": "添加文件"
+  },
+  {
+   "name": "new_file",
+   "value": "新建文本文件"
+  },
+  {
+   "name": "new_folder",
+   "value": "新建文件夹"
+  },
+  {
+   "name": "name",
+   "value": "名称"
+  },
+  {
+   "name": "create",
+   "value": "创建"
+  },
+  {
+   "name": "rename",
+   "value": "重命名"
+  },
+  {
+   "name": "delete",
+   "value": "删除"
+  },
+  {
+   "name": "delete_ask",
+   "value": "系统文件的原件会保留，可以恢复。"
+  },
+  {
+   "name": "save",
+   "value": "保存"
+  },
+  {
+   "name": "saved",
+   "value": "已保存"
+  },
+  {
+   "name": "unsaved",
+   "value": "放弃更改？"
+  },
+  {
+   "name": "discard",
+   "value": "放弃"
+  },
+  {
+   "name": "export",
+   "value": "保存副本"
+  },
+  {
+   "name": "replace",
+   "value": "用文件替换"
+  },
+  {
+   "name": "restore",
+   "value": "恢复原件"
+  },
+  {
+   "name": "restored",
+   "value": "已恢复"
+  },
+  {
+   "name": "mode",
+   "value": "权限"
+  },
+  {
+   "name": "done",
+   "value": "完成"
+  },
+  {
+   "name": "too_long",
+   "value": "此处只能编辑 1 MB 以内的文本文件"
+  },
+  {
+   "name": "in_front",
+   "value": "上一级"
+  },
+  {
+   "name": "step_0",
+   "value": "正在传递文件"
+  },
+  {
+   "name": "step_1",
+   "value": "正在检查签名"
+  },
+  {
+   "name": "step_2",
+   "value": "HarmonyOS 正在安装"
+  },
+  {
+   "name": "step_3",
+   "value": "正在清理"
+  },
+  {
+   "name": "delete_ask_data",
+   "value": "删除后无法恢复。"
+  },
+  {
+   "name": "about",
+   "value": "详细信息"
+  },
+  {
+   "name": "as_text",
+   "value": "以文本打开"
+  },
+  {
+   "name": "as_hex",
+   "value": "以十六进制查看"
+  },
+  {
+   "name": "below_too",
+   "value": "含子文件夹"
+  },
+  {
+   "name": "can_read",
+   "value": "读取"
+  },
+  {
+   "name": "can_write",
+   "value": "写入"
+  },
+  {
+   "name": "can_run",
+   "value": "执行"
+  },
+  {
+   "name": "clash",
+   "value": "此处已有同名项目。"
+  },
+  {
+   "name": "copy",
+   "value": "复制"
+  },
+  {
+   "name": "copy_path",
+   "value": "复制路径"
+  },
+  {
+   "name": "cut",
+   "value": "剪切"
+  },
+  {
+   "name": "deep",
+   "value": "应用于其中所有项目"
+  },
+  {
+   "name": "e_archive",
+   "value": "无法读取此压缩包。"
+  },
+  {
+   "name": "e_itself",
+   "value": "不能将文件夹放入其自身。"
+  },
+  {
+   "name": "e_missing",
+   "value": "文件或文件夹不存在。"
+  },
+  {
+   "name": "e_name",
+   "value": "无法使用此名称。"
+  },
+  {
+   "name": "e_read",
+   "value": "无法读取。"
+  },
+  {
+   "name": "e_secret",
+   "value": "此文件受 Droidmony 保护。"
+  },
+  {
+   "name": "e_stopped",
+   "value": "已取消"
+  },
+  {
+   "name": "e_table",
+   "value": "无法读取此数据库。"
+  },
+  {
+   "name": "go_to",
+   "value": "前往路径"
+  },
+  {
+   "name": "group",
+   "value": "组"
+  },
+  {
+   "name": "owner",
+   "value": "所有者"
+  },
+  {
+   "name": "others",
+   "value": "其他"
+  },
+  {
+   "name": "h_data",
+   "value": "数据文件夹"
+  },
+  {
+   "name": "h_data_n",
+   "value": "数据文件夹（%s）"
+  },
+  {
+   "name": "h_db",
+   "value": "数据库"
+  },
+  {
+   "name": "h_db_n",
+   "value": "数据库（%s）"
+  },
+  {
+   "name": "h_shared",
+   "value": "共享文件"
+  },
+  {
+   "name": "h_log",
+   "value": "日志"
+  },
+  {
+   "name": "h_package",
+   "value": "已安装的软件包"
+  },
+  {
+   "name": "hidden",
+   "value": "显示隐藏文件"
+  },
+  {
+   "name": "inside",
+   "value": "内容"
+  },
+  {
+   "name": "inside_n",
+   "value": "%d 个文件，%d 个文件夹"
+  },
+  {
+   "name": "items",
+   "value": "%d 项"
+  },
+  {
+   "name": "picked",
+   "value": "已选择 %d 项"
+  },
+  {
+   "name": "keep_both",
+   "value": "保留两者"
+  },
+  {
+   "name": "overwrite",
+   "value": "替换"
+  },
+  {
+   "name": "skip",
+   "value": "跳过"
+  },
+  {
+   "name": "kind",
+   "value": "类型"
+  },
+  {
+   "name": "size",
+   "value": "大小"
+  },
+  {
+   "name": "time",
+   "value": "修改时间"
+  },
+  {
+   "name": "where",
+   "value": "路径"
+  },
+  {
+   "name": "leads_to",
+   "value": "链接到"
+  },
+  {
+   "name": "link_note",
+   "value": "输入链接指向的路径。链接将创建在当前文件夹中。"
+  },
+  {
+   "name": "new_link",
+   "value": "新建链接"
+  },
+  {
+   "name": "mark",
+   "value": "添加到收藏"
+  },
+  {
+   "name": "unmark",
+   "value": "取消收藏"
+  },
+  {
+   "name": "marks",
+   "value": "收藏"
+  },
+  {
+   "name": "places",
+   "value": "位置"
+  },
+  {
+   "name": "more",
+   "value": "更多"
+  },
+  {
+   "name": "p_docs",
+   "value": "用户文件"
+  },
+  {
+   "name": "p_data",
+   "value": "应用数据"
+  },
+  {
+   "name": "p_packages",
+   "value": "已安装的软件包"
+  },
+  {
+   "name": "p_system",
+   "value": "系统"
+  },
+  {
+   "name": "p_config",
+   "value": "系统配置文件"
+  },
+  {
+   "name": "p_vendor",
+   "value": "设备文件（vendor）"
+  },
+  {
+   "name": "p_fonts",
+   "value": "字体"
+  },
+  {
+   "name": "p_crashes",
+   "value": "崩溃日志"
+  },
+  {
+   "name": "p_tmp",
+   "value": "临时文件"
+  },
+  {
+   "name": "pack",
+   "value": "压缩为 ZIP"
+  },
+  {
+   "name": "unpack",
+   "value": "解压"
+  },
+  {
+   "name": "unpack_ask",
+   "value": "内容将解压到此文件旁的新文件夹中。"
+  },
+  {
+   "name": "paste",
+   "value": "粘贴"
+  },
+  {
+   "name": "refresh",
+   "value": "刷新"
+  },
+  {
+   "name": "select",
+   "value": "选择项目"
+  },
+  {
+   "name": "shared",
+   "value": "存储位置"
+  },
+  {
+   "name": "shared_note",
+   "value": "源容器（修改时会复制到此容器）"
+  },
+  {
+   "name": "show_place",
+   "value": "在文件夹中显示"
+  },
+  {
+   "name": "stopping",
+   "value": "正在取消…"
+  },
+  {
+   "name": "work_out",
+   "value": "计算"
+  },
+  {
+   "name": "working",
+   "value": "正在处理…"
+  },
+  {
+   "name": "sort",
+   "value": "排序方式"
+  },
+  {
+   "name": "new",
+   "value": "新建"
+  },
+  {
+   "name": "choose_app",
+   "value": "请选择应用"
+  }
+ ]
+}

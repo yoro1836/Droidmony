@@ -24,10 +24,10 @@ private class Result(val name: String, val value: String?, val ok: Boolean)
             info(R.drawable.ic_lan, t(R.string.connection), listOf(t(R.string.none_net), t(R.string.cable), "Wi-Fi", t(R.string.mobile)).getOrElse(told["kind"]?.toIntOrNull() ?: 0) { "?" }); told["ssid"]?.let { info(R.drawable.ic_wifi, "Wi-Fi", it) }
             for (k in 0..1) told["sim$k"]?.let { info(R.drawable.ic_signal_cellular_alt, if (d.pc) "SIM ${k + 1}" else "SIM ${k + 1}", it) }; told["address"]?.let { info(R.drawable.ic_dns, t(R.string.address), it) } }
         val note = t(R.string.these_change_what_harmonyos_displays)
-        Group(t(R.string.connection_net), note) { choice(R.drawable.ic_lan, t(R.string.show_as), (if (d.pc) Link.modes - "mobile" else Link.modes).map { it to if (it == "auto") l.t(R.string.auto) else modeName(it) }, d.conf[Settings.NET]) { l.set(d.id, Settings.NET, it) }
+        Group(t(R.string.connection_net), note) { choice(R.drawable.ic_lan, t(R.string.show_as), (if (d.lies) Link.modes - "mobile" else Link.modes).map { it to if (it == "auto") l.t(R.string.auto) else modeName(it) }, d.conf[Settings.NET]) { l.set(d.id, Settings.NET, it) }
             edit(R.drawable.ic_wifi, t(R.string.wi_fi_name), d.conf[Settings.WIFI], l.t(R.string.as_androids), check = { if (Link.fits(it, true)) null else l.t(R.string.n_32_bytes_at_most) }) { l.set(d.id, Settings.WIFI, it) } }
         Text(t(R.string.a_new_wi_fi_name), Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (!d.pc) for (k in 0..1) Group("SIM ${k + 1}") {
+        if (!d.lies) for (k in 0..1) Group("SIM ${k + 1}") {
             edit(R.drawable.ic_sell, t(R.string.network_name), d.conf["sim.$k.name"], l.t(R.string.as_androids), check = { if (Link.fits(it, false)) null else l.t(R.string.too_long) }) { l.set(d.id, "sim.$k.name", it) }
             choice(R.drawable.ic_network_check, t(R.string.kind), listOf("" to l.t(R.string.auto)) + Link.kinds.map { it.first to it.second.substringBefore(" (") }, d.conf["sim.$k.type"]) { l.set(d.id, "sim.$k.type", it) }
             choice(R.drawable.ic_signal_cellular_alt, t(R.string.signal), listOf("" to l.t(R.string.auto)) + (0..5).map { "$it" to "$it" }, d.conf["sim.$k.level"]) { l.set(d.id, "sim.$k.level", it) } }

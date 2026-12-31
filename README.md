@@ -16,9 +16,9 @@
 
 ---
 
-Droidmony starts HUAWEI's own HarmonyOS 7 on your Android phone. Its programs run directly on the phone's CPU, and Droidmony's runtime takes the kernel's place. Besides the HarmonyOS of the Pura 70 Pro+, it also runs the desktop one of the MateBook Pro.
+Droidmony starts HUAWEI's own HarmonyOS on your Android phone. Its programs run directly on the phone's CPU, and Droidmony's runtime takes the kernel's place. It runs firmware for the Pura 70 Pro+, MateBook Pro, MatePad Air and Mate X7.
 
-> **Work in progress.** Expect rough edges. Snapdragon phones are supported; Xclipse support is experimental and needs on-device testing. Mali and Immortalis GPUs are on trial: on a Xiaomi 15T Pro (Dimensity 9400+, Immortalis-G925) it starts, and the lock screen, the home screen and the settings are drawn right, and an Honor 30 Pro (Kirin 990 5G, Mali-G76 MP16) reaches the home screen and runs apps via the optional `drivers/mali/kirin.sh` build. Other Mali phones are untested: [which Mali GPUs may work, and pictures](docs/mali.md).
+> **Work in progress.** Expect rough edges. Snapdragon phones are supported; Xclipse support is experimental and needs on-device testing. Mali and Immortalis GPUs are on trial: on a Xiaomi 15T Pro (Dimensity 9400+, Immortalis-G925) it starts, and the lock screen, the home screen and the settings are drawn right, and an Honor 30 Pro (Kirin 990 5G, Mali-G76 MP16) reaches the home screen and runs apps on HarmonyOS 4.2 (Linux 5.10). Other Mali phones are untested: [which Mali GPUs may work, and pictures](docs/mali.md).
 
 ## What it can do
 
@@ -45,7 +45,7 @@ These are the next things to work on, in no fixed order. Help is welcome.
 - **Camera modes.** Portrait, night and pro mode take the same picture as photo mode.
 - **HDR.** It can be switched on, but is still on trial.
 - **Several containers running at once.** You can keep many, but only one runs at a time.
-- **Other models.** Only the firmware of the Pura 70 Pro+ and the MateBook Pro has been tried.
+- **Other models.** Firmware beyond the Pura 70 Pro+, MateBook Pro, MatePad Air and Mate X7 has not been tried.
 
 ## How it works
 
@@ -85,3 +85,12 @@ Droidmony was inspired by [iDroid](https://github.com/tiann/iDroid). Our heartfe
 The port to Mali GPUs is by [adamk324](https://github.com/adamk324). It builds on Mesa's PanVK and on the patches of [panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android) for Arm's kernel driver.
 
 Optional privileged bridging (such as system-level WLAN scanning and switching) uses RikkaApps' [Shizuku-API](https://github.com/RikkaApps/Shizuku-API), with [HSSkyBoy/Shizuku](https://github.com/HSSkyBoy/Shizuku) as the design reference and recommended Shizuku version.
+
+## Star history
+
+<a href="https://www.star-history.com/?repos=NarYuki%2FDroidmony&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=NarYuki/Droidmony&type=date&legend=top-left&theme=dark">
+    <img alt="Star history of Droidmony" src="https://api.star-history.com/chart?repos=NarYuki/Droidmony&type=date&legend=top-left" width="640">
+  </picture>
+</a>

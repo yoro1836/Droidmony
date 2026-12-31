@@ -36,3 +36,14 @@ static GpuDriver gpu_driver(){
     int me=errno;
     return gpu_missing(ke)&&gpu_missing(me)&&gpu_xclipse()?GPU_XCLIPSE:GPU_MALI;
 }
+
+// CSF implements version check 52; older kbase Job Manager kernels do not.
+// Preserve the CSF default when the node itself cannot be opened.
+static bool gpu_mali_jm(){
+    int fd=open("/dev/mali0",O_RDWR|O_CLOEXEC);
+    if(fd<0)return false;
+    struct Version { unsigned short major,minor; } v={};
+    bool jm=ioctl(fd,_IOWR(0x80,52,Version),&v)!=0;
+    close(fd);
+    return jm;
+}

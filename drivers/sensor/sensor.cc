@@ -94,11 +94,13 @@ static const char*sensor_name(int type){
     case 6: return "Magnetic Field";
     case 8: return "Barometer";
     case 12: return "Proximity";
+    case 17: return "Hall";
     case 256: return "Orientation";
     case 257: return "Gravity";
     case 258: return "Linear Accel";
     case 259: return "Rotation Vector";
     case 262: return "Game Rotation";
+    case 267: return "Posture";
     case 277: return "Geomagnetic Rot";
   }
   return "Sensor";

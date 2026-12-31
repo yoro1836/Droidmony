@@ -20,7 +20,9 @@ class Monitor(private val c: Context, private val id: String, private val frames
     @Volatile var phase = Stage.PREPARE
         set(v) { if (v == Stage.PREPARE || v == Stage.RECOVERY) { since = SystemClock.elapsedRealtime(); took.clear(); done = false; asked = 0; fresh() }; field = v }
     private var since = SystemClock.elapsedRealtime(); private val took = java.util.concurrent.ConcurrentHashMap<Stage, Long>()
-    @Volatile private var done = false; private var asked = 0L; @Volatile private var over = false
+    /** HarmonyOS says that its start is complete. */
+    @Volatile var done = false; private set
+    private var asked = 0L; @Volatile private var over = false
 
     private val known = HashMap<String, String>()
     private var ticks = emptyMap<Int, Long>(); private var ticksAt = 0L; private var memory = 0L; private var memoryAt = 0L; private var last = Meter.Sample(); private var drawn = 0L; private var drawnAt = 0L; private var rx = 0L; private var tx = 0L; private var netAt = 0L; private var said = ""; private var slept = false
@@ -35,7 +37,7 @@ class Monitor(private val c: Context, private val id: String, private val frames
     private fun more(f: File, from: Long): String = try { RandomAccessFile(f, "r").use { r -> val n = r.length(); if (n <= from) "" else { r.seek(from); ByteArray(minOf(n - from, 1L shl 20).toInt()).also { r.readFully(it) }.toString(Charsets.ISO_8859_1) } } } catch (e: IOException) { "" }
     /** Why this start cannot succeed, as soon as the system says so; null as long as it can. */
     @Synchronized fun fault(): Fault? { val now = SystemClock.elapsedRealtime(); if (phase != Stage.INIT || start.up || start.fault != null || now - looked < 400) return start.fault; looked = now
-        val t = more(kmsg, read); read += t.length; start.feed(t); start.driver(more(mesa, mesaFrom)); if (!Limits.gpu) start.without("No supported GPU: /dev/kgsl-3d0, /dev/mali0, /dev/dri/renderD128 (amdgpu) (${android.os.Build.SOC_MANUFACTURER} ${android.os.Build.SOC_MODEL})"); return start.fault }
+        val t = more(kmsg, read); read += t.length; start.feed(t); start.driver(more(mesa, mesaFrom)); if (!Limits.gpu) start.without("No supported GPU: /dev/kgsl-3d0, /dev/mali0, /dev/dri/renderD128 (amdgpu) (${Limits.chip.ifEmpty { "${android.os.Build.SOC_MANUFACTURER} ${android.os.Build.SOC_MODEL}" }})"); return start.fault }
     /** The same after init has ended by itself; `code`: 42 and 43 are HarmonyOS' own wish to restart and to switch off. */
     @Synchronized fun over(code: Int): Fault? { while (true) { val t = more(kmsg, read); if (t.isEmpty()) break; read += t.length; start.feed(t) }; start.driver(more(mesa, mesaFrom)); start.over(code, code == 42 || code == 43, listOf("init.log", "rt.log").flatMap { n -> Store.read(File(run, n)).lines().filter { it.isNotBlank() }.takeLast(4) }); return start.fault }
     @Synchronized private fun load() = start.load
@@ -59,11 +61,12 @@ class Monitor(private val c: Context, private val id: String, private val frames
             stage = if (recovery()) Stage.RECOVERY else Stage.of(names, frames() > 0, done)
             if (!done && frames() > 0 && now - asked > 2500) { asked = now; Thread { if (Store.shell(c, id, "param get bootevent.boot.completed", 5).text.trim() == "true") done = true }.start() }
         }
-        Main.unseen(stage.busy); took.putIfAbsent(stage, now - since); if (stage.busy) fault(); val load = if (stage.busy) load() else null; if (!over) Running.tell(c, stage, load)
+        Main.unseen(stage.busy); val fresh = took.putIfAbsent(stage, now - since) == null; if (stage.busy) fault(); val load = if (stage.busy) load() else null; if (!over) Running.tell(c, stage, load)
         if (seen) measure(now, pids)
         val sleeps = Main.asleep() != 0; if (sleeps && !slept) Main.now?.keep(true); slept = sleeps
         val s = droidmony.State(stage, since, took.toMap(), last, sleeps, load); val t = s.toString()
         if (!over && t != said) { said = t; try { Store.write(File(run, "state"), t) } catch (e: IOException) { } }
+        if (fresh && stage == Stage.READY && Store.conf(c, id)[Settings.APPS].isNotEmpty()) Work.begin(c, id)
         if (overlay) show(s)
     }
     private fun now0() = System.currentTimeMillis()

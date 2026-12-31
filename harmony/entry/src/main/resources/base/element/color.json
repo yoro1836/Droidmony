@@ -1,0 +1,72 @@
+{
+ "color": [
+  {
+   "name": "ground",
+   "value": "#F1F3F5"
+  },
+  {
+   "name": "accent",
+   "value": "#0B57D0"
+  },
+  {
+   "name": "on_accent",
+   "value": "#FFFFFF"
+  },
+  {
+   "name": "card",
+   "value": "#FFFFFF"
+  },
+  {
+   "name": "line",
+   "value": "#14000000"
+  },
+  {
+   "name": "tint",
+   "value": "#1F0B57D0"
+  },
+  {
+   "name": "warn",
+   "value": "#C5372C"
+  },
+  {
+   "name": "good",
+   "value": "#1E8E4A"
+  },
+  {
+   "name": "editor",
+   "value": "#FFFFFF"
+  },
+  {
+   "name": "k_folder",
+   "value": "#3D8BFF"
+  },
+  {
+   "name": "k_text",
+   "value": "#5F6B7A"
+  },
+  {
+   "name": "k_image",
+   "value": "#E0559B"
+  },
+  {
+   "name": "k_media",
+   "value": "#8A5CF6"
+  },
+  {
+   "name": "k_pack",
+   "value": "#E08600"
+  },
+  {
+   "name": "k_table",
+   "value": "#0E9F8E"
+  },
+  {
+   "name": "k_code",
+   "value": "#C5372C"
+  },
+  {
+   "name": "on_badge",
+   "value": "#FFFFFF"
+  }
+ ]
+}

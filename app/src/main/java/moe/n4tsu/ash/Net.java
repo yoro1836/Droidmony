@@ -9,7 +9,7 @@ class Net {
   ConnectivityManager.NetworkCallback cb, wifiCb;
   BroadcastReceiver scanReceiver;
   volatile boolean closed;
-  LinkProperties lp; NetworkCapabilities nc; volatile NetworkCapabilities wifiNc;
+  LinkProperties lp; volatile NetworkCapabilities nc, wifiNc;
   String wifi = null; final boolean pc; volatile droidmony.Settings conf;
   volatile String justLostSsid = ""; volatile long justLostAt;
   volatile CountDownLatch activeScan;
@@ -84,7 +84,8 @@ class Net {
   synchronized void save() { ip = gw = dns = null; prefix = 24; try { if (lp != null) { for (LinkAddress a : lp.getLinkAddresses()) if (a.getAddress() instanceof Inet4Address && ip == null) { ip = a.getAddress(); prefix = a.getPrefixLength(); } for (RouteInfo r : lp.getRoutes()) if (r.isDefaultRoute() && r.getGateway() instanceof Inet4Address && !r.getGateway().isAnyLocalAddress()) gw = r.getGateway(); for (InetAddress d : lp.getDnsServers()) if (d instanceof Inet4Address && dns == null) dns = d; }
       // a mobile network without IPv4, or without a gateway: HarmonyOS only needs something to show, the data takes Android's way
       if (ip == null) ip = InetAddress.getByAddress(new byte[]{(byte) 192, 0, 0, 2}); if (gw == null) gw = InetAddress.getByAddress(new byte[]{(byte) 192, 0, 0, 1}); if (dns == null) dns = InetAddress.getByAddress(new byte[]{8, 8, 8, 8}); } catch (UnknownHostException e) { return; }
-    radio(); String t = num(ip) + " " + prefix + " " + num(gw) + " " + num(dns) + " " + (nc == null && wifiNc == null ? 0 : droidmony.Link.INSTANCE.mode(conf, wifi != null && !wifi.isEmpty() ? 2 : !pc && nc != null && nc.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ? 3 : 1 /* the PC version has no place for a card: mobile data is a cable there */)) + "\n"; if (!t.equals(last)) { last = t; write(run, "net", t); write(out, "net", t); } }
+    radio(); NetworkCapabilities active = nc;
+    String t = num(ip) + " " + prefix + " " + num(gw) + " " + num(dns) + " " + (active == null && wifiNc == null ? 0 : droidmony.Link.INSTANCE.mode(conf, wifi != null && !wifi.isEmpty() ? 2 : !pc && active != null && active.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ? 3 : 1 /* the PC version has no place for a card: mobile data is a cable there */)) + "\n"; if (!t.equals(last)) { last = t; write(run, "net", t); write(out, "net", t); } }
   String last = "", ssid = "", bssid = ""; int lock;
   final long[][] sum = new long[3][4]; long[] was;
   /** What this app, so all of HarmonyOS, has sent and received, on the interface HarmonyOS sees (2 cable, 3 Wi-Fi, 4 mobile: Main.cable): for runtime/net.cc and /sys. */
@@ -111,10 +112,17 @@ class Net {
   volatile long lastBgScanStartAt;
   volatile boolean hasScanData;
 
+  /** A VPN can report TRANSPORT_WIFI with VpnTransportInfo. The Wi-Fi callback still has the access point. */
+  private NetworkCapabilities wifiCapabilities() {
+    NetworkCapabilities active = nc, observed = wifiNc;
+    if (active == null || !active.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return observed;
+    return observed != null && !(active.getTransportInfo() instanceof WifiInfo) ? observed : active;
+  }
+
   /** Called now and then: strength changes without a call. */
   synchronized void radio() {
     StringBuilder w = new StringBuilder();
-    NetworkCapabilities wnc = nc != null && nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ? nc : wifiNc;
+    NetworkCapabilities wnc = wifiCapabilities();
     WifiInfo i = wnc != null && wnc.getTransportInfo() instanceof WifiInfo x ? x : null;
     if (i != null) {
       String s = i.getSSID();
@@ -232,7 +240,7 @@ class Net {
   }
 
   private String currentConnectedSsid() {
-    NetworkCapabilities wnc = nc != null && nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ? nc : wifiNc;
+    NetworkCapabilities wnc = wifiCapabilities();
     if (wnc != null && wnc.getTransportInfo() instanceof WifiInfo x) {
       String s = x.getSSID();
       if (s != null && s.startsWith("\"") && s.length() > 2) return s.substring(1, s.length() - 1).replace('\n', ' ');
@@ -280,9 +288,9 @@ class Net {
       return 0;
     }
     if (op == 2) { // WIFI_OP_CONNECT
-      if (!ShizukuBridge.isReady()) return -2;
       if (targetSsid == null || targetSsid.isEmpty() || !isHostWifiEnabled()) return -1;
-      if (targetSsid.equals(currentConnectedSsid())) { radio(); save(); return 0; }
+      if (targetSsid.equals(currentConnectedSsid())) { save(); return 0; }
+      if (!ShizukuBridge.isReady()) return -2;
       String safePsk = psk == null ? "" : psk;
       if (WifiScan.INSTANCE.isPlaceholderSecret(safePsk)
           && targetSsid.equals(justLostSsid)

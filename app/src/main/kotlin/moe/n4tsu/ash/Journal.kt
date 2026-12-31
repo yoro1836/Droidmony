@@ -29,10 +29,15 @@ object Journal {
     /** What Android's log still has of Droidmony, its earlier processes included. */
     private fun android(to: File) { val p = ProcessBuilder("/system/bin/logcat", "-d", "-v", "threadtime", "-t", "20000").redirectErrorStream(true).redirectOutput(to).start(); if (!p.waitFor(5, TimeUnit.SECONDS)) p.destroyForcibly() }
 
+    private var noted = false
+    /** Notes once per process when the app is running under another application ID. */
+    @JvmStatic fun notePackage(c: Context) { if (noted) return; noted = true; if (!Release.official(c.packageName)) android.util.Log.w("msh", "unofficial package: ${c.packageName} (official: ${Release.PACKAGE}, ${Release.SOURCE})") }
+
     /** Everything in one zip, for looking for a fault: all logs of this start and those before, crash reports, what the container is made of. Neither its settings nor its data. */
     fun pack(c: Context, d: Device, up: Boolean, out: OutputStream) { val base = Store.folder(c, d.id); ZipOutputStream(out.buffered()).use { z ->
         fun put(n: String, from: () -> InputStream) { try { from().use { i -> z.putNextEntry(ZipEntry(n)); i.copyTo(z); z.closeEntry() } } catch (e: IOException) { android.util.Log.w("msh", "logs: $n", e) } }
-        put("about.txt") { ("Droidmony ${Installer.version(c)}, parts ${Installer.parts(c)}\nAndroid ${android.os.Build.VERSION.RELEASE} (${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, ${android.os.Build.SOC_MODEL}, kernel ${android.system.Os.uname().release}\n\n" + Store.read(Record.file(base))).byteInputStream() }
+        val pkg = c.packageName + if (Release.official(c.packageName)) "" else ", unofficial"
+        put("about.txt") { ("Droidmony ${Installer.version(c)} ($pkg), parts ${Installer.parts(c)}\nAndroid ${android.os.Build.VERSION.RELEASE} (${android.os.Build.VERSION.SDK_INT}), ${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}, ${android.os.Build.SOC_MODEL}, kernel ${android.system.Os.uname().release}\n\n" + Store.read(Record.file(base))).byteInputStream() }
         val t = File.createTempFile("log", null, c.cacheDir); try { android(t); put("now/app.log") { t.inputStream() }
             if (up) { Store.process(c, d.id, "hilog -x").let { p -> t.outputStream().use { o -> val w = Thread { try { p.inputStream.copyTo(o) } catch (e: IOException) { } }; w.start(); if (!p.waitFor(20, TimeUnit.SECONDS)) p.destroyForcibly(); w.join(1000) } }; put("now/hilog.txt") { t.inputStream() } } } finally { t.delete() }
         for (i in 0..KEEP) for (n in files) File(folder(base, i), n).let { if (it.length() > 0 && !(i == 0 && n == "app.log")) put((if (i == 0) "now" else "before.$i") + "/$n") { it.inputStream() } }

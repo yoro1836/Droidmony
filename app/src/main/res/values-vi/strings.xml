@@ -12,6 +12,7 @@
     <string name="create_a_container">Tạo container</string>
     <string name="done">Xong</string>
     <string name="welcome_to_droidmony">Chào mừng đến với Droidmony</string>
+    <string name="free_and_open_source_note">Miễn phí và mã nguồn mở · %1$s</string>
     <string name="requirements">Yêu cầu</string>
     <string name="what_it_takes_to_run">Những gì cần có để chạy HarmonyOS.</string>
     <string name="chip">Chip</string>
@@ -27,7 +28,7 @@
     <string name="free_space">Dung lượng trống</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · cần %2$s</string>
-    <string name="only_adreno_and_mali_are_supported">HarmonyOS có thể hiển thị trên GPU Adreno (Snapdragon), Mali hoặc Immortalis đời mới từ Mali-G310, G610 và G710, và Xclipse có nút amdgpu truy cập được.</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOS có thể hiển thị trên GPU Adreno (Snapdragon), Mali-G76 (Kirin 990), Mali hoặc Immortalis đời mới từ Mali-G310, G610 và G710, và Xclipse thử nghiệm có nút amdgpu truy cập được.</string>
     <string name="linux_4_19_or_newer">Cần Linux 4.19 trở lên.</string>
     <string name="not_enough_memory">Không đủ RAM</string>
     <string name="memory_too_low">Cần ít nhất 6 GB RAM. Trên điện thoại có ít RAM hơn, Android sẽ đóng Droidmony khi HarmonyOS đang khởi động.</string>
@@ -75,6 +76,13 @@
     <string name="n_2_the_switch">2. Công tắc</string>
     <string name="if_the_switch_is_not">Nếu không thấy công tắc</string>
     <string name="developer_options_stay_on_switched">Hãy để Tùy chọn cho nhà phát triển luôn bật: nếu tắt, Android sẽ đặt lại giới hạn. Giới hạn chỉ được bỏ bằng device_config sẽ không hiện ở đây.</string>
+    <string name="adb_expected_output_note">Khi thành công, lệnh sẽ in ra false và 2147483647. Nếu báo lỗi quyền, hệ thống đã chặn ghi; một số máy cần khởi động lại để có hiệu lực.</string>
+    <string name="adb_hint_oplus">OPPO / OnePlus / realme: hãy tạm chuyển ngôn ngữ hệ thống sang tiếng Anh, bật “Disable permission monitoring” trong Tùy chọn cho nhà phát triển rồi chạy lệnh, sau đó chuyển lại như cũ.</string>
+    <string name="adb_hint_xiaomi">Xiaomi / Redmi / POCO: bật “Gỡ lỗi USB (Cài đặt bảo mật)” trong Tùy chọn cho nhà phát triển, nếu không hệ thống sẽ từ chối ghi cài đặt.</string>
+    <string name="adb_hint_huawei">HUAWEI / HONOR: bật “Cho phép gỡ lỗi ADB ở chế độ chỉ sạc” trong Tùy chọn cho nhà phát triển, nếu không lệnh ADB sẽ không có tác dụng khi kết nối chỉ sạc.</string>
+    <string name="adb_hint_vivo">vivo / iQOO: nếu báo lỗi từ chối quyền, hãy bật quyền bảo mật gỡ lỗi USB trong Tùy chọn cho nhà phát triển trước.</string>
+    <string name="current_setting_value">Giá trị cài đặt hiện tại</string>
+    <string name="not_set">chưa đặt</string>
     <string name="copy">Sao chép</string>
     <string name="with_adb_from_a_computer">Dùng adb từ máy tính</string>
     <string name="copy_the_command">Sao chép lệnh</string>
@@ -629,7 +637,8 @@
     <string name="shizuku_not_running">Chưa chạy</string>
     <string name="all_in_androids_settings">Tất cả trong Cài đặt Android</string>
     <string name="about_droidmony">Giới thiệu về Droidmony</string>
-    <string name="runs_harmonyos_own_programs_as">Chạy các chương trình gốc của HarmonyOS như tiến trình thông thường của một ứng dụng Android: không máy ảo, không root. Firmware thuộc về HUAWEI và không nằm trong ứng dụng. Ứng dụng này không do HUAWEI tạo ra hay bảo trợ.</string>
+    <string name="runs_harmonyos_own_programs_as">Chạy các chương trình gốc của HarmonyOS như tiến trình thông thường của một ứng dụng Android: không máy ảo, không root. Firmware thuộc về HUAWEI và không nằm trong ứng dụng. Ứng dụng này không do HUAWEI tạo ra hay bảo trợ. Phần mềm miễn phí và mã nguồn mở (AGPL-3.0); bản chính thức được phát hành miễn phí trên GitHub.</string>
+    <string name="unofficial_package">Gói không chính thức</string>
     <string name="licenses">Giấy phép</string>
     <string name="go_through_the_setup_again">Thiết lập lại từ đầu</string>
 
@@ -748,4 +757,19 @@
     <string name="uploading_package">Đang nhận %1$s…</string>
     <string name="received_packages">Đã nhận (%1$s)</string>
     <string name="lan_url_copied">Đã sao chép địa chỉ vào khay nhớ tạm</string>
+    <string name="preload_apps">Ứng dụng cài sẵn</string>
+    <string name="preload_apps_note">Thêm ứng dụng của các hãng khác có sẵn trên thiết bị HUAWEI, như Taobao và Douyin</string>
+    <string name="preload_about">Chỉ tải từ máy chủ của HUAWEI những phần cần cho các ứng dụng đã chọn. Chúng được cài với chữ ký gốc.</string>
+    <string name="preload_made">Danh sách ngày %1$s</string>
+    <string name="preload_zip">Dùng tệp zip đã có</string>
+    <string name="preload_zip_note">Ứng dụng nằm trong tệp update_full_preload_….zip đã chọn sẽ không phải tải xuống</string>
+    <string name="preload_zip_used">%1$s ứng dụng được đọc từ tệp zip đã chọn</string>
+    <string name="preload_zip_unknown">Droidmony không biết gói này.</string>
+    <string name="preload_add">Thêm %1$s · %2$s</string>
+    <string name="preload_there">Đã cài đặt</string>
+    <string name="preload_failed">Không cài được: %1$s</string>
+    <string name="preload_which">Bạn muốn cài những ứng dụng nào?</string>
+    <string name="preload_which_note">Ứng dụng của các hãng khác có sẵn trên thiết bị HUAWEI. Bạn có thể tiếp tục mà không chọn ứng dụng nào.</string>
+    <string name="preload_first">Sau khi HarmonyOS khởi động xong lần đầu, Droidmony tải các ứng dụng đã chọn từ máy chủ của HUAWEI rồi cài đặt. Khi dùng dữ liệu di động, Droidmony chờ đến khi có Wi-Fi.</string>
+    <string name="preload_waiting">Còn %1$s ứng dụng đã chọn chưa được cài. Chúng sẽ được cài khi HarmonyOS đang chạy và điện thoại có Wi-Fi.</string>
 </resources>

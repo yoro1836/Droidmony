@@ -16,7 +16,7 @@
 
 ---
 
-Droidmony 可以在 Android 手机上启动 HUAWEI 原版的 HarmonyOS 7。程序直接在手机的 CPU 上运行，内核的工作由 Droidmony 的运行时承担。除了 Pura 70 Pro+ 的 HarmonyOS，也可以运行 MateBook Pro 的桌面版 HarmonyOS。
+Droidmony 可以在 Android 手机上启动 HUAWEI 原版的 HarmonyOS。程序直接在手机的 CPU 上运行，内核的工作由 Droidmony 的运行时承担。它可以运行 Pura 70 Pro+、MateBook Pro、MatePad Air 和 Mate X7 的固件。
 
 > **仍在开发中。** 部分功能还无法使用，显示也存在一些问题。目前支持搭载 Snapdragon 芯片的手机；Mali 和 Immortalis GPU 正在试验中（[列表](docs/mali.md)）。
 
@@ -45,7 +45,7 @@ Droidmony 可以在 Android 手机上启动 HUAWEI 原版的 HarmonyOS 7。程�
 - **相机拍摄模式。** 人像、夜景和专业模式拍出的照片与普通拍照模式相同。
 - **HDR。** 可以开启，但仍在试验阶段。
 - **同时运行多个容器。** 可以创建多个容器，但同一时间只能运行一个。
-- **其他机型的固件。** 目前只测试过 Pura 70 Pro+ 和 MateBook Pro。
+- **其他机型的固件。** 除 Pura 70 Pro+、MateBook Pro、MatePad Air 和 Mate X7 外，其他机型尚未测试。
 
 ## 工作原理
 
@@ -85,3 +85,12 @@ Droidmony 的灵感来自 [iDroid](https://github.com/tiann/iDroid)，在此衷�
 Mali GPU 的移植由 [adamk324](https://github.com/adamk324) 完成，基于 Mesa 的 PanVK 以及 [panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android) 针对 Arm 内核驱动的补丁。
 
 可选的系统级桥接能力（如 WLAN 扫描与切换）使用 RikkaApps 的 [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)，并以 [HSSkyBoy/Shizuku](https://github.com/HSSkyBoy/Shizuku) 作为设计标准和推荐版本。
+
+## Star历史
+
+<a href="https://www.star-history.com/?repos=NarYuki%2FDroidmony&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=NarYuki/Droidmony&type=date&legend=top-left&theme=dark">
+    <img alt="Droidmony的Star历史" src="https://api.star-history.com/chart?repos=NarYuki/Droidmony&type=date&legend=top-left" width="640">
+  </picture>
+</a>

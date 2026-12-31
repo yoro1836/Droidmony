@@ -40,7 +40,7 @@ import kotlinx.coroutines.*
         Group(t(R.string.menu_over_harmonyos), t(R.string.if_three_fingers_already_do_settings)) {
             choice(R.drawable.ic_menu, t(R.string.open_it_with), listOf("swipe" to l.t(R.string.n_3_fingers), "button" to l.t(R.string.button), "both" to l.t(R.string.both)), s[Settings.MENU]) { Store.app(c, Settings.MENU, it); s = Store.app(c) } }
         Group { switch(R.drawable.ic_picture_in_picture, l.t(R.string.picture_in_picture), null, s.on(Settings.PIP)) { Store.app(c, Settings.PIP, if (it) "1" else "0"); s = Store.app(c) } }
-        Group(t(R.string.storage)) { for (d in l.devices) info(if (d.pc) R.drawable.ic_laptop_mac else R.drawable.ic_phone_android, d.name, sizes[d.id]?.let { Meter.size(it) } ?: "…"); info(R.drawable.ic_storage, l.t(R.string.free_in_android), Meter.size(l.free)); page(R.drawable.ic_folder, l.t(R.string.local_firmware_packages), l.t(R.string.local_firmware_packages_note)) { open("packages") } }
+        Group(t(R.string.storage)) { for (d in l.devices) info(outline(d.kind), d.name, sizes[d.id]?.let { Meter.size(it) } ?: "…"); info(R.drawable.ic_storage, l.t(R.string.free_in_android), Meter.size(l.free)); page(R.drawable.ic_folder, l.t(R.string.local_firmware_packages), l.t(R.string.local_firmware_packages_note)) { open("packages") } }
         Group(t(R.string.androids_permissions), t(R.string.location_is_only_for_the)) {
             tap(R.drawable.ic_battery_full, l.t(R.string.battery_limit), if (g.battery) l.t(R.string.no_limit) else l.t(R.string.limited_harmonyos_can_stop_with)) { Limits.openBattery(c) }
             if (own != null) maker(l) { Limits.openMaker(c) }
@@ -55,6 +55,8 @@ import kotlinx.coroutines.*
             }
             tap(R.drawable.ic_settings, l.t(R.string.all_in_androids_settings)) { Limits.details(c) } }
         Group(t(R.string.about_droidmony), t(R.string.runs_harmonyos_own_programs_as)) {
+            if (!Release.official(c.packageName)) tap(R.drawable.ic_info, l.t(R.string.unofficial_package), "${c.packageName} · ${Release.SOURCE.removePrefix("https://")}") { web(c, Release.SOURCE) }
+            tap(R.drawable.ic_open_in_new, l.t(R.string.source_code), Release.SOURCE.removePrefix("https://")) { web(c, Release.SOURCE) }
             tap(R.drawable.ic_license, l.t(R.string.licenses), "AGPL-3.0") { open("licenses") }
             tap(R.drawable.ic_restart_alt, l.t(R.string.go_through_the_setup_again)) { open("setup") } }
     } } }

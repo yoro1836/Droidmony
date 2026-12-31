@@ -85,19 +85,36 @@ class UpgradeTest {
         val x = Record.read(c); assertEquals("1.1", x[Record.APP]); assertFalse(Upgrade.due(x, "new")); val e = Record.events(x).single(); assertEquals("1.0", e.from); assertEquals("1.1", e.to); assertEquals(7, e.at)
         assertTrue(Upgrade.run(box, null, "1.2", "old", 8, mine = old)); assertEquals("off", r.text("system/etc/init/a.cfg")); assertEquals("firmware b", r.text("system/etc/init/b.cfg")); assertNull(r.text("vendor/etc/more")); assertEquals(2, Record.events(Record.read(c)).size) }
 
+    /** HUAWEI's file of camera names is put aside where it needs SVE, unchanged, and stays away with the next version; one without SVE stays where it is. */
+    @Test fun cameraNames() { val p = "vendor/lib64/passthrough/libcamera_vendor_tag_service_1.0.z.so"; val nop = byteArrayOf(0x1f, 0x20, 0x03, 0xd5.toByte()); val cntw = byteArrayOf(0xeb.toByte(), 0xe3.toByte(), 0xa0.toByte(), 0x04)
+        assertTrue(Firmware.sve(nop + cntw)); assertFalse(Firmware.sve(nop + nop)); assertFalse(Firmware.sve(byteArrayOf(0, 0) + cntw + byteArrayOf(0, 0))); assertFalse(Firmware.sve(byteArrayOf(1)))
+        for (body in listOf(nop + cntw, nop + nop)) { val sve = body.contentEquals(nop + cntw); val c = firmware("names-$sve"); c.put("root/$p", "").writeBytes(body); Firmware.adjust(c, "phone", old); born(c, "old")
+            for (again in listOf(false, true)) { if (again) assertTrue(Upgrade.run(Upgrade.Box(c, "phone", conf("names")), null, "1.1", "new", 1, mine = new)); assertEquals(!sve, File(c, "root/$p").exists()); assertContentEquals(body, File(c, if (sve) "original/$p" else "root/$p").readBytes()) } } }
+
+    /** A list for the camera app that an earlier version shortened is the firmware's again after an upgrade. */
+    @Test fun cameraProfiles() { val p = "sys_prod/etc/camera/CameraProfiles.json"; val c = firmware("cameras"); c.put("root/$p", "whole"); Firmware.adjust(c, "phone", old); assertEquals("whole", c.text("root/$p")); born(c, "old"); c.put("root/$p", "short"); c.put("original/$p", "whole")
+        assertTrue(Upgrade.run(Upgrade.Box(c, "phone", conf("cameras")), null, "1.1", "new", 1, mine = new)); assertEquals("whole", c.text("root/$p")); assertEquals(null, c.text("original/$p")) }
+
     @Test fun rotationPlugin() {
         val sdk = "system/lib64/platformsdk"; val agent = "$sdk/libmotion_agent.z.so"; val driver = "$sdk/libmsh_rotation.z.so"
         val manager = "$sdk/libscreen_session_manager.z.so"; val original = "before\u0000/$agent\u0000after"
         val withRotation = archive("rotation", files = arrayOf("phone/$driver" to "motion"))
-        for (kind in listOf("phone", "pc")) {
+        for (kind in listOf("phone", "tablet", "pc")) {
             val c = firmware(kind); c.put("root/$agent", "other sensors"); c.put("root/$manager", original)
             Firmware.adjust(c, kind, old)
             Firmware.overlay(c, kind, null, false, mine = withRotation)
             assertEquals("other sensors", c.text("root/$agent"))
-            assertEquals(if (kind == "phone") original.replace(agent, driver) else original, c.text("root/$manager"))
+            assertEquals(if (kind != "pc") original.replace(agent, driver) else original, c.text("root/$manager"))
             Firmware.overlay(c, kind, null, false, mine = old)
             assertEquals(original, c.text("root/$manager")); assertNull(c.text("root/$driver"))
         }
+    }
+
+    @Test fun tablet() {
+        fun of(name: String, type: String): String { val r = File(d, "kind-$name"); r.put("sys_prod/etc/param/hw_defaults.para", "const.a=1\nconst.product.devicetype=$type\n"); r.put("system/etc/param/ohos.para", "const.product.devicetype=default\n"); return Firmware.kind(r) }
+        assertEquals(listOf("tablet", "phone", "pc", "phone"), listOf(of("t", "tablet"), of("p", "phone"), of("c", "2in1"), of("x", "tv")))
+        val mine = archive("tablet", files = arrayOf("phone/vendor/etc/one" to "for a phone", "pc/vendor/etc/two" to "for a computer"))
+        val c = firmware("tablet"); Firmware.adjust(c, "tablet", mine); assertEquals("for a phone", c.text("root/vendor/etc/one")); assertNull(c.text("root/vendor/etc/two"))
     }
 
     /** Broken off after any number of bytes of the archive, the next start gets it right. */

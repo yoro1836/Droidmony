@@ -3,7 +3,9 @@ package droidmony
 /** One HarmonyOS: a folder below the app's files with root/ (its file tree) and run/ (what the runtime makes), and its settings in devices/ID.conf. */
 class Device(val id: String, val conf: Settings) {
     val name get() = conf[Settings.NAME].ifEmpty { id }
+    val kind get() = conf[Settings.KIND]
     val pc get() = conf.pc
+    val lies get() = conf.lies
     /** The device whose system files this one borrows, or null. */
     val base get() = conf[Settings.BASE].ifEmpty { null }
 }

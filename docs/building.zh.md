@@ -10,7 +10,7 @@
 
 1. `sh tools/sysroot.sh`：将HarmonyOS部分所需的头文件及匹配的AArch64 libstdc++静态库放入`build/sysroot`。再次运行可为缺少静态库的旧sysroot补充该文件，不替换头文件；如Alpine GCC版本已变化，则需要重新构建sysroot。
 2. `MESA=git检出目录 sh drivers/mesa/mesa.sh`：构建Turnip和OpenGL ES（`build/vulkan.tu.so`、`build/gles`）。所用的提交写在脚本中。
-3. `sh drivers/mali/mali.sh`：按脚本中写明的提交获取Mesa和针对Arm内核驱动的补丁，构建PanVK（`build/vulkan.mali.so`）。仅限Linux，所需软件包见`.github/actions/parts/action.yml`。麒麟990 / Mali-G76（HarmonyOS 4.2）改用`sh drivers/mali/kirin.sh`：它按固定提交获取Mesa 27和soulexit的PanVK补丁并生成同一个输出，需要与sysroot头文件匹配的clang 20（见[麒麟990说明](kirin990.md)，其中有macOS上的Docker命令）。在容器里构建、需要忽略宿主机的`local.env`时，设置`DROIDMONY_IGNORE_LOCAL_ENV=1`。
+3. `sh drivers/mali/mali.sh`与`sh drivers/mali/kirin.sh`：按脚本中写明的固定提交获取Mesa和针对Arm内核驱动的补丁，构建两个PanVK驱动（CSF架构的`build/vulkan.mali.so`与麒麟990 / Mali-G76等Job Manager架构的`build/vulkan.mali.jm.so`，运行时自动选择）。仅限Linux，所需软件包见`.github/actions/parts/action.yml`（macOS上的Docker命令见[麒麟990说明](kirin990.md)）。在容器里构建、需要忽略宿主机的`local.env`时，设置`DROIDMONY_IGNORE_LOCAL_ENV=1`。
 4. `sh drivers/xclipse/xclipse.sh`：下载固定版本的Xclipse RADV和libdrm，构建`build/vulkan.xclipse.so`。需要git、pkg-config、Rust的`rust-lld`和`rust-objcopy`（也可将`OBJCOPY`设为LLVM的objcopy）、上述Mesa构建工具、匹配的`build/sysroot/lib/libstdc++.a`，以及步骤1生成的`build/sysroot/vulkan/vulkan`中的HarmonyOS Vulkan扩展头文件；首次构建需要网络。
 5. `sh chip/build.sh`：下载OpenHarmony的源代码，构建安全芯片（`build/chip`）。所用的提交写在`chip/sources.txt`中。不需要固件。
 

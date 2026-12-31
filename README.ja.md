@@ -16,7 +16,7 @@
 
 ---
 
-Droidmonyは、HUAWEI純正のHarmonyOS 7をAndroidスマホで起動します。プログラムはスマホのCPUで直接動き、カーネルの役目はDroidmonyのランタイムが引き受けます。Pura 70 Pro+のHarmonyOSに加えて、MateBook ProのデスクトップHarmonyOSも動きます。
+Droidmonyは、HUAWEI純正のHarmonyOSをAndroidスマホで起動します。プログラムはスマホのCPUで直接動き、カーネルの役目はDroidmonyのランタイムが引き受けます。Pura 70 Pro+、MateBook Pro、MatePad Air、Mate X7のファームウェアを動かせます。
 
 > **開発中です。** 動かない機能や表示の不具合が残っています。Snapdragon搭載スマホに対応しています。Mali・ImmortalisのGPUは試験中です（[一覧](docs/mali.md)）。
 
@@ -45,7 +45,7 @@ Droidmonyは、HUAWEI純正のHarmonyOS 7をAndroidスマホで起動します�
 - **カメラの撮影モード。** ポートレート、夜景、プロの各モードで撮っても、通常の写真と同じ仕上がりになります。
 - **HDR。** オンにできますが、まだ試験中です。
 - **複数コンテナの同時起動。** コンテナはいくつでも作れますが、動かせるのは1つずつです。
-- **ほかの機種のファームウェア。** 試したのはPura 70 Pro+とMateBook Proだけです。
+- **ほかの機種のファームウェア。** Pura 70 Pro+、MateBook Pro、MatePad Air、Mate X7以外は試していません。
 
 ## 仕組み
 
@@ -85,3 +85,12 @@ Droidmonyは[iDroid](https://github.com/tiann/iDroid)に着想を得ました。
 Mali GPUへの移植は[adamk324](https://github.com/adamk324)によるものです。MesaのPanVKと、Armのカーネルドライバ向けの[panvk-kbase-android](https://github.com/zenithblue-oss/panvk-kbase-android)のパッチを土台にしています。
 
 オプションの特権ブリッジ（システムレベルのWLANスキャンや切り替えなど）はRikkaAppsの[Shizuku-API](https://github.com/RikkaApps/Shizuku-API)を使用し、[HSSkyBoy/Shizuku](https://github.com/HSSkyBoy/Shizuku)を設計基準および推奨バージョンとしています。
+
+## スターの推移
+
+<a href="https://www.star-history.com/?repos=NarYuki%2FDroidmony&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=NarYuki/Droidmony&type=date&legend=top-left&theme=dark">
+    <img alt="Droidmonyのスターの推移" src="https://api.star-history.com/chart?repos=NarYuki/Droidmony&type=date&legend=top-left" width="640">
+  </picture>
+</a>

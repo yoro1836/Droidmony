@@ -12,6 +12,7 @@
     <string name="create_a_container">创建容器</string>
     <string name="done">完成</string>
     <string name="welcome_to_droidmony">欢迎使用Droidmony</string>
+    <string name="free_and_open_source_note">免费开源软件 · %1$s</string>
     <string name="requirements">运行要求</string>
     <string name="what_it_takes_to_run">运行HarmonyOS需要满足以下条件。</string>
     <string name="chip">芯片</string>
@@ -22,7 +23,7 @@
     <string name="needs_6_gb_or_more">%1$s（需要：6 GB或更高）</string>
     <string name="free_space">可用空间</string>
     <string name="needs">%1$s（需要：至少%2$s）</string>
-    <string name="only_adreno_and_mali_are_supported">HarmonyOS可在Adreno（Snapdragon）、Mali-G310、G610、G710及更新的Mali或Immortalis GPU，以及具有可访问amdgpu节点的Xclipse GPU上显示画面。</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOS可在Adreno（Snapdragon）、Mali-G76（麒麟990）、Mali-G310、G610、G710及更新的Mali或Immortalis GPU，以及具有可访问amdgpu节点的Xclipse GPU上显示画面。Xclipse支持仍在试验中。</string>
     <string name="linux_4_19_or_newer">需要4.19或更高版本的内核。</string>
     <string name="not_enough_memory">内存不足</string>
     <string name="memory_too_low">至少需要6 GB内存。内存低于此容量的设备在启动HarmonyOS时会被Android强制结束。</string>
@@ -69,6 +70,13 @@
     <string name="n_2_the_switch">2. 打开开关</string>
     <string name="if_the_switch_is_not">找不到开关时</string>
     <string name="developer_options_stay_on_switched">请保持开发者选项开启。关闭后，限制会恢复。如果只用adb的device_config更改，即使限制已解除，这里仍会显示“受限制”。</string>
+    <string name="adb_expected_output_note">执行成功会依次输出 false 和 2147483647。若出现权限错误，说明系统拦截了写入；部分机型应用后需重启生效。</string>
+    <string name="adb_hint_oplus">OPPO / 一加 / 真我：请先将系统语言临时切换为英文，在开发者选项中开启“Disable permission monitoring（停用权限监控）”后再执行命令，完成后可切回中文。</string>
+    <string name="adb_hint_xiaomi">小米 / Redmi / POCO：请在开发者选项中开启“USB 调试（安全设置）”，否则系统会拒绝写入设置。</string>
+    <string name="adb_hint_huawei">华为 / 荣耀：请在开发者选项中开启“仅充电模式下允许 ADB 调试”，否则仅充电连接下 ADB 命令不会生效。</string>
+    <string name="adb_hint_vivo">vivo / iQOO：若执行时提示权限被拒，请先在开发者选项中开启 USB 安全权限。</string>
+    <string name="current_setting_value">当前检测到的设置值</string>
+    <string name="not_set">未设置</string>
     <string name="copy">复制</string>
     <string name="with_adb_from_a_computer">在电脑上用adb更改</string>
     <string name="copy_the_command">复制命令</string>
@@ -222,6 +230,7 @@
     <string name="no_hap_inside">其中没有HAP</string>
     <string name="packages_without_a_signature_need">要安装未签名的HAP，请先关闭HarmonyOS，再重新启动</string>
     <string name="the_same_app_is_there">已安装签名不同的同一应用。请先卸载。</string>
+    <string name="harmonyos_could_not_ask_huawei">安装前，此 HarmonyOS 会向 HUAWEI 确认设备是否因丢失而被锁定。由于没有收到答复，安装被拒绝。</string>
     <string name="android_has_too_little_free">Android的可用空间不足。请先释放至少200 MB空间，然后重试。</string>
     <string name="a_file_the_container_needs">找不到容器所需的文件。</string>
     <string name="the_files_droidmony_brings_cannot">无法读取Droidmony自带的更新文件。请重新安装Droidmony。</string>
@@ -387,6 +396,21 @@
     <string name="uninstall">要卸载吗？</string>
     <string name="uninstall_apps">卸载</string>
     <string name="refresh">刷新</string>
+    <string name="preload_apps">预装应用</string>
+    <string name="preload_apps_note">添加华为设备自带的第三方应用，例如淘宝和抖音</string>
+    <string name="preload_about">只从华为服务器下载所选应用需要的部分，并保留原始签名安装。</string>
+    <string name="preload_made">列表日期：%1$s</string>
+    <string name="preload_zip">使用已保存的zip</string>
+    <string name="preload_zip_note">选择update_full_preload_….zip后，其中的应用无需下载</string>
+    <string name="preload_zip_used">从所选zip读取%1$s个应用</string>
+    <string name="preload_zip_unknown">Droidmony的列表中没有这个包。</string>
+    <string name="preload_add">添加%1$s个 · %2$s</string>
+    <string name="preload_there">已安装</string>
+    <string name="preload_failed">未能安装：%1$s</string>
+    <string name="preload_which">要安装哪些应用？</string>
+    <string name="preload_which_note">这些是华为设备自带的第三方应用。也可以不选，直接继续。</string>
+    <string name="preload_first">HarmonyOS首次启动完成后，Droidmony会从华为服务器下载所选应用并安装。使用移动数据时，会等到连接Wi-Fi后再下载。</string>
+    <string name="preload_waiting">还有%1$s个所选应用未安装。HarmonyOS运行且手机连接Wi-Fi时会自动安装。</string>
     <string name="install_hap_apps">安装HAP</string>
     <string name="harmonyos_is_not_running">HarmonyOS未在运行</string>
     <string name="its_own_bundle_manager_installs">应用由HarmonyOS自己的包管理器安装，因此需要先启动它。</string>
@@ -527,6 +551,9 @@
     <string name="microphone">麦克风</string>
     <string name="volume_keys_for_harmonyos">将音量键交给HarmonyOS</string>
     <string name="its_volume_is_its_own">在Android的音量范围内，使用独立的音量</string>
+    <string name="notifications_on_android">在Android上显示通知</string>
+    <string name="notifications_on_android_note">HarmonyOS的通知也会显示为Android通知</string>
+    <string name="silent_notifications">%1$s（静默）</string>
     <string name="time_system">时间</string>
     <string name="time_zone">时区</string>
     <string name="as_androids_system">与Android相同：%1$s</string>
@@ -587,7 +614,8 @@
     <string name="shizuku_not_running">未运行</string>
     <string name="all_in_androids_settings">在Android设置中查看</string>
     <string name="about_droidmony">关于Droidmony</string>
-    <string name="runs_harmonyos_own_programs_as">Droidmony将HarmonyOS原本的程序作为Android应用的普通进程运行，不使用虚拟机，也不需要在Android上获取root权限。固件属于HUAWEI，不包含在应用中。本应用并非由HUAWEI开发或认可。</string>
+    <string name="runs_harmonyos_own_programs_as">Droidmony将HarmonyOS原本的程序作为Android应用的普通进程运行，不使用虚拟机，也不需要在Android上获取root权限。固件属于HUAWEI，不包含在应用中。本应用并非由HUAWEI开发或认可。本软件为免费开源软件（AGPL-3.0），官方版本在 GitHub 免费发布。</string>
+    <string name="unofficial_package">非官方包名</string>
     <string name="licenses">许可证</string>
     <string name="go_through_the_setup_again">重新进行初次设置</string>
 
@@ -684,6 +712,8 @@
     <string name="grant_acl_permissions">授予包内声明的 ACL 权限</string>
     <string name="grant_acl_permissions_note">关闭后，本机签名时仅授予普通权限。</string>
     <string name="too_many_entries_in_app">.app 包内模块过多</string>
+    <string name="skipped_modules_for_other_devices">已跳过其他设备的模块：%1$s</string>
+    <string name="no_module_runs_on_this_device">这些包中没有适用于此设备（%1$s）的模块。</string>
     <string name="send_from_browser">从电脑发送（局域网）</string>
     <string name="send_from_browser_note">在同一 Wi-Fi 或热点下通过浏览器上传 .hap、.hsp 或 .app</string>
     <string name="drop_hap_or_choose">将 .hap / .hsp / .app 拖放到此处，或点击选择文件</string>
@@ -693,4 +723,9 @@
     <string name="uploading_package">正在接收 %1$s…</string>
     <string name="received_packages">已接收（%1$s）</string>
     <string name="lan_url_copied">已复制网址到剪贴板</string>
+    <string name="droidmony_in_harmonyos">Droidmony Tools</string>
+    <string name="droidmony_in_harmonyos_note">在HarmonyOS内安装软件包、修改系统文件</string>
+    <string name="droidmony_in_harmonyos_there">已安装，点按即可打开</string>
+    <string name="this_name_is_reserved">%1$s是Droidmony自身应用的名称</string>
+    <string name="there_is_already_one">已存在同名项目</string>
 </resources>

@@ -62,6 +62,8 @@ jobs:
           cache: ${{ inputs.cache }}
       - name: App and tests
         id: app
+        env:
+          TOOLS: ${{ inputs.cache == 'no' && 'must' || '' }} # a release has Droidmony Tools in it
         run: |
           sh build.sh
           echo "sha256=$(sha256sum build/droidmony.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -88,5 +90,7 @@ jobs:
           path: |
             build/gradle/shared/reports
             build/mesa/*.log
+            build/mali/*.log
+            build/mali-kirin/*.log
           retention-days: 7
           if-no-files-found: ignore
